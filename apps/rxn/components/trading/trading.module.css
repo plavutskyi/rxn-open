@@ -1,0 +1,2402 @@
+/* Trading on a build that trades: the header's wallet, the ticket's steps and the ticket, positions and
+   fills — on the blocks' glass, in the brand's tokens. One orange action per place; everything else quiet. */
+
+.popHead {
+  margin: 2px 4px 8px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- The wallets of this browser ---------- */
+
+.walletList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.walletItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  font-size: var(--type-body);
+  font-weight: 700;
+  text-align: left;
+}
+
+.walletItem img,
+.walletBlank {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+.walletBlank {
+  background: linear-gradient(135deg, var(--violet), var(--action));
+}
+
+/* ---------- The account ---------- */
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- The ticket ---------- */
+
+/* As tall as its ticket: the block scrolls, and what stands under the panel never prints across it. */
+.panel {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* A line and its «i» at the row's end, on the first line of the words: the note opens leftwards, inside the block. */
+.line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* What stands at the end of a line: a quiet choice and its «i». */
+.lineEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* How long the RXN key lasts: a chip, not a row of its own; dark under Windows' own list too. */
+.keyDays {
+  height: 28px;
+  padding: 0 24px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%23a7a3c4' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+
+.keyDays option {
+  background-color: #161228;
+  color: #eef1ff;
+}
+
+.keyDays:hover {
+  background-color: rgba(238, 241, 255, 0.12);
+}
+
+.keyDays:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.keyDays:disabled {
+  color: var(--text-dim);
+  cursor: not-allowed;
+}
+
+.line > span:last-child {
+  flex: none;
+  margin-top: 2px;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* A way out of the line into the venue (move USDC on Hyperliquid): the action's colour, no browser blue. */
+.quiet a {
+  color: var(--action-top);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.quiet a:hover,
+.quiet a:focus-visible {
+  text-decoration: underline;
+}
+
+/* A HIP-3 market's dex beside its symbol in a row («JPY xyz»). */
+.dex {
+  margin-left: 4px;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.good,
+.bad {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.good {
+  color: var(--long);
+}
+
+.bad {
+  color: var(--short);
+}
+
+/* A trade that went with a warning beside it: neither good news nor a refusal. */
+.warn {
+  color: var(--amber);
+}
+
+.keyLine {
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+
+.link {
+  color: var(--action-top);
+  font-weight: 700;
+}
+
+/* A word and its switch on one row — the switch takes the room the word leaves, and goes under the word, whole, where
+   that room is too narrow for it (a language's longer words, a narrow block). */
+.choice .seg {
+  flex: 1 1 auto;
+}
+
+.choice .segItem {
+  min-width: 0;
+  padding: 0 7px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+/* A row of choices: each as wide as its words and never narrower — the room left is shared among them, and where the
+   row cannot hold them all they go on to a second line of the same switch rather than over each other or past the edge. */
+.seg {
+  --seg-gap: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seg-gap);
+  padding: 3px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+}
+
+/* On more than one line the choices are shared evenly between them (`useEvenLines`, `ticket/fields.tsx`): `--per-line`
+   on each, the last line's few taking its whole width — three and two, never four and one alone. A share is a hair under
+   its exact part, so a choice whose words make it a pixel wider still keeps its line; and none is narrower than its words. */
+.seg[data-per-line] > .segItem {
+  flex-basis: calc((100% - (var(--per-line) - 1) * var(--seg-gap)) / var(--per-line) - 2px);
+  min-width: max-content;
+}
+
+.segItem {
+  flex: 1 0 auto;
+  min-width: 40px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.segItem[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.segItem:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 700;
+  text-align: right;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.unit {
+  color: var(--text-faint);
+}
+
+/* The one orange action of the place: dark words on the orange, the brand's display face. */
+.act,
+.actLink {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -14px rgba(255, 104, 28, 0.8);
+  transition: filter 120ms ease-out;
+}
+
+.act:active {
+  filter: brightness(0.96);
+}
+
+/* Not yet: a quiet well, its words saying what is missing — never a dimmed orange that reads as brown. */
+.act:disabled {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-dim);
+  box-shadow: none;
+  /* What is missing reads as words, not as a command: «Enter amount». */
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Why the button is off, right above it. */
+.why {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* Where the money is, and the one move that brings it to this market. */
+.money {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.moneyHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.moneyRows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.moneyRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.moneyRows dt {
+  min-width: 0;
+  color: var(--text-dim);
+}
+
+.moneyRows dd {
+  flex: none;
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* A money button's words may name a long venue: they wrap inside it, the height growing with them. */
+.money .act,
+.money .actLink {
+  height: auto;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* What the one button means, in a line under it; the rest behind its «i». */
+.moneyNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* The move beside one balance: a real button, and the block still has one that stands out. */
+.moneyMove {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.moneyMove:disabled {
+  color: var(--text-dim);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+}
+
+/* The second way, quieter than the block's one button: words, a full finger's height. */
+.moneyOther {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--text-faint);
+  text-underline-offset: 3px;
+}
+
+.moneyOther:hover:not(:disabled),
+.moneyOther:focus-visible {
+  color: var(--text);
+}
+
+.moneyOther:disabled {
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+/* One balance beside «Enable trading»: set apart by a hairline, quieter than the step's own button. */
+.oneEarly {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.moneyFacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* The order's side in its own colour, as the side switch above it: long in mint, short in flare — dark words on both. */
+.actLong {
+  background: linear-gradient(180deg, #5cffbe, var(--long));
+  color: #04140c;
+  box-shadow: 0 12px 30px -14px rgba(20, 241, 149, 0.55);
+}
+
+/* The side's own colour, as the side switch above it: a short is never sent from a long's button. */
+.actShort {
+  background: linear-gradient(180deg, #ff7b6d, var(--short));
+  color: #1a0503;
+  box-shadow: 0 12px 30px -14px rgba(255, 75, 58, 0.6);
+}
+
+/* ---------- The professional ticket ---------- */
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* The fee, the risk and the button stay in sight on a short block: the fields scroll under them. */
+.sendBar {
+  position: sticky;
+  bottom: -14px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 -14px -14px;
+  padding: 6px 14px 14px;
+  /* The block's own tone with soft edges: what scrolls under the words goes quiet, and on a tall block no stripe shows. */
+  background: linear-gradient(to bottom, transparent, rgba(14, 11, 26, 0.94) 6px, rgba(14, 11, 26, 0.94) calc(100% - 10px), transparent);
+}
+
+/* The bar stands over the fields on a low block, so its lines take no more height than their words. */
+.sendBar .honest {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.kinds {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The order types and, on a phone, «See on chart» at their end: one line under them. */
+.kindsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kindsRow .kinds {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.kind {
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.kind[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--action);
+}
+
+/* Margin mode and leverage on one row; the leverage wraps under on a narrow block. */
+.leverRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.leverRow .segItem {
+  min-width: 0;
+  padding: 0 8px;
+}
+
+/* With a position held, an order adds at its terms: they are read, not chosen. */
+.heldTerms {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.heldTerms b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.heldTerms i {
+  font-style: normal;
+  color: var(--text-faint);
+}
+
+/* The position held here, in the ticket: its TP and SL, set on it from here — on all of it or in parts — with no new order. */
+.heldExits {
+  display: grid;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The words wrap on a narrow ticket; the button keeps to the right of them. */
+.heldExitsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-dim);
+}
+
+.heldExitsHead > span {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.heldExitsHead > button {
+  flex: none;
+}
+
+.heldExitsHead b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* A finger's room on a phone: the tap is the line's height. */
+.heldExitsHead .textButton {
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: var(--type-small);
+}
+
+/* The editor in the ticket is a ticket's: its fields and buttons as tall as the ticket's own. */
+.heldExits .inlineEdit .field,
+.heldExits .close,
+.heldExits .segItem {
+  height: 44px;
+}
+
+.heldExits .inlineEdit {
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+/* A price of six digits and more stays whole in a narrow ticket: the two fields share a line, the button takes its own. */
+.heldExits .inlineEdit .field:not(.share) {
+  flex: 1 1 120px;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.heldExits .inlineEdit .close {
+  flex: 1 0 100%;
+}
+
+/* The word on liquidation, one line right above the button it holds. */
+.consent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fieldLabel {
+  flex: none;
+  color: var(--text-dim);
+}
+
+/* Over the amount: what is typed — margin, size or risk — and what there is to spend; the money goes under the switch
+   where the two do not share a line. */
+.amountHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.amountHead .segItem {
+  min-width: 0;
+  height: 26px;
+  padding: 0 9px;
+  font-size: var(--type-caption);
+}
+
+.free {
+  margin-inline-start: auto;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* How far a typed price is from the price now, quiet beside the figure. */
+.hint {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.field .seg {
+  flex: none;
+  margin-right: -8px;
+  padding: 2px;
+}
+
+.field .segItem {
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  font-size: var(--type-caption);
+}
+
+.mini {
+  flex: none;
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.quick {
+  display: flex;
+  gap: 6px;
+  margin-top: -4px;
+}
+
+.quick .mini {
+  padding: 0 7px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* Two fields on a row leave a price no room beside its distance: the name and the distance on top, the whole price under them. */
+.pair .field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 1px 6px;
+  height: 52px;
+  padding: 0 10px;
+}
+
+.pair .field input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  text-align: left;
+}
+
+.pair .field .hint {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--action);
+}
+
+.check input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* The one line before the button: fee, liquidation, risk — figures in the text's own weight, the «i» at its end. */
+.honest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  margin: 2px 0 0;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.honest i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+/* RXN's rate at the end of the all-in line: a quieter tag of the same line, its reasons behind the line's «i». */
+.rateWord {
+  color: var(--text-dim);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.noteRows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+  min-width: 230px;
+}
+
+.noteRows > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.noteRows > span > span {
+  color: var(--text-dim);
+}
+
+.noteRows b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.noteFoot {
+  display: block;
+  color: var(--text-dim);
+}
+
+.ticketFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding-top: 4px;
+}
+
+.ticketFoot .keyLine {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+}
+
+/* «Renew» inside the key's quiet line: a word of the sentence, as low as the line, never a button over the work. */
+.keyRenew {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-top);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.keyRenew:disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.keyRenew:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* The account's mode: a quiet line under the foot, its name a touch brighter, its sentence behind the «i». */
+.modeLine {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+.modeLine b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* «?» at the foot's end: the terminal's keys; a dot while they are on. */
+.keysOpen {
+  position: relative;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.keysOn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--action-top);
+}
+
+.keysBody {
+  display: grid;
+  gap: 10px;
+  min-width: min(360px, 80vw);
+}
+
+.keysHead {
+  margin: 4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+
+.keysList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-caption);
+}
+
+.keysList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.keyCap {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+
+button.keyCap[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--action-top);
+  color: var(--action-top);
+}
+
+/* ---------- Positions and fills ---------- */
+
+.positions {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+.accountTop {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Nothing yet: one quiet line where the table will start, not a line floating in an empty band. */
+.positions > .quiet {
+  padding: 10px 14px;
+}
+
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 18px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+}
+
+.tab {
+  flex: none;
+  height: 36px;
+  padding: 0;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--action);
+}
+
+.list {
+  margin: 0;
+  padding: 0 14px;
+  list-style: none;
+}
+
+[role='tabpanel'] > .quiet {
+  padding: 16px 14px;
+}
+
+.position {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.posHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--type-small);
+}
+
+.posFacts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The side and the leverage as quiet chips: the size is a column of its own, as on every desk. */
+.sideChip {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.levChip {
+  padding: 1px 6px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 600;
+}
+
+.posFacts [data-size] {
+  white-space: nowrap;
+}
+
+.unitWord {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.roe {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.posFacts dt {
+  color: var(--text-faint);
+}
+
+.posFacts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+/* What closing now leaves after the fee in and out: its own figure under the PnL, quiet and named. */
+.after {
+  display: block;
+  margin-top: 1px;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.posActions {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  gap: 6px;
+}
+
+/* A phone's card and a narrow block's: the market and its chips on top, the figures under them, its ways at its
+   foot, side by side. A wider block puts them back on the head's row (below). */
+.position > .posHead {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+
+.position > .posActions {
+  grid-row: auto;
+  grid-column: 1 / -1;
+  order: 1;
+  margin-top: 4px;
+}
+
+.position > .posActions > .close {
+  flex: 1;
+}
+
+@container window (min-width: 560px) {
+  .position > .posActions {
+    grid-row: 1;
+    order: 0;
+    margin-top: 0;
+  }
+
+  .position > .posActions > .close {
+    flex: none;
+  }
+}
+
+.levChip,
+.sideChip {
+  white-space: nowrap;
+}
+
+/* A position's ways under a finger: a phone's card gives each its full height. */
+@media (pointer: coarse) {
+  .position > .posActions > .close {
+    min-height: 44px;
+  }
+
+  .position .textButton {
+    min-height: 40px;
+  }
+}
+
+.close {
+  flex: none;
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.exits {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--type-caption);
+}
+
+.textButton {
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--action-top);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.textButton:disabled {
+  color: var(--text-faint);
+}
+
+/* A narrower block's foot: the head and the ways on a line, the figures on the next, the exits and the Guard on the last. */
+@container window (min-width: 560px) and (max-width: 939px) {
+  .position {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 6px 0;
+  }
+
+  .position > .posHead {
+    grid-column: 1 / span 2;
+  }
+
+  .position > .posActions {
+    grid-column: 3;
+  }
+
+  .posFacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+
+  .posFacts div {
+    display: flex;
+    gap: 6px;
+  }
+
+  .posFacts dd {
+    margin: 0;
+  }
+
+  .position > .exits {
+    grid-column: 1;
+    min-height: 26px;
+  }
+
+  .position > .exits + .exits {
+    grid-column: 2 / -1;
+  }
+}
+
+/* A wide block's foot: one position on one row, as low as its figures — the table stays readable in a low band. The row
+   grows only for what was opened on it (TP and SL being set, the Guard's margin, an event). */
+@container window (min-width: 940px) {
+  .position {
+    grid-template-columns: minmax(100px, 0.7fr) minmax(460px, 3.4fr) minmax(210px, 1.3fr) auto;
+    gap: 0 18px;
+    padding: 6px 0;
+  }
+
+  .position > .posHead {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .posFacts {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0 12px;
+  }
+
+  .position > .exits {
+    grid-column: 3;
+    min-height: 26px;
+  }
+
+  .position > .posActions {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .position > :not(.posHead, .posFacts, .exits, .posActions) {
+    grid-column: 1 / -1;
+  }
+}
+
+.inlineEdit {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.inlineEdit .field {
+  flex: 1;
+  height: 36px;
+  min-width: 0;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+/* A part's share of the position beside its price: narrow, the percent at its end. */
+.inlineEdit .share {
+  flex: 0 0 76px;
+}
+
+.push {
+  margin-left: auto;
+}
+
+/* Why a chase waits or paused, under its line. */
+.chaseWords {
+  display: block;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* TP and SL on the whole position or in parts. */
+.exitsEdit {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 2px;
+}
+
+.exitsMode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* A position's own tools, opened from «More»: one row that wraps on a phone. */
+.posTools {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'side what actions'
+    'side at actions'
+    'edit edit edit';
+  align-items: center;
+  gap: 2px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--type-caption);
+}
+
+.order > :nth-child(1) {
+  grid-area: side;
+  font-weight: 700;
+}
+
+.order > :nth-child(2) {
+  grid-area: what;
+  min-width: 0;
+}
+
+.orderAt {
+  grid-area: at;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.orderActions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.order .inlineEdit {
+  grid-area: edit;
+}
+
+.cancel {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* The tabs and «Panic» stay in sight while the rows scroll under them. */
+.tabsRow {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 10px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+  background: var(--glass-top);
+}
+
+.tabsRow .tabs {
+  border-bottom: 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.count {
+  margin-left: 4px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* «Panic»: the one red action — an outline, never orange (orange is the brand's go). */
+.panic {
+  flex: none;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 75, 58, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.55);
+  color: #ff8a7e;
+  font-size: var(--type-caption);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* «Hold to close all»: the button fills from the left while the press is held. */
+.panicHolding {
+  background: linear-gradient(90deg, rgba(255, 75, 58, 0.45) 50%, rgba(255, 75, 58, 0.08) 50%) right / 200% 100% no-repeat;
+  animation: panicHold var(--hold) linear forwards;
+}
+
+@keyframes panicHold {
+  to {
+    background-position: left;
+  }
+}
+
+.panic:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-faint);
+}
+
+.blockNote {
+  padding: 10px 14px;
+}
+
+/* The table's word on a line of its own under its tabs, on a phone and a narrow block; in a wide band it stands in the tabs' row, as a line under the table would be out of sight. */
+.rowNote {
+  flex-basis: 100%;
+  order: 3;
+  margin: 0;
+  padding: 2px 14px 6px;
+}
+
+@container window (min-width: 940px) {
+  .tabsRow {
+    flex-wrap: nowrap;
+  }
+
+  .rowNote {
+    flex: 1;
+    order: 0;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- A question before an action ---------- */
+
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 30px 80px -20px rgba(0, 0, 0, 0.95);
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgba(6, 5, 12, 0.66);
+  backdrop-filter: blur(2px);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--type-title);
+  font-weight: 800;
+}
+
+.dialogText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.dialogText p {
+  margin: 0;
+}
+
+.dialogActions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.back {
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.actDanger {
+  background: linear-gradient(180deg, #ff6a5b, var(--short));
+  box-shadow: 0 12px 30px -14px rgba(255, 75, 58, 0.8);
+}
+
+.fill {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--type-caption);
+}
+
+.markGuard,
+.markLiquidated {
+  font-weight: 600;
+}
+
+.markGuard {
+  color: var(--action);
+}
+
+.result {
+  white-space: nowrap;
+}
+
+/* «avg of N fills»: a tap shows each fill, on a phone too. */
+.parts {
+  display: inline;
+  margin-left: 4px;
+  color: var(--text-dim);
+}
+
+.parts summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.parts summary::-webkit-details-marker {
+  display: none;
+}
+
+.parts[open] summary {
+  margin-right: 6px;
+}
+
+.markLiquidated {
+  color: var(--short);
+}
+
+.fillEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.long {
+  color: var(--long);
+}
+
+.short {
+  color: var(--short);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.walletItem:focus-visible,
+.segItem:focus-visible,
+.act:focus-visible,
+.actLink:focus-visible,
+.close:focus-visible,
+.tab:focus-visible,
+.kind:focus-visible,
+.textButton:focus-visible,
+.cancel:focus-visible,
+.panic:focus-visible,
+.back:focus-visible,
+.mini:focus-visible,
+.check input:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .walletItem:hover:not(:disabled) {
+    background: rgba(238, 241, 255, 0.07);
+  }
+
+  .segItem:hover:not(:disabled),
+  .tab:hover,
+  .kind:hover,
+  .mini:hover {
+    color: var(--text);
+  }
+
+  .act:hover:not(:disabled),
+  .actLink:hover {
+    filter: brightness(1.06);
+  }
+
+  .close:hover:not(:disabled),
+  .cancel:hover:not(:disabled),
+  .back:hover {
+    box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.32);
+  }
+
+  .panic:hover:not(:disabled) {
+    background: rgba(255, 75, 58, 0.16);
+  }
+}
+
+/* The Guard: one switch and one line, in the ticket and on a position. The switch is orange when on, its knob
+   the ink of the page (dark on orange). */
+.guard,
+.event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.guardText,
+.event > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The ticket's Guard line is never cut: in a narrow ticket or a long language it takes a second line. */
+.guard .guardText {
+  display: -webkit-box;
+  padding: 7px 0;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.guardText {
+  color: var(--text-dim);
+}
+
+.guardText b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.guardText i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.guardActs {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(238, 241, 255, 0.16);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--action);
+}
+
+.switch:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.switch[aria-checked='true'] .knob {
+  background: var(--ink);
+  transform: translateX(14px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* The calendar: the next event in the ticket, a warning on a position's row — orange while near. */
+.event {
+  color: var(--text-dim);
+}
+
+.eventChip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.event.eventNear,
+.eventChip.eventNear {
+  color: var(--action-top);
+}
+
+.event.eventNear {
+  background: rgba(255, 104, 28, 0.08);
+}
+
+.noteFoot a {
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+  overflow: auto;
+}
+
+.alertsHead {
+  margin: 0 14px 4px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.alertRow {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.alertRow.eventNear {
+  color: var(--action-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .knob {
+    transition: none;
+  }
+}
+
+/* ---------- An outcome's ticket (HIP-4) ---------- */
+
+/* Yes and No as two prices: the side chosen filled with its colour — mint for Yes, flare for No. */
+.outcomeSide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.outcomeSide span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outcomeYes {
+  background: rgba(20, 241, 149, 0.1);
+  color: var(--long);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.22);
+}
+
+.outcomeNo {
+  background: rgba(255, 75, 58, 0.1);
+  color: var(--short);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.22);
+}
+
+.outcomeYes[aria-pressed='true'] {
+  background: var(--long);
+  color: var(--ink);
+}
+
+.outcomeNo[aria-pressed='true'] {
+  background: var(--short);
+  color: var(--ink);
+}
+
+/* Two teams, Over and Under: neither side is «against», so neither is red — the one picked takes the light. */
+.outcomeNamed {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+}
+
+.outcomeNamed[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--ink);
+}
+
+.outcomeSide:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* An outcome's resting orders under its ticket: one line each, «Cancel» at its end. */
+.outcomeOrders {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcomeOrders li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 4px 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  font-size: var(--type-small);
+}
+
+/* The Guard fired while the page was open: it stays until closed. */
+.guardFired {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 80;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 40px 12px 16px;
+  border-left: 3px solid var(--action);
+  border-radius: 4px;
+  background: rgba(10, 12, 22, 0.96);
+  box-shadow:
+    inset 0 0 0 1px rgba(238, 241, 255, 0.1),
+    0 18px 50px -20px rgba(0, 0, 0, 0.9);
+  font-size: var(--type-small);
+}
+
+.guardFired p {
+  margin: 0;
+}
+
+.guardFired p + p {
+  margin-top: 4px;
+  font-size: var(--type-caption);
+}
+
+.guardFiredClose {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 18px;
+}
+
+/* The smart order: one row of three buttons — a way's name over its full price in dollars — and one line under
+   them for the way picked: how sure it is to fill and RXN's fee. The picked one is lit; the rest stands behind the «i». */
+.ways {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waysHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.wayRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  box-shadow: inset 0 0 0 1px transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.wayOn {
+  background: rgba(238, 241, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+/* The radio fills its button, unseen: the whole button is the choice, and the keyboard's arrows still move it. */
+.way input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.way:has(input:focus-visible) {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.wayName {
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wayAll {
+  min-height: 1.2em;
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.wayOn .wayAll {
+  color: var(--text);
+}
+
+.wayLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+/* A way that cannot carry the order as typed says why, in the colour of a note, not of a fault. */
+.wayNo {
+  color: var(--action-top);
+}
+
+/* Behind the «i»: every way's figures in a small table, the ways across. */
+.waysTable {
+  display: grid;
+  grid-template-columns: auto repeat(3, auto);
+  gap: 3px 10px;
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.waysTable > b {
+  text-align: right;
+}
+
+.waysTableRow {
+  display: contents;
+}
+
+.waysTableRow > span:first-child {
+  color: var(--text-dim);
+}
+
+.waysTableRow > span + span {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* The order's line: a narrow ticket breaks it between its parts, never inside one. */
+.honestOne {
+  min-width: 0;
+  padding: 6px 0;
+  line-height: 1.45;
+}
+
+/* An order that turns the position round: said before the button. */
+.flip {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: rgba(255, 178, 63, 0.1);
+  box-shadow: inset 2px 0 0 var(--amber);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* A ticket filled from a link: a calm line above the button, and in its review. */
+.fromLink {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: rgba(153, 69, 255, 0.1);
+  box-shadow: inset 2px 0 0 var(--violet);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* The positions band before a wallet: one line and the way to connect, in the middle of the band. */
+/* The table before a wallet: its columns, then one calm line and Connect. */
+.guestHead {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guestEmpty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.emptyBand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 80px;
+  text-align: center;
+}
+
+/* The rules of the fill, a press further inside the order's details. */
+.how summary {
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* The phone's ticket laid aside: its lines stay on the chart; a quiet chip says so and puts them away. */
+.peek {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 2px 0 10px;
+  border-radius: 999px;
+  background: rgba(22, 18, 40, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.peek button {
+  height: 28px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+
+/* «See on chart» beside the order types, on a phone only: the sheet goes, the lines stay. A finger's 40 px. */
+.peekOpen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  margin: 0 -6px 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-dim);
+}
+
+.peekOpen svg {
+  flex: none;
+}
+
+.peekOpen:hover,
+.peek button:hover {
+  color: var(--text);
+}
+
+.peek button:hover {
+  background: rgba(238, 241, 255, 0.14);
+}
+
+.peekOpen:focus-visible,
+.peek button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* One quiet line under an algorithm's fields: the condition it runs on (a chase moves while this page is open). */
+.runsNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+
+.runsNote::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+/* The simple ticket's foot on the desk: «Account value» (the account window's figure) and «Deposit» right
+   under the ticket's figures — never pushed to the panel's foot with a hole above it — quiet beside Long and
+   Short; before a wallet, «Connect wallet» — the site's violet — and «Try Demo»,
+   quiet beside it, the same height. Where a narrow block or a language's longer words leave no room for the two side
+   by side, «Try Demo» goes under «Connect wallet», each the whole width: neither is squeezed under its words. */
+.accountFoot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--line);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Side by side the room left goes to «Connect wallet» (999 to 1); on a line of its own each takes the whole of it. */
+.accountFoot > .accountFootMain {
+  flex: 999 1 auto;
+  width: auto;
+  height: 40px;
+  font-size: var(--type-small);
+}
+
+.accountFootMain + .accountFootAct {
+  flex: 1 0 auto;
+  align-self: stretch;
+  min-height: 40px;
+  margin-inline-start: 0;
+}
+
+.accountFootLabel {
+  color: var(--text-dim);
+}
+
+.accountFootValue {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountFootAct {
+  flex: none;
+  margin-inline-start: auto;
+  padding: 7px 14px;
+  border: 1px solid rgba(238, 241, 255, 0.14);
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.accountFootAct:hover {
+  border-color: rgba(238, 241, 255, 0.3);
+}
+
+/* «Withdraw» right beside «Deposit»: the pair at the end, not split by the room between them. */
+.accountFootAct + .accountFootAct {
+  margin-inline-start: 0;
+}
+
+.accountFootAct:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* ---------- A phone's ticket: a solid send bar over the list, every control a thumb's 44 px ---------- */
+
+/* What stays the desk's — the start of «Algo» and its grid: one quiet line under the order types, drawn on a phone only
+   (`Ticket.tsx`, `usePhone`). */
+.deskOnly {
+  margin: -2px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+/* A phone's own: 480 px and under, never the desk's page (`html[data-desk]`, `lib/window/store.ts`) — so the ticket out on
+   its own (about 340 px) and a narrow block on the desk keep the desk's look. `:where` adds nothing to the weight: each
+   rule here weighs what it did. */
+@media (max-width: 480px) {
+  /* The bar the button stands in is solid: no line of the list shows through it; the list fades into its top edge. A
+     sticky bar keeps its own room at the list's end, so the last line stops above the button. */
+  :global(:where(html:not([data-desk]))) .sendBar {
+    background: #0e0b1a;
+    box-shadow: 0 -14px 14px -6px #0e0b1a;
+  }
+
+  :global(:where(html:not([data-desk]))) .kind {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  :global(:where(html:not([data-desk]))) .segItem,
+  :global(:where(html:not([data-desk]))) .mini {
+    position: relative;
+    min-width: 44px;
+  }
+
+  :global(:where(html:not([data-desk]))) .segItem {
+    height: 36px;
+  }
+
+  :global(:where(html:not([data-desk]))) .amountHead .segItem {
+    height: 36px;
+    padding: 0 12px;
+  }
+
+  :global(:where(html:not([data-desk]))) .mini {
+    height: 32px;
+  }
+
+  :global(:where(html:not([data-desk]))) .segItem::after,
+  :global(:where(html:not([data-desk]))) .mini::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  :global(:where(html:not([data-desk]))) .mini::after {
+    inset: -6px 0;
+  }
+
+  /* Inside a field of 44 the switch keeps its plates; its press reaches the field's edges. */
+  :global(:where(html:not([data-desk]))) .field .segItem::after,
+  :global(:where(html:not([data-desk]))) .field .mini::after {
+    inset: -9px 0;
+  }
+
+  :global(:where(html:not([data-desk]))) .check {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  :global(:where(html:not([data-desk]))) .check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  /* «See on chart» beside the order types. */
+  :global(:where(html:not([data-desk]))) .peekOpen {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The Guard's line: its «i» and its switch each a thumb's room, apart. */
+  :global(:where(html:not([data-desk]))) .guard,
+  :global(:where(html:not([data-desk]))) .event {
+    min-height: 44px;
+    gap: 18px;
+  }
+
+  :global(:where(html:not([data-desk]))) .switch {
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+  }
+
+  :global(:where(html:not([data-desk]))) .switch::after {
+    content: '';
+    position: absolute;
+    inset: -10px -2px;
+  }
+
+  :global(:where(html:not([data-desk]))) .knob {
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+  }
+
+  :global(:where(html:not([data-desk]))) .switch[aria-checked='true'] .knob {
+    transform: translateX(16px);
+  }
+}

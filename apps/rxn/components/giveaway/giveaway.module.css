@@ -1,0 +1,378 @@
+/* rxn.gg/giveaway and rxn.gg/creators: the account pages' look (../account/page.module.css) — a title at
+   reading size with one orange action under it, glass cards, the steps on a numbered rail, hashes in mono that wrap
+   anywhere, the technical parts behind one tap. Tokens from app/globals.css. */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+  max-width: 760px;
+}
+.kicker {
+  margin: 0;
+  color: var(--violet-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 118;
+  font-stretch: 118%;
+  font-size: 34px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.lead {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cta {
+  margin-top: 6px;
+}
+
+/* ---------- A round ---------- */
+
+.round {
+  padding: 22px 24px;
+}
+.lead.round,
+.round.lead {
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.28), 0 30px 80px -50px rgba(255, 104, 28, 0.4);
+}
+.roundHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.roundName {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.chip {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chipOn {
+  background: rgba(46, 204, 138, 0.14);
+  color: var(--long);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 18px 0 0;
+}
+.facts div {
+  min-width: 0;
+}
+.facts dt {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.facts dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.prize {
+  color: var(--text);
+}
+.facts dd.sub {
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 400;
+}
+.winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.winners a {
+  color: var(--violet-soft);
+}
+.winners a:hover {
+  text-decoration: underline;
+}
+.passed {
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+/* The winner's post beside a place passed on: inline padding makes a 44px tap without moving the line. */
+.proof {
+  padding: 12px 0;
+  color: var(--text);
+  white-space: nowrap;
+}
+.hash {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+}
+.hashLabel {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.empty {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* ---------- Behind one tap ---------- */
+
+.more {
+  margin-top: 16px;
+  font-size: 13px;
+}
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--violet-soft);
+  font-weight: 600;
+  cursor: pointer;
+}
+.more summary:hover {
+  color: var(--text);
+}
+.moreBody {
+  margin-top: 4px;
+}
+.beaconLink {
+  color: var(--violet-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.beaconLink:hover {
+  text-decoration: underline;
+}
+.checkTitle {
+  margin: 16px 0 0;
+}
+.listLink {
+  margin: 14px 0 0;
+  color: var(--text-dim);
+}
+.listLink a {
+  color: var(--violet-soft);
+}
+.notes {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.notes li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  color: var(--text-dim);
+}
+.noteAt {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.noteText {
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.holds {
+  margin: 12px 0 0;
+  color: var(--long);
+  font-size: 12.5px;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-top: 32px;
+}
+.h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+}
+.step b {
+  font-size: 15px;
+}
+.num {
+  color: var(--action);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.dim {
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+.oneDay {
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+.fair,
+.closed {
+  margin-top: 32px;
+  padding: 22px 24px;
+}
+.para {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 820px;
+}
+.para b {
+  color: var(--text);
+}
+.code {
+  margin: 10px 0 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+.past {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.places li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 13px;
+}
+.closed a,
+.para a {
+  color: var(--violet-soft);
+  text-decoration: underline;
+}
+
+/* ---------- The creator programme ---------- */
+
+.gets {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gets li {
+  padding-left: 18px;
+  position: relative;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.gets li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+.firstStrong li:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.two > section {
+  padding: 22px 24px;
+}
+
+@media (max-width: 720px) {
+  .title {
+    font-size: 28px;
+  }
+  .steps,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .past {
+    grid-template-columns: 1fr;
+  }
+  .round,
+  .fair,
+  .closed,
+  .two > section {
+    padding: 18px;
+  }
+  .notes li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

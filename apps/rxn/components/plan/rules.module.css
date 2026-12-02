@@ -1,0 +1,667 @@
+/* «My rules»: one screen, a label and a field a row, the rest behind «Why?». On a desk a window over the page;
+   on a phone a sheet from the bottom edge, its rows a thumb's reach, nothing narrower than 44 px to press. «Save» is the
+   screen's one orange action. The ways in are quiet: a line in the ticket, a card on the portfolio, a tile in Me. */
+
+.dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 30px 80px -20px rgba(0, 0, 0, 0.95);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgba(6, 5, 12, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 18px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  margin: 0 auto 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--type-title);
+  font-weight: 800;
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.x:hover {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.lead {
+  margin: -8px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 10px 14px 2px;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 14px;
+}
+
+.row + .row {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+/* The day limit's three fields stand under its name: three in a row on any screen RXN serves. */
+.rowWide {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.say {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.say b {
+  font-size: var(--type-body);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.say small {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+
+.say .warn {
+  color: var(--amber);
+}
+
+.control {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rowWide .control {
+  display: block;
+}
+
+.money {
+  display: flex;
+  align-items: center;
+  width: 150px;
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.money:focus-within,
+.small input:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+.money i {
+  flex: none;
+  padding-left: 10px;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  font-style: normal;
+}
+
+.money input,
+.small input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+}
+
+.money input::placeholder,
+.small input::placeholder {
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+
+.dayFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* A long label wraps rather than cut; the three fields stay on one line at the foot of their column. */
+.small {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.small span {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.small input {
+  padding: 0 10px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: left;
+}
+
+/* A switch says its state in a word beside the track: «On» is never a colour alone. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch i {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: rgba(238, 241, 255, 0.14);
+  transition: background 140ms;
+}
+
+.switch i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 140ms;
+}
+
+.switch[aria-checked='true'] {
+  color: var(--text);
+}
+
+.switch[aria-checked='true'] i {
+  background: var(--violet);
+}
+
+.switch[aria-checked='true'] i::after {
+  transform: translateX(16px);
+}
+
+.seg {
+  display: flex;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.seg button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seg button[aria-checked='true'] {
+  background: rgba(153, 69, 255, 0.28);
+  color: var(--text);
+}
+
+/* What a limit does not do: under the safety catch's rows, always in sight — small, never hidden behind «Why?». */
+.note {
+  margin: 0;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.waiting {
+  margin: -4px 0 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(153, 69, 255, 0.1);
+  color: var(--violet-soft);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.why {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+.why summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  list-style: none;
+  /* Room for the turned chevron: its corners stay inside the line. */
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+.why summary::-webkit-details-marker {
+  display: none;
+}
+
+/* «Why?» says it opens: a chevron that turns when it is open. */
+.why summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.6px solid var(--text-dim);
+  border-bottom: 1.6px solid var(--text-dim);
+  transform: rotate(45deg);
+  transition: transform 140ms;
+}
+
+.why[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.why ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding-left: 16px;
+}
+
+.agent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.agent span {
+  flex-basis: 100%;
+}
+
+.agent code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--well);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.save {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: #160a02;
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.save:hover {
+  filter: brightness(1.06);
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiet:hover {
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.x:focus-visible,
+.switch:focus-visible,
+.seg button:focus-visible,
+.save:focus-visible,
+.quiet:focus-visible,
+.why summary:focus-visible,
+.lineButton:focus-visible,
+.cardButton:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.wait {
+  height: 360px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.03);
+}
+
+/* A phone: the sheet rises from the bottom edge, the whole width, and keeps clear of the home bar. */
+@media (max-width: 600px) {
+  .dialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .body {
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .money {
+    width: 132px;
+  }
+
+  .row {
+    padding: 8px 12px;
+  }
+
+  .seg button {
+    padding: 0 6px;
+  }
+
+  .acts .save {
+    flex: 1;
+  }
+}
+
+/* ---- the ways in ---- */
+
+/* The ticket: one quiet line before the button, as the day limit's. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.lineSay {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--text-dim);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lineSay b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.lineSay i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.lineButton {
+  flex: none;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lineButton:hover {
+  background: rgba(238, 241, 255, 0.06);
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .line,
+  .lineButton {
+    min-height: 44px;
+  }
+}
+
+/* The portfolio: a card of four figures and «Edit». */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 16px 22px;
+}
+
+/* The card's name as the portfolio's other cards say theirs (the account's risk): quiet, the figures speak. */
+.cardTitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.figures {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px 18px;
+  min-width: 0;
+  margin: 0;
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.figures dt {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures dd.dim {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.cardButton {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cardButton:hover {
+  background: rgba(238, 241, 255, 0.12);
+}
+
+@media (max-width: 600px) {
+  .card {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .cardTitle {
+    flex: 1;
+  }
+
+  .figures {
+    order: 3;
+    flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A phone's Me: the tile is the bar's own figure (`rb-fig`); a long word ends in «…» rather than push the row wider. */
+.tileValue {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The desk's way in: a quiet button in the desk's own row, as its other tools; «Strict» lit while it is on. */
+.deskButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.deskButton:hover {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text);
+}
+
+.deskButton:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.deskStrict {
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(153, 69, 255, 0.28);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+}

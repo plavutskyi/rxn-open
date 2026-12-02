@@ -1,0 +1,379 @@
+/* rxn.gg/cup: a data page (the site's width rule — the window less its margins, `--page-field`). The intro and
+   the pool side by side on a wide screen, stacked on a phone; the two tables side by side from 1200 px. The shared look is
+   components/account/page.module.css. */
+
+.fixtures {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255, 178, 63, 0.12);
+  color: var(--action-top);
+  font-size: 13px;
+}
+
+/* ---------- The intro and the pool ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 16px;
+}
+@media (min-width: 840px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    align-items: stretch;
+  }
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.phase::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+.live::before {
+  background: var(--long);
+  box-shadow: 0 0 10px rgba(20, 241, 149, 0.6);
+}
+.title {
+  overflow-wrap: anywhere;
+}
+.lead {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.region {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 20px;
+}
+.actions a:first-child,
+.actions button {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-dim) !important;
+  font-size: 14px;
+}
+.quiet:hover {
+  color: var(--text) !important;
+}
+
+.pool {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px;
+}
+/* The figures' face, not the display one: the display face draws its zero barred («Θ»). */
+.poolFigure {
+  margin: 6px 0 14px;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-stretch: 112%;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.08);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--violet-soft), var(--action-top));
+}
+.next {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.share {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.noneTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tiles {
+  margin-bottom: 16px;
+}
+@media (max-width: 599px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ---------- The tables ---------- */
+
+.tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 1200px) {
+  .tables {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+.table {
+  padding: 4px 0 8px;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px 20px 8px;
+}
+.head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.head span {
+  font-size: 12px;
+}
+.line {
+  margin: 0;
+  padding: 0 20px 8px;
+  color: var(--text-dim);
+  font-size: 13px;
+  max-width: var(--text-most);
+}
+.empty {
+  margin: 0;
+  padding: 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: var(--text-most);
+}
+.note {
+  margin: 8px 20px 4px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+/* The tables: one row a wallet at every width — on a phone tighter, the days left out. */
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+.board th {
+  height: 38px;
+  padding: 0 12px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+.board td {
+  height: 46px;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.board th:first-child,
+.board td:first-child {
+  padding-left: 20px;
+  text-align: left;
+}
+.board th:last-child,
+.board td:last-child {
+  padding-right: 20px;
+}
+.board tbody tr {
+  transition: background-color 120ms;
+}
+.board tbody tr:hover {
+  background: rgba(238, 241, 255, 0.025);
+}
+@media (max-width: 599px) {
+  .board th,
+  .board td {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .board td {
+    height: 48px;
+  }
+  .board th:first-child,
+  .board td:first-child {
+    padding-left: 14px;
+  }
+  .board th:last-child,
+  .board td:last-child {
+    padding-right: 14px;
+  }
+}
+.place {
+  width: 44px;
+  color: var(--text-dim);
+}
+.wallet {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+}
+.why {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: 12px;
+  white-space: normal;
+}
+.out td {
+  color: var(--text-dim);
+}
+.prize {
+  color: var(--action-top);
+  font-weight: 600;
+}
+.rest summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+.rest summary:hover {
+  color: var(--text);
+}
+@media (max-width: 599px) {
+  .hideNarrow {
+    display: none;
+  }
+}
+
+/* ---------- Communities and the rules ---------- */
+
+.communities {
+  margin-top: 24px;
+}
+.communities h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.communities ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.community {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding: 14px 16px;
+}
+.how {
+  display: grid;
+  gap: 8px;
+  max-width: var(--text-most);
+  margin: 8px 0 0;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+.link {
+  color: var(--text) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* ---------- The join ---------- */
+
+.join {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+.join .actions {
+  margin-top: 0;
+}
+.joined {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--long);
+  font-size: 14px;
+  font-weight: 600;
+}
+.joinLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  max-width: 62ch;
+}
+.joinFine {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  max-width: 62ch;
+}

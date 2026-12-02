@@ -1,0 +1,179 @@
+[
+  {
+    "chainId": "elysium",
+    "dexId": "uniswap",
+    "url": "https://dexscreener.com/elysium/0xaaaa00000000000000000000000000000000000000000000000000000000aaaa",
+    "pairAddress": "0xaaaa00000000000000000000000000000000000000000000000000000000aaaa",
+    "labels": [
+      "v4"
+    ],
+    "baseToken": {
+      "address": "0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0",
+      "name": "Kinetiq Governance Token",
+      "symbol": "KNTQ"
+    },
+    "quoteToken": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "name": "HYPE",
+      "symbol": "HYPE"
+    },
+    "priceNative": "1.0293",
+    "priceUsd": "48.88",
+    "txns": {
+      "m5": {
+        "buys": 1,
+        "sells": 1
+      },
+      "h1": {
+        "buys": 20,
+        "sells": 18
+      },
+      "h6": {
+        "buys": 120,
+        "sells": 110
+      },
+      "h24": {
+        "buys": 1851,
+        "sells": 1710
+      }
+    },
+    "volume": {
+      "h24": 1101000,
+      "h6": 275250,
+      "h1": 45875,
+      "m5": 3822.9166666666665
+    },
+    "priceChange": {
+      "m5": 0.01,
+      "h1": 0.1,
+      "h6": 0.2,
+      "h24": 0.4
+    },
+    "liquidity": {
+      "usd": 5190000,
+      "base": 53089.19803600654,
+      "quote": 2595000
+    },
+    "fdv": 1404000000,
+    "marketCap": 1389000000,
+    "pairCreatedAt": 1794232931000
+  },
+  {
+    "chainId": "elysium",
+    "dexId": "hyperflow",
+    "url": "https://dexscreener.com/elysium/0xCCCC00000000000000000000000000000000CCCC",
+    "pairAddress": "0xCCCC00000000000000000000000000000000CCCC",
+    "labels": [
+      "v3"
+    ],
+    "baseToken": {
+      "address": "0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0",
+      "name": "Kinetiq Governance Token",
+      "symbol": "KNTQ"
+    },
+    "quoteToken": {
+      "address": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+      "name": "USD Coin",
+      "symbol": "USDC"
+    },
+    "priceNative": "48.97",
+    "priceUsd": "48.97",
+    "txns": {
+      "m5": {
+        "buys": 1,
+        "sells": 1
+      },
+      "h1": {
+        "buys": 20,
+        "sells": 18
+      },
+      "h6": {
+        "buys": 120,
+        "sells": 110
+      },
+      "h24": {
+        "buys": 88,
+        "sells": 61
+      }
+    },
+    "volume": {
+      "h24": 21400,
+      "h6": 5350,
+      "h1": 891.6666666666666,
+      "m5": 74.30555555555556
+    },
+    "priceChange": {
+      "m5": 0.01,
+      "h1": 0.1,
+      "h6": 0.2,
+      "h24": 0.4
+    },
+    "liquidity": {
+      "usd": 40211,
+      "base": 410.56769450684095,
+      "quote": 20105.5
+    },
+    "fdv": 1406000000,
+    "marketCap": 1391000000,
+    "pairCreatedAt": 1794273300000
+  },
+  {
+    "chainId": "hyperevm",
+    "dexId": "hyperswap",
+    "url": "https://dexscreener.com/hyperevm/0xDDDD00000000000000000000000000000000EEEE",
+    "pairAddress": "0xDDDD00000000000000000000000000000000EEEE",
+    "labels": [
+      "v3"
+    ],
+    "baseToken": {
+      "address": "0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0",
+      "name": "Kinetiq Governance Token",
+      "symbol": "KNTQ"
+    },
+    "quoteToken": {
+      "address": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+      "name": "Wrapped HYPE",
+      "symbol": "WHYPE"
+    },
+    "priceNative": "1.03",
+    "priceUsd": "48.7",
+    "txns": {
+      "m5": {
+        "buys": 1,
+        "sells": 1
+      },
+      "h1": {
+        "buys": 20,
+        "sells": 18
+      },
+      "h6": {
+        "buys": 120,
+        "sells": 110
+      },
+      "h24": {
+        "buys": 9000,
+        "sells": 9000
+      }
+    },
+    "volume": {
+      "h24": 9000000,
+      "h6": 2250000,
+      "h1": 375000,
+      "m5": 31250
+    },
+    "priceChange": {
+      "m5": 0.01,
+      "h1": 0.1,
+      "h6": 0.2,
+      "h24": 0.4
+    },
+    "liquidity": {
+      "usd": 90000000,
+      "base": 924024.6406570842,
+      "quote": 45000000
+    },
+    "fdv": 1,
+    "marketCap": 1,
+    "pairCreatedAt": 1751328000000
+  }
+]

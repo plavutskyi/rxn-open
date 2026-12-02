@@ -1,0 +1,31 @@
+{
+  "id": "cstandapp000000000000000a",
+  "name": "Stand",
+  "allowed_domains": ["http://localhost:3640"],
+  "wallet_auth": true,
+  "email_auth": true,
+  "google_oauth": true,
+  "custom_api_url": null,
+  "captcha_enabled": false,
+  "enabled_captcha_provider": null,
+  "embedded_wallet_config": {
+    "create_on_login": "off",
+    "ethereum": { "create_on_login": "off" },
+    "solana": { "create_on_login": "off" },
+    "user_owned_recovery_options": ["user-passcode"],
+    "require_user_password_on_create": false,
+    "require_user_owned_recovery_on_create": false,
+    "mode": "user-controlled-server-wallets-only"
+  },
+  "mfa_methods": ["totp"],
+  "mfa_enforcement_mode": "ALL_WALLET_OPERATIONS",
+  "funding_config": {
+    "default_recommended_currency": { "chain": "eip155:42161", "asset": "USDC" },
+    "default_recommended_amount": "50",
+    "methods": ["moonpay"],
+    "options": [{ "method": "card", "provider": "moonpay" }],
+    "prompt_funding_on_wallet_creation": false,
+    "cross_chain_bridging_enabled": true
+  },
+  "smart_wallet_config": { "enabled": false }
+}

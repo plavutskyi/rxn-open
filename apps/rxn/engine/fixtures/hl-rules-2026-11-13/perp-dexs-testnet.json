@@ -1,0 +1,276 @@
+[
+ null,
+ {
+  "name": "ignp",
+  "fullName": "Kraken HIP-3 test DEX",
+  "deployer": "0x1111111111111111111111111111111111111111",
+  "oracleUpdater": null,
+  "feeRecipient": "0x2222222222222222222222222222222222222222",
+  "assetToStreamingOiCap": [
+   [
+    "ignp:AVAX",
+    "150.0"
+   ],
+   [
+    "ignp:BTC",
+    "100000.0"
+   ],
+   [
+    "ignp:DOGE",
+    "1000000.0"
+   ],
+   [
+    "ignp:ETH",
+    "150000.0"
+   ],
+   [
+    "ignp:SOL",
+    "10000000001.0"
+   ]
+  ],
+  "subDeployers": [
+   [
+    {
+     "hip3Star": "setOracle"
+    },
+    [
+     "0x3333333333333333333333333333333333333333",
+     "0x4444444444444444444444444444444444444444",
+     "0x5555555555555555555555555555555555555555"
+    ]
+   ]
+  ],
+  "assetToFundingMultiplier": [
+   [
+    "ignp:AVAX",
+    "3.0"
+   ],
+   [
+    "ignp:BTC",
+    "1.0"
+   ],
+   [
+    "ignp:ETH",
+    "1.0"
+   ]
+  ],
+  "assetToFundingInterestRate": [
+   [
+    "ignp:AVAX",
+    "0.0001"
+   ],
+   [
+    "ignp:BTC",
+    "0.006"
+   ],
+   [
+    "ignp:DOGE",
+    "0.00001"
+   ],
+   [
+    "ignp:ETH",
+    "0.008"
+   ],
+   [
+    "ignp:SOL",
+    "0.00001"
+   ]
+  ],
+  "assetToFundingClamp": [
+   [
+    "ignp:BTC",
+    "0.0003"
+   ],
+   [
+    "ignp:ETH",
+    "0.0003"
+   ],
+   [
+    "ignp:SOL",
+    "0.0005"
+   ]
+  ]
+ },
+ {
+  "name": "nimb",
+  "fullName": "NIMB STAR TEST",
+  "deployer": "0x6666666666666666666666666666666666666666",
+  "oracleUpdater": null,
+  "feeRecipient": null,
+  "assetToStreamingOiCap": [],
+  "subDeployers": [
+   [
+    "registerAsset",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setOracle",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "insertMarginTable",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setFeeRecipient",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "haltTrading",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setMarginTableIds",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setOpenInterestCaps",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setFundingMultipliers",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setMarginModes",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setDeployerFees",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setFundingInterestRates",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "disableDex",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    "setPerpAnnotation",
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    {
+     "hip3Star": "modifyApproval"
+    },
+    [
+     "0x7777777777777777777777777777777777777777",
+     "0x8888888888888888888888888888888888888888"
+    ]
+   ],
+   [
+    {
+     "hip3Star": "cancel"
+    },
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    {
+     "hip3Star": "cancelAll"
+    },
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    {
+     "hip3Star": "order"
+    },
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ],
+   [
+    {
+     "hip3Star": "sendAsset"
+    },
+    [
+     "0x7777777777777777777777777777777777777777"
+    ]
+   ]
+  ],
+  "assetToFundingMultiplier": [],
+  "assetToFundingInterestRate": [],
+  "assetToFundingClamp": []
+ },
+ {
+  "name": "pa",
+  "fullName": "Perpetual Alpha",
+  "deployer": "0x9999999999999999999999999999999999999999",
+  "oracleUpdater": "0x9999999999999999999999999999999999999999",
+  "feeRecipient": null,
+  "assetToStreamingOiCap": [],
+  "subDeployers": [
+   [
+    "setOracle",
+    [
+     "0x9999999999999999999999999999999999999999"
+    ]
+   ]
+  ],
+  "assetToFundingMultiplier": [],
+  "assetToFundingInterestRate": [],
+  "assetToFundingClamp": []
+ },
+ {
+  "name": "mew",
+  "fullName": "Mew",
+  "deployer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "oracleUpdater": null,
+  "feeRecipient": null,
+  "assetToStreamingOiCap": [],
+  "subDeployers": [],
+  "assetToFundingMultiplier": [],
+  "assetToFundingInterestRate": [],
+  "assetToFundingClamp": []
+ },
+ {
+  "name": "unit",
+  "fullName": "unit dex",
+  "deployer": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "oracleUpdater": null,
+  "feeRecipient": null,
+  "assetToStreamingOiCap": [],
+  "subDeployers": [
+   [
+    "setOracle",
+    [
+     "0xcccccccccccccccccccccccccccccccccccccccc"
+    ]
+   ]
+  ],
+  "assetToFundingMultiplier": [],
+  "assetToFundingInterestRate": [],
+  "assetToFundingClamp": []
+ }
+]

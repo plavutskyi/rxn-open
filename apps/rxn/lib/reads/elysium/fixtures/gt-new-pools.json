@@ -1,0 +1,545 @@
+{
+  "data": [
+    {
+      "id": "elysium_0x4000000000000000000000000000000000000000000000000000000000000001",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000251",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "47.52",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0x4000000000000000000000000000000000000000000000000000000000000001",
+        "name": "FROG / HYPE",
+        "pool_created_at": "2026-11-10T11:37:00Z",
+        "fdv_usd": "25100",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "312.4"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 40,
+            "sells": 12,
+            "buyers": 24,
+            "sellers": 8
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "1210.5"
+        },
+        "reserve_in_usd": "640.12",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0x1111111111111111111111111111111111111111",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-elysium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "elysium_0x4000000000000000000000000000000000000000000000000000000000000002",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.998",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "47.52",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0x4000000000000000000000000000000000000000000000000000000000000002",
+        "name": "USDC / HYPE",
+        "pool_created_at": "2026-11-10T09:00:00Z",
+        "fdv_usd": "1000000",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "-0.2"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 210,
+            "sells": 198,
+            "buyers": 126,
+            "sellers": 119
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "9800"
+        },
+        "reserve_in_usd": "15022.8",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0x2222222222222222222222222222222222222222",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "montra-elysium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "elysium_0x4000000000000000000000000000000000000000000000000000000000000003",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "47.52",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "0.0412",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0x4000000000000000000000000000000000000000000000000000000000000003",
+        "name": "HYPE / NEWT",
+        "pool_created_at": "2026-11-10T11:10:00Z",
+        "fdv_usd": "41200",
+        "market_cap_usd": "8100",
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "18.9"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 77,
+            "sells": 31,
+            "buyers": 47,
+            "sellers": 19
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "5100.2"
+        },
+        "reserve_in_usd": "3204.4",
+        "locked_liquidity_percentage": "100"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0x3333333333333333333333333333333333333333",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "montra-elysium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "elysium_0x4000000000000000000000000000000000000000000000000000000000000004",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.861",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "47.52",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0x4000000000000000000000000000000000000000000000000000000000000004",
+        "name": "KNTQ / HYPE",
+        "pool_created_at": "2026-11-09T06:00:00Z",
+        "fdv_usd": "861000000",
+        "market_cap_usd": "172200000",
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "-4.31"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 5120,
+            "sells": 4890,
+            "buyers": 3072,
+            "sellers": 2934
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "3850120.4"
+        },
+        "reserve_in_usd": "2410332.6",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-elysium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "hyperevm_0x4000000000000000000000000000000000000005",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "1",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "47",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0x4000000000000000000000000000000000000005",
+        "name": "OTHER / WHYPE",
+        "pool_created_at": "2026-11-10T11:50:00Z",
+        "fdv_usd": "1",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "1"
+        },
+        "reserve_in_usd": "100",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "hyperevm_0x5555555555555555555555555555555555555555",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "hyperevm_0xba876237b0f021a6c6d852d6c26e107997cc5e81",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "hyperswap",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "elysium_0x1111111111111111111111111111111111111111",
+      "type": "token",
+      "attributes": {
+        "address": "0x1111111111111111111111111111111111111111",
+        "name": "Frog on Elysium",
+        "symbol": "FROG",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0x0000000000000000000000000000000000000000",
+      "type": "token",
+      "attributes": {
+        "address": "0x0000000000000000000000000000000000000000",
+        "name": "HYPE",
+        "symbol": "HYPE",
+        "image_url": "missing.png",
+        "coingecko_coin_id": "hyperliquid",
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0x2222222222222222222222222222222222222222",
+      "type": "token",
+      "attributes": {
+        "address": "0x2222222222222222222222222222222222222222",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0x3333333333333333333333333333333333333333",
+      "type": "token",
+      "attributes": {
+        "address": "0x3333333333333333333333333333333333333333",
+        "name": "Newt",
+        "symbol": "NEWT",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "type": "token",
+      "attributes": {
+        "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "name": "Kinetiq",
+        "symbol": "KNTQ",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 18
+      }
+    },
+    {
+      "id": "uniswap-v4-elysium",
+      "type": "dex",
+      "attributes": {
+        "name": "Uniswap V4 (Elysium)"
+      }
+    },
+    {
+      "id": "montra-elysium",
+      "type": "dex",
+      "attributes": {
+        "name": "Montra"
+      }
+    }
+  ]
+}

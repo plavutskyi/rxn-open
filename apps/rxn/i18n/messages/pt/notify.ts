@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Notificações',
+  lead: 'Escolha o que chega até você, e onde.',
+  close: 'Fechar',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Enquanto o RXN está aberto', push: 'Com o RXN fechado, neste dispositivo', telegram: 'No bot do RXN, onde estiver' },
+  kinds: {
+    price: 'Alertas de preço',
+    liquidation: 'Risco de liquidação',
+    fills: 'Ordens executadas',
+    funding: 'Financiamento contra você',
+    news: 'Notícias dos seus mercados',
+    bots: 'Bots e agentes',
+  },
+  hints: {
+    price: 'Níveis que você definiu no sino',
+    liquidation: 'Perto da liquidação, Guard acionado',
+    fills: 'Suas ordens executadas',
+    funding: 'Sua posição paga uma taxa alta',
+    news: 'Balanços, CPI, o Fed — no que você tem',
+    bots: 'As ordens executadas deles, um grid que parou',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} não envia isto',
+  more: 'Todas as notificações',
+  less: 'Menos',
+  moreOn: 'Todas as notificações · outras ativas: {count}',
+  telegram: {
+    connect: 'Conectar Telegram',
+    busy: 'Confirme na sua carteira…',
+    open: 'Abrir Telegram',
+    waiting: 'Toque em «Começar» no chat para concluir.',
+    linked: 'Telegram conectado · {address}',
+    gets: 'No chat: {list}',
+    getsNone: 'Nada chega ao chat.',
+    noAccount: 'Conecte uma carteira primeiro: o chat segue a conta dela.',
+    expired: 'O link expirou. Conecte de novo.',
+    signs: 'Com carteira: uma assinatura, sem transação nem taxa. Sem ela: só alertas.',
+    unlink: 'Desconectar Telegram',
+    unlinkAsk: 'Nada mais chegará ao chat. Desconectar?',
+    unlinkYes: 'Desconectar',
+    unlinkNo: 'Manter',
+    unlinked: 'Telegram desconectado.',
+    unlinkStop: 'Conectado sem carteira: só o próprio chat pode se desconectar; envie /stop nele. Esquecer nesta página?',
+    forget: 'Esquecer aqui',
+    forgot: 'Esquecido nesta página. O chat continua recebendo notificações até você enviar /stop nele.',
+    readOnly: 'Conectado sem carteira: mude isso no chat ou conecte de novo com uma carteira.',
+    withWallet: 'Conectar com carteira',
+    apply: 'No chat: «Começar» e depois «Aplicar».',
+  },
+  bell: 'Notificações e Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

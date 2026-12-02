@@ -1,0 +1,364 @@
+/* The partner's board on rxn.gg/referrals: the period over everything, seven figures, then the link card and
+   payouts (referrals.module.css), the chart, the referrals and their sources. The shared look is
+   components/account/page.module.css. */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 12px;
+}
+.through {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.totals {
+  margin: 0 0 16px;
+  padding: 20px 24px;
+}
+.totalsTitle {
+  margin: 0 0 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.totalsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+.totalsRow dt {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.totalsRow dd {
+  margin: 4px 0 2px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variation-settings: 'wdth' 108;
+  font-stretch: 108%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.totalsRow p {
+  margin: 0;
+  color: var(--text-faint, var(--text-dim));
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .totalsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .totalsRow dd {
+    font-size: 28px;
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.wide {
+  grid-column: span 2;
+}
+.line {
+  margin: 4px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.since {
+  margin: -4px 0 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.panel {
+  margin-top: 16px;
+  padding: 20px 0 8px;
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px 14px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.csv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.empty {
+  margin: 0;
+  padding: 28px 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+  text-align: center;
+}
+.note {
+  margin: 0;
+  padding: 12px 20px 10px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ---------- The chart: one measure at a time, bars from the baseline ---------- */
+
+.plot {
+  position: relative;
+  margin: 4px 20px 0;
+  padding: 0 0 26px 56px;
+}
+.grid {
+  position: absolute;
+  inset: 0 0 26px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.gridline {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.gridline span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+  color: var(--text-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 220px;
+}
+.slot {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.slot:focus-visible {
+  outline: 1px solid var(--edge-focus);
+  outline-offset: 1px;
+}
+.mark {
+  width: 100%;
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  background: var(--violet);
+  transition: opacity 120ms;
+}
+.earned {
+  background: var(--action);
+}
+.bars:hover .mark {
+  opacity: 0.55;
+}
+.bars:hover .on .mark {
+  opacity: 1;
+}
+.tip {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  min-width: 130px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(10, 8, 20, 0.96);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.tip b {
+  font-size: 14px;
+}
+.tip span {
+  color: var(--text-dim);
+}
+.axis {
+  position: absolute;
+  left: 56px;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+}
+.axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--text-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.axis span:first-child {
+  transform: none;
+  left: 0 !important;
+}
+.axis span:last-child:not(:first-child) {
+  transform: none;
+  left: auto !important;
+  right: 0;
+}
+
+/* ---------- Tables ---------- */
+
+@media (min-width: 761px) {
+  .table td {
+    height: 44px;
+  }
+}
+.quiet td {
+  color: var(--text-faint);
+}
+.lead {
+  margin: -4px 0 0;
+  padding: 0 20px 12px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.earlierRow td {
+  color: var(--text-dim);
+}
+.who {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+}
+.outTag {
+  margin-left: 8px;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sort:hover {
+  color: var(--text);
+}
+.arrow {
+  color: var(--text);
+}
+.idle {
+  opacity: 0;
+}
+.sort:hover .idle {
+  opacity: 0.5;
+}
+.search {
+  width: 240px;
+  height: 36px;
+  flex: none;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--action);
+}
+.sortPick {
+  display: none;
+  flex: 1 1 100%;
+  height: 36px;
+}
+.moreRow {
+  display: flex;
+  justify-content: center;
+  padding: 12px 20px 4px;
+}
+
+@media (max-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .panel {
+    padding-top: 16px;
+  }
+  .bar {
+    padding: 0 16px 12px;
+  }
+  .tools {
+    width: 100%;
+  }
+  .search {
+    flex: 1 1 100%;
+    width: auto;
+    min-width: 0;
+  }
+  .plot {
+    margin: 4px 16px 0;
+    padding-left: 46px;
+  }
+  .grid {
+    left: 46px;
+  }
+  .axis {
+    left: 46px;
+  }
+  .bars {
+    height: 180px;
+    gap: 1px;
+  }
+  .sortPick {
+    display: block;
+  }
+  .table td:last-child {
+    padding-right: 0;
+  }
+}
+
+/* The next payout says a few words, not a figure: they may wrap. */
+.wide dd {
+  white-space: normal;
+  font-size: 20px;
+  line-height: 1.25;
+}

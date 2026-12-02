@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc" font-family="'Mona Sans','Hubot Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="title">What an order costs and where the fee goes</title>
+<desc id="desc">A market order pays Hyperliquid's fee and RXN's builder fee, both shown before the signature. RXN's rates and the shares of a partner and of an agent's creator.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADC4"/></marker>
+  <marker id="arrow-action" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF681C"/></marker>
+  <marker id="arrow-short" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF4B3A"/></marker>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#9945FF" fill-opacity="0.08"/><rect width="4" height="8" fill="#9945FF" fill-opacity="0.22"/></pattern>
+  <linearGradient id="long-leg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF681C"/><stop offset=".7" stop-color="#FFB23F"/><stop offset="1" stop-color="#FFE7C2"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="1198" height="498" rx="22" fill="#06050C" stroke="#3B2A5C" stroke-width="2"/>
+<g><path d="M50 40H72V62L67 67H45V45Z" fill="#0B0A14" stroke="#C9A2FF" stroke-width="1.6"/><path d="M48 64L74 38" stroke="url(#long-leg)" stroke-width="4"/>
+<text x="90" y="56" font-size="22" font-weight="700" fill="#EEF1FF">Fees and their split</text>
+<text x="90" y="80" font-size="14" fill="#A9ADC4">Two fees on an order, both public on chain, both in the ticket before you sign. Nothing on deposits or on what you hold.</text></g>
+<text x="40" y="140" font-size="14" font-weight="600" text-anchor="start" fill="#A9ADC4">A market order on BTC, at Hyperliquid's base rate</text>
+<rect x="40" y="154" width="771" height="56" rx="10" fill="#9945FF" fill-opacity="0.28" stroke="#9945FF" stroke-width="1.5"/>
+<rect x="815" y="154" width="345" height="56" rx="10" fill="#FF681C" fill-opacity="0.28" stroke="#FF681C" stroke-width="1.5"/>
+<text x="58" y="189" font-size="15" font-weight="650" text-anchor="start" fill="#EEF1FF">Hyperliquid  ·  4.5 bps  ·  to the exchange</text>
+<text x="833" y="189" font-size="15" font-weight="650" text-anchor="start" fill="#EEF1FF">RXN  ·  2 bps  ·  builder fee</text>
+<g><rect x="40" y="240" width="540" height="200" rx="14" fill="#161228" stroke="#2A2840" stroke-width="1.5"/><text x="58" y="268" font-size="11" font-weight="700" letter-spacing="1.2" fill="#A9ADC4">RXN'S RATES</text><text x="58" y="424" font-size="11.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" fill="#C9A2FF">engine/ticket.ts · engine/bot-rates.ts</text></g>
+<text x="58" y="292" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">2 bps</text><text x="140" y="292" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">an order: market, limit, stop</text>
+<text x="58" y="316" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">0.5 bps</text><text x="140" y="316" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">a HIP-3 market in growth mode</text>
+<text x="58" y="340" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">1 bp</text><text x="140" y="340" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">an algorithm's or a bot's passive order</text>
+<text x="58" y="364" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">0</text><text x="140" y="364" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">post-only, and a trailing stop</text>
+<text x="58" y="400" font-size="13" font-weight="400" text-anchor="start" fill="#A9ADC4">Your wallet approves a ceiling of 0.05 %; a rate is a number in code.</text>
+<g><rect x="620" y="240" width="540" height="200" rx="14" fill="#161228" stroke="#FF681C" stroke-width="2"/><text x="638" y="268" font-size="11" font-weight="700" letter-spacing="1.2" fill="#FF681C">SHARED FROM RXN'S FEE</text><text x="638" y="424" font-size="11.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" fill="#C9A2FF">lib/partners/rules.ts · lib/agents/rules.ts</text></g>
+<text x="638" y="292" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">25 %</text>
+<text x="700" y="292" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">to the partner whose link brought the trader,</text>
+<text x="700" y="314" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">for 12 months from the trader's first trade</text>
+<text x="638" y="342" font-size="14.5" font-weight="700" text-anchor="start" fill="#FFB23F">30 %</text>
+<text x="700" y="342" font-size="14" font-weight="400" text-anchor="start" fill="#EEF1FF">to the creator of the agent that traded</text>
+<text x="638" y="380" font-size="13" font-weight="400" text-anchor="start" fill="#A9ADC4">Win or lose: a share of a fee, never of a result.</text>
+<text x="638" y="400" font-size="13" font-weight="400" text-anchor="start" fill="#A9ADC4">Counted from public fills, paid in USDC.</text>
+<text x="40" y="474" font-size="13" font-weight="400" text-anchor="start" fill="#6F7290">RXN takes nothing on deposits and never trades against its users. Every builder fee is visible in Hyperliquid's fills under RXN's public address.</text>
+</svg>

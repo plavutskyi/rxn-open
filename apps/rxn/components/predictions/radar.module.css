@@ -1,0 +1,787 @@
+/* The odds radar in RXN's tokens (`app/globals.css`): a row per gap, each venue's chance on one track, the
+   gap in amber, the one action in the brand's orange. A desk reads a row across; a phone reads it as a card, its Open
+   beside its title. How it reads, what it watches and the risk are behind «i»: the board is rows, not paragraphs. */
+
+.radar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.headWords {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.infoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+/* ---------- The watch ---------- */
+
+.watch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 520px;
+}
+
+.watch > small {
+  flex-basis: 100%;
+  font-size: var(--type-micro);
+  line-height: 1.4;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  font-weight: 800;
+  font-size: var(--type-small);
+  white-space: nowrap;
+}
+
+.cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cta:disabled {
+  opacity: 0.5;
+}
+
+.cta:focus-visible,
+.ghost:focus-visible,
+.open:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.ghost {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--type-small);
+}
+
+.watchOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.watchOn i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--long);
+  box-shadow: 0 0 0 4px rgba(85, 230, 165, 0.15);
+}
+
+.field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.field input {
+  width: 96px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--short);
+}
+
+.bad {
+  color: var(--short);
+}
+
+/* The watch's second choice: the perp model too, off unless asked. */
+.check {
+  display: inline-flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--action);
+}
+
+/* ---------- Sections and rows ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sectionHead small {
+  color: var(--text-faint);
+  font-weight: 700;
+}
+
+summary.sectionHead {
+  cursor: pointer;
+  min-height: 44px;
+  align-items: center;
+  list-style: none;
+}
+
+summary.sectionHead::-webkit-details-marker {
+  display: none;
+}
+
+/* A folded list says it opens: a chevron after its count, turned while it is open — never a lone heading over nothing. */
+summary.sectionHead::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-right: 1.6px solid var(--text-dim);
+  border-bottom: 1.6px solid var(--text-dim);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+details[open] > summary.sectionHead::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary.sectionHead::after {
+    transition: none;
+  }
+}
+
+.sectionLead {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.desk .row {
+  grid-template-columns: minmax(200px, 1.5fr) minmax(220px, 1.5fr) minmax(88px, 0.6fr) minmax(130px, 0.8fr) minmax(110px, 0.7fr) auto;
+}
+
+/* On a desk the title and its Open are cells of the row: the title first, Open in the row's last column — the same
+   place on every row, whichever cells it has. */
+.desk .top {
+  display: contents;
+}
+
+.desk .what {
+  order: -1;
+}
+
+.desk .opens {
+  order: 1;
+  grid-column: -2 / -1;
+}
+
+.desk .shared {
+  order: 2;
+}
+
+.phone .row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px;
+}
+
+/* A phone reads a card: its title with its Open, then the track, the gap and what fees leave side by side, the money. */
+.phone .top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+.phone .what {
+  flex: 1;
+}
+
+.phone .gap {
+  order: 1;
+}
+
+.phone .net {
+  order: 2;
+}
+
+.phone .depth {
+  order: 3;
+  grid-column: 1 / -1;
+}
+
+.phone .shared {
+  order: 5;
+}
+
+.phone .venues,
+.phone .shared {
+  grid-column: 1 / -1;
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+  font-size: var(--type-body);
+  line-height: 1.3;
+}
+
+.what small {
+  font-size: var(--type-micro);
+}
+
+.venues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.venue {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.venue small {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.venueB {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.chance {
+  font-size: var(--type-figure);
+  font-weight: 800;
+}
+
+.venueA .chance {
+  color: var(--violet-soft);
+}
+
+.venueB .chance {
+  color: var(--long);
+}
+
+/* Both chances on one track, 0 to 100: the gap between them lit. */
+.track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.08);
+}
+
+.span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--amber);
+  opacity: 0.85;
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.dotA {
+  background: var(--violet-soft);
+}
+
+.dotB {
+  background: var(--long);
+}
+
+.gap,
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gap small:first-child,
+.cell small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.gap small:last-child {
+  font-size: var(--type-micro);
+}
+
+.gapFig {
+  color: var(--amber);
+  font-size: var(--type-figure);
+  font-weight: 800;
+}
+
+.cell > span {
+  font-size: var(--type-small);
+}
+
+.figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.unstated {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.opens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.open {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--type-small);
+}
+
+.open:hover,
+.ghost:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+
+.phone .opens {
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.shared {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  line-height: 1.4;
+}
+
+/* ---------- Look-alikes ---------- */
+
+.similarList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.similar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--well);
+  font-size: var(--type-small);
+}
+
+.similarWhat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.similarWhat small {
+  margin-right: 6px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+}
+
+.reason,
+.reasonSoft {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: var(--type-micro);
+}
+
+.reason {
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--short);
+}
+
+.reasonSoft {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+}
+
+/* The risk, said once: its name in the radar's amber, the words behind «i». */
+.risk {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 184, 77, 0.08);
+  box-shadow: inset 3px 0 0 var(--amber);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.risk b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* On a phone each side of a look-alike reads as two lines: the venue, then its question. */
+.phone .similarWhat small {
+  display: block;
+  margin: 0 0 1px;
+}
+
+/* A phone's part past its first rows: «Show all N», one quiet line the width of the board. */
+.more {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.more:hover {
+  background: rgba(238, 241, 255, 0.09);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Predictions 2.0 Radar KPI bar, filters, and perp row polish ---------- */
+
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(153, 69, 255, 0.08), rgba(238, 241, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.22);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+
+.kpi span {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.kpiHot {
+  color: var(--amber) !important;
+}
+
+.kpiFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.filterPill {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(238, 241, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterPill:hover {
+  color: var(--text);
+  border-color: rgba(238, 241, 255, 0.24);
+}
+
+.filterPillOn {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ink-deep);
+}
+
+.desk .perpRow {
+  grid-template-columns: minmax(220px, 1.6fr) minmax(240px, 1.5fr) minmax(110px, 0.7fr) auto;
+}
+
+.desk .perpRow .opens {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: auto;
+}
+
+.ghostAct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(238, 241, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ghostAct:hover {
+  color: var(--text);
+  border-color: rgba(153, 69, 255, 0.45);
+  background: rgba(153, 69, 255, 0.12);
+}
+
+.gapHot {
+  color: var(--amber);
+}
+
+.thinDetails {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.thinStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  opacity: 0.78;
+}
+
+.crossGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+}
+
+.crossCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(18, 16, 30, 0.85);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+}
+
+.crossTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.crossTitle {
+  font-size: var(--type-small);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.crossGap {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.07);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.crossVenues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(238, 241, 255, 0.03);
+}
+
+.crossSide {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.crossSide b {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.crossTagHl {
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+.crossTagPm {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.crossActions {
+  display: flex;
+  gap: 8px;
+}
+
+.crossActions > button {
+  flex: 1;
+}

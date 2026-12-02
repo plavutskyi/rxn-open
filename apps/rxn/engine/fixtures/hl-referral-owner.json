@@ -1,0 +1,38 @@
+{
+  "referredBy": null,
+  "cumVlm": "12650.5",
+  "unclaimedRewards": "21.700833",
+  "claimedRewards": "0.0",
+  "builderRewards": "0.006203",
+  "referrerState": {
+    "stage": "ready",
+    "data": {
+      "code": "RXNDEMO",
+      "nReferrals": 3,
+      "referralStates": [
+        {
+          "cumVlm": "80761.38",
+          "cumRewardedFeesSinceReferred": "820.68222",
+          "cumFeesRewardedToReferrer": "5.062185",
+          "timeJoined": 1785238709112,
+          "user": "0x1111111111111111111111111111111111111111"
+        },
+        {
+          "cumVlm": "239794.54",
+          "cumRewardedFeesSinceReferred": "991.649648",
+          "cumFeesRewardedToReferrer": "16.507441",
+          "timeJoined": 1791163731852,
+          "user": "0x2222222222222222222222222222222222222222"
+        },
+        {
+          "cumVlm": "1250.0",
+          "cumRewardedFeesSinceReferred": "1.302083",
+          "cumFeesRewardedToReferrer": "0.125004",
+          "timeJoined": 1793333603650,
+          "user": "0x3333333333333333333333333333333333333333"
+        }
+      ]
+    }
+  },
+  "rewardHistory": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "block",
+  "description": "rxn.gg in a block's window on another monitor: a notification through the system and closing its own window. Never the key store.",
+  "windows": ["rxn-window-*"],
+  "local": false,
+  "remote": { "urls": ["https://rxn.gg/*"] },
+  "permissions": ["allow-rxn-notify", "allow-rxn-close-block"]
+}

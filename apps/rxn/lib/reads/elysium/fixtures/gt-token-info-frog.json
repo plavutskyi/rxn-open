@@ -1,0 +1,31 @@
+{
+  "data": {
+    "id": "elysium_0x1111111111111111111111111111111111111111",
+    "type": "token_info",
+    "attributes": {
+      "address": "0x1111111111111111111111111111111111111111",
+      "name": "Frog on Elysium",
+      "symbol": "FROG",
+      "decimals": 18,
+      "image_url": "missing.png",
+      "coingecko_coin_id": null,
+      "websites": [],
+      "description": "",
+      "gt_score": 12.4,
+      "discord_url": null,
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "categories": [],
+      "holders": {
+        "count": 152,
+        "distribution_percentage": {
+          "top_10": "71.24",
+          "11_30": "16.3",
+          "31_50": "6.1",
+          "rest": "6.36"
+        },
+        "last_updated": "2026-11-10T11:55:00Z"
+      }
+    }
+  }
+}

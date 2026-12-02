@@ -1,0 +1,892 @@
+/*
+ * The band under the chart as a desk's table: positions, orders, TWAPs and history in columns under one
+ * head, a row as low as its figures, the row's ways at its end. Below 720px of the block — a phone, a narrow column —
+ * each row becomes a card: the market and PnL on top, three figures, TP/SL and Close. Its own module: the terminal's
+ * shared sheet keeps the tabs, the fields and the dialog this one stands beside.
+ */
+
+.band {
+  container: positionsband / inline-size;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.bandActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: 14px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+/* ------------------------------------------------------------------ the table -- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A head may take two lines in a long language: the figures under it keep theirs on one. */
+.table th {
+  padding: 8px 8px 7px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table th[title] {
+  text-decoration: underline dotted rgba(238, 241, 255, 0.25);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.table td {
+  height: 40px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 14px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 14px;
+}
+
+.table .end {
+  text-align: right;
+}
+
+.row:hover > td {
+  background: rgba(238, 241, 255, 0.025);
+}
+
+/* The market: a bar of its side's colour at the row's edge, the name one tap from its chart, the leverage beside it. */
+.market {
+  font-weight: 700;
+}
+
+.sideLong {
+  box-shadow: inset 2px 0 0 var(--long);
+}
+
+.sideShort {
+  box-shadow: inset 2px 0 0 var(--short);
+}
+
+.market b {
+  font-weight: 700;
+}
+
+.market > * + * {
+  margin-left: 6px;
+}
+
+/* The side in words: the bar and the sign say it in the table; the card says it aloud. */
+.sideWord {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: var(--type-micro);
+  font-weight: 700;
+}
+
+.lev {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.flag {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 600;
+}
+
+.unit {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.size,
+.pnl {
+  font-weight: 700;
+}
+
+.pnl b {
+  font-weight: 700;
+}
+
+.roe {
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.time,
+.fee {
+  color: var(--text-dim);
+}
+
+/* TP and SL: the prices standing now, one tap to change them in a small window; the Guard's chip beside. Where a long
+   language leaves no room, the chip — and in the market's cell the leverage — goes to a second line, so the row's ways stay
+   inside the band. */
+.positionsTable .market,
+.positionsTable .tpsl {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  white-space: normal;
+}
+
+.exitsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exitsButton svg {
+  color: var(--text-faint);
+}
+
+.slash {
+  margin: 0 4px;
+  color: var(--text-faint);
+}
+
+.unset {
+  color: var(--text-faint);
+}
+
+.addExits {
+  color: var(--action-top);
+  font-weight: 700;
+}
+
+/* The Guard's state in a word: green only while its stop stands; amber while it waits; red where it cannot protect. */
+.guardChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: var(--type-micro);
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.chipOn {
+  background: rgba(20, 241, 149, 0.1);
+  color: var(--long);
+}
+
+.chipWarn {
+  background: rgba(255, 178, 63, 0.12);
+  color: var(--amber);
+}
+
+.chipBad {
+  background: rgba(255, 75, 58, 0.14);
+  color: #ff8a7e;
+}
+
+.chipOff {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-faint);
+}
+
+.guardWord {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--action-top);
+  font-weight: 700;
+}
+
+/* The row's ways: «⋯» and Close — Close the rightmost, apart from «⋯»; an order's Move and ×. */
+.actions {
+  text-align: right;
+}
+
+.actions > * + * {
+  margin-left: 6px;
+}
+
+.positionActions > [data-act='close'] {
+  margin-left: 14px;
+}
+
+.closeButton,
+.tool,
+.more,
+.cancel {
+  display: inline-grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.more,
+.cancel {
+  width: 28px;
+  padding: 0;
+  color: var(--text-dim);
+}
+
+.cancel {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.more[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.closeButton:disabled,
+.tool:disabled,
+.cancel:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+/* What «⋯» opens under the row: the other figures, the tools, the Guard. */
+.detailsRow > td {
+  height: auto;
+  padding: 0;
+  background: rgba(238, 241, 255, 0.02);
+  white-space: normal;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px 12px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.narrowOnly {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.guard {
+  display: grid;
+  max-width: 560px;
+  font-size: var(--type-caption);
+}
+
+/* The calendar's warning or the playbook's card, under its row only when it has something to say. */
+.eventRow > td {
+  height: auto;
+  padding: 0 14px 6px;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+}
+
+.eventRow:has(> td:empty) {
+  display: none;
+}
+
+.position .row > td {
+  border-bottom-color: var(--line);
+}
+
+.position:has(.eventRow > td:not(:empty)) .row > td,
+.opened .row > td {
+  border-bottom-color: transparent;
+}
+
+.moveRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 420px;
+  padding: 8px 14px 10px;
+}
+
+.moveRow label {
+  flex: 1;
+  height: 36px;
+  min-width: 0;
+}
+
+.moveRow .closeButton {
+  height: 36px;
+}
+
+.parts {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--text-dim);
+}
+
+.parts summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.parts summary::-webkit-details-marker {
+  display: none;
+}
+
+.parts[open] {
+  display: block;
+  margin: 2px 0 4px;
+  white-space: normal;
+}
+
+/* ------------------------------------------------------------------ Panic -- */
+
+/* «Panic»: the one red action — an outline, quiet until it is needed; never orange (orange is the brand's go). */
+.panic {
+  flex: none;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.45);
+  color: #ff8a7e;
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* «Hold to close all»: the button fills from the left while the press is held. */
+.panicHolding {
+  background: linear-gradient(90deg, rgba(255, 75, 58, 0.45) 50%, rgba(255, 75, 58, 0.08) 50%) right / 200% 100% no-repeat;
+  animation: panicHold var(--hold) linear forwards;
+}
+
+@keyframes panicHold {
+  to {
+    background-position: left;
+  }
+}
+
+.panic:disabled {
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+/* On a phone «Panic» stands only while there is something to close: a quiet button over an empty table was
+   one more word on a small screen. The desk keeps it in place, greyed. */
+@media (max-width: 899px) {
+  .panic[data-flat] {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ before a wallet -- */
+
+.guestHead {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 14px 7px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guestHead span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ the small window -- */
+
+.window {
+  width: min(400px, calc(100vw - 32px));
+}
+
+.windowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 18px;
+}
+
+.windowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.windowTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--type-base);
+  font-weight: 800;
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.windowFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  font-variant-numeric: tabular-nums;
+}
+
+.windowFacts dt {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.windowFacts dd {
+  margin: 2px 0 0;
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.windowNow {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ states -- */
+
+.closeButton:focus-visible,
+.tool:focus-visible,
+.more:focus-visible,
+.cancel:focus-visible,
+.panic:focus-visible,
+.exitsButton:focus-visible,
+.guardMark:focus-visible,
+.x:focus-visible,
+.parts summary:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .closeButton:hover:not(:disabled),
+  .tool:hover:not(:disabled),
+  .more:hover,
+  .cancel:hover:not(:disabled),
+  .x:hover {
+    background: rgba(238, 241, 255, 0.08);
+    color: var(--text);
+  }
+
+  .exitsButton:hover {
+    background: rgba(238, 241, 255, 0.06);
+  }
+
+  .exitsButton:hover svg {
+    color: var(--text);
+  }
+
+  .guardMark:hover {
+    background: rgba(20, 241, 149, 0.1);
+  }
+
+  .panic:hover:not(:disabled) {
+    background: rgba(255, 75, 58, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panicHolding {
+    animation-duration: 1ms;
+    animation-delay: calc(var(--hold) - 1ms);
+  }
+}
+
+/* ------------------------------------------------------------------ a middle block -- */
+
+/* Under 1000px of the block (a laptop's 1280 or 1366, a 1024): Value and Mark wait under «⋯» with the other figures, so
+   the row's TP/SL, Guard, «⋯» and Close stay inside the band. Under 860px each row is a card (below). */
+@container positionsband (min-width: 860px) and (max-width: 999px) {
+  .positionsTable .value,
+  .positionsTable .markCell {
+    display: none;
+  }
+
+  .narrowOnly.middleToo {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------ narrow: cards -- */
+
+@container positionsband (max-width: 859px) {
+  .table,
+  .table > tbody {
+    display: block;
+  }
+
+  .table > thead {
+    display: none;
+  }
+
+  /* The rows here are cards with no column heads: the empty table before a wallet has none either, never eight cut words. */
+  .guestHead {
+    display: none;
+  }
+
+  .table td {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table td:first-child,
+  .table td:last-child {
+    padding: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row > td {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .row > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-faint);
+    font-size: var(--type-micro);
+    font-weight: 600;
+  }
+
+  .row:hover > td {
+    background: none;
+  }
+
+  /* The side's bar stands on the card's edge, not on a cell's. */
+  .row > .sideLong,
+  .row > .sideShort {
+    box-shadow: none;
+  }
+
+  .row:has(> .sideLong) {
+    box-shadow: inset 2px 0 0 var(--long);
+  }
+
+  .row:has(> .sideShort) {
+    box-shadow: inset 2px 0 0 var(--short);
+  }
+
+  .market {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .row > .actions {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  /* A position's card: the market and PnL on top, size · entry · liquidation; TP/SL with the Guard; «⋯» and Close, Close
+     the rightmost, apart. */
+  .positionsTable .row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      'm m m p p p'
+      's s e e l l'
+      't t t t t t'
+      'a a a a a a';
+    gap: 10px;
+  }
+
+  .positionsTable .market {
+    grid-area: m;
+    overflow: visible;
+    white-space: normal;
+    font-size: var(--type-small);
+    line-height: 1.7;
+  }
+
+  .positionsTable .sideWord {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .positionsTable .pnl {
+    grid-area: p;
+    text-align: right;
+  }
+
+  .positionsTable .pnl b {
+    display: block;
+    font-size: var(--type-base);
+  }
+
+  .positionsTable .roe {
+    margin: 0;
+  }
+
+  .positionsTable .size {
+    grid-area: s;
+  }
+
+  .positionsTable .entry {
+    grid-area: e;
+  }
+
+  .positionsTable .liq {
+    grid-area: l;
+  }
+
+  .positionsTable .value,
+  .positionsTable .markCell,
+  .positionsTable .margin {
+    display: none;
+  }
+
+  .positionsTable .tpsl {
+    grid-area: t;
+    display: flex;
+    gap: 6px;
+  }
+
+  .positionsTable .row > .actions {
+    grid-area: a;
+    justify-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .positionsTable .actions > * + * {
+    margin: 0;
+  }
+
+  .positionsTable .exitsButton {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    justify-content: center;
+    height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+    font-weight: 700;
+  }
+
+  .positionsTable .tpsl > * {
+    min-width: 0;
+  }
+
+  .positionsTable .guardChip {
+    flex: none;
+    height: 40px;
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .positionsTable .closeButton {
+    flex: 0 1 50%;
+    height: 40px;
+  }
+
+  .positionsTable .more {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .positionActions > [data-act='close'] {
+    margin-left: 6px;
+  }
+
+  .narrowOnly {
+    display: block;
+  }
+
+  .detailsRow,
+  .eventRow {
+    display: block;
+  }
+
+  .detailsRow > td,
+  .eventRow > td {
+    display: block;
+  }
+
+  .eventRow > td {
+    padding: 0 14px 10px;
+  }
+
+  .eventRow:has(> td:empty) {
+    display: none;
+  }
+
+  .position:has(.eventRow > td:not(:empty)) .row,
+  .opened .row {
+    border-bottom-color: transparent;
+  }
+
+  .detailsRow > td {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .details {
+    padding-top: 4px;
+  }
+
+  .tools .tool {
+    height: 36px;
+  }
+
+  /* History: when on top, the ways at its end; market, side, size, price; the fees and the result under them. */
+  .historyTable .time {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    font-size: var(--type-micro);
+  }
+
+  .historyTable .market {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .moveRow {
+    padding: 0 14px 12px;
+    max-width: none;
+  }
+}
+
+/* Under a finger the row's ways take their full height. */
+@media (pointer: coarse) {
+  .closeButton,
+  .tool,
+  .more,
+  .cancel,
+  .panic {
+    min-height: 36px;
+  }
+
+  .more,
+  .cancel {
+    min-width: 36px;
+  }
+}

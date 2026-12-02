@@ -1,0 +1,665 @@
+/* The Bots section in RXN's tokens (`app/globals.css`): dark glass with a violet edge, orange for the one
+   action a row offers, mint and flare only for a result's sign. A phone first: every control a thumb's size. */
+
+/* Under RXN's one bar (52 px and its edge) and above its tabs, as Predictions stands — down to the keyboard while it is up
+   and the tabs step aside (`--rb-foot`, the bar's style). */
+.page {
+  position: fixed;
+  inset: calc(53px + env(safe-area-inset-top)) 0 var(--rb-foot, calc(60px + env(safe-area-inset-bottom)));
+  z-index: 12;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: radial-gradient(500px 300px at 80% -10%, #1a1033, var(--ink-deep) 70%);
+  scrollbar-width: none;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+/* On a desk: over the blocks, under the bar's one row and the market's own (the market a bot starts on stays in sight),
+   a column a reader's eye holds. */
+.desk {
+  inset: 101px 0 0;
+  background: radial-gradient(900px 420px at 85% -10%, rgba(153, 69, 255, 0.1), transparent 70%), var(--ink-deep);
+  scrollbar-width: thin;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 30px;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.sub {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-base);
+  line-height: 1.4;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 18px;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  font-weight: 800;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: rgba(20, 241, 149, 0.14);
+  color: var(--long);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* «Stop all»: the one loud control over the list — a stop is never a quiet link. */
+.stopAll {
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 75, 58, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.5);
+  color: #ff8a7d;
+  font-size: var(--type-body);
+  font-weight: 700;
+}
+
+.stopAll:active {
+  background: rgba(255, 75, 58, 0.26);
+}
+
+/* Over the bots' page's TWAP and Chase cards: what they are, and that each stops on its own. */
+.ordersLine {
+  margin: -6px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.none {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.none b {
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.none span {
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.cards,
+.starts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.cardMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  max-width: 100%;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cardMarket {
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.demo {
+  align-self: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(79, 209, 255, 0.14);
+  color: var(--practice);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cardFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.state::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.stateOn {
+  color: var(--text);
+}
+
+.stateOn::before {
+  background: var(--long);
+  box-shadow: 0 0 8px rgba(20, 241, 149, 0.6);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.flat {
+  color: var(--text-dim);
+}
+
+.stop {
+  flex: none;
+  min-width: 76px;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 75, 58, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.55);
+  color: #ff8a7d;
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.stop:active {
+  background: rgba(255, 75, 58, 0.3);
+}
+
+.stop:disabled {
+  opacity: 0.45;
+}
+
+/* Where a bot runs: one quiet chip, the same on what runs and on what starts. */
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 8px 3px 6px;
+  border-radius: 7px;
+  background: rgba(153, 69, 255, 0.12);
+  color: var(--violet-soft);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.where svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.whereSoon {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+}
+
+.whereLine {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.whereLine b {
+  color: var(--text);
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.startOpen {
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.45);
+}
+
+.startHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+a.startHead:active,
+button.startHead:active {
+  background: rgba(153, 69, 255, 0.1);
+}
+
+.startGlyph {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(153, 69, 255, 0.14);
+  color: var(--violet-soft);
+}
+
+.startWords {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.startWords b {
+  font-size: var(--type-base);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.startWords > span:not(.where) {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.35;
+}
+
+.go {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--text-dim);
+  transition: transform 160ms ease;
+}
+
+.goOpen {
+  transform: rotate(180deg);
+  color: var(--action);
+}
+
+/* A start that is not one tap away here: quieter, and it says why in a line. */
+.startOff .startGlyph {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+}
+
+.startOff .startWords b {
+  color: var(--text-dim);
+}
+
+.startNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0 14px 12px 70px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.tryDemo {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(79, 209, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.45);
+  color: var(--practice);
+  font-size: var(--type-body);
+  font-weight: 700;
+}
+
+/* «Continue on a computer», once under the starts on a phone: the same card as a start, quieter, its one button at the
+   foot — the whole width, a thumb's height. */
+.computer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.computer .startGlyph {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+}
+
+.send {
+  flex: 1 0 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.22);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 700;
+}
+
+.send:active {
+  filter: brightness(1.15);
+}
+
+/* A start's own form, under its row: the ticket's panel as it is, on the market named over it. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 12px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.panelMarket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.change {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.wait {
+  display: block;
+  height: 180px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(238, 241, 255, 0.04) 40%, rgba(238, 241, 255, 0.09) 50%, rgba(238, 241, 255, 0.04) 60%);
+  background-size: 200% 100%;
+  animation: wait 1.4s linear infinite;
+}
+
+@keyframes wait {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .inner {
+    padding: 14px 12px 28px;
+  }
+
+  .startNote {
+    padding-left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait {
+    animation: none;
+  }
+
+  .go {
+    transition: none;
+  }
+}
+
+/* Bots | Agents on a phone: two segments behind the one tab. */
+.segs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(6, 5, 12, 0.6);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.seg {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg[aria-selected='true'] {
+  color: var(--text);
+  background: rgba(153, 69, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.42);
+}
+
+.mark {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.markNew {
+  color: #14f195;
+  background: rgba(20, 241, 149, 0.12);
+}
+
+.block[hidden] {
+  display: none;
+}
+
+/* A phone's Demo algorithms: the way back to the bots' page over the title — a touch target of its own. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  margin: -6px 0 -10px -4px;
+  padding: 0 10px 0 4px;
+  color: var(--text-dim);
+  font-size: var(--type-base);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+/* The algorithms alone: their panel is the page's one card, not a start's open row. */
+.panelAlone {
+  padding: 4px 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(238, 241, 255, 0.025);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* Demo's bots before Demo is on: a tile each, a thumb's height, two to a row — the page an invitation, not a hole. */
+.algoTiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.algoTile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 700;
+  text-align: left;
+}
+
+.algoTile:active {
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.45);
+}
+
+.algoTile:disabled {
+  opacity: 0.6;
+}
+
+.algoGlyph {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: rgba(153, 69, 255, 0.14);
+  color: var(--violet-soft);
+}

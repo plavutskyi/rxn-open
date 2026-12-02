@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="title desc" font-family="'Mona Sans','Hubot Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="title">Guard closes a position before liquidation</title>
+<desc id="desc">A long position: entry at 100, liquidation at 80. Guard is a reduce-only stop on Hyperliquid at 84, 80 % of the way, so the position closes there instead of being liquidated.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADC4"/></marker>
+  <marker id="arrow-action" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF681C"/></marker>
+  <marker id="arrow-short" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF4B3A"/></marker>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#9945FF" fill-opacity="0.08"/><rect width="4" height="8" fill="#9945FF" fill-opacity="0.22"/></pattern>
+  <linearGradient id="long-leg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF681C"/><stop offset=".7" stop-color="#FFB23F"/><stop offset="1" stop-color="#FFE7C2"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="1198" height="518" rx="22" fill="#06050C" stroke="#3B2A5C" stroke-width="2"/>
+<g><path d="M50 40H72V62L67 67H45V45Z" fill="#0B0A14" stroke="#C9A2FF" stroke-width="1.6"/><path d="M48 64L74 38" stroke="url(#long-leg)" stroke-width="4"/>
+<text x="90" y="56" font-size="22" font-weight="700" fill="#EEF1FF">Guard and liquidation</text>
+<text x="90" y="80" font-size="14" fill="#A9ADC4">A stop of Hyperliquid's own, ahead of the liquidation price. It moves with the margin, the leverage and the size.</text></g>
+<rect x="80" y="420" width="1040" height="56" fill="url(#hatch)"/>
+<line x1="80" y1="170" x2="1120" y2="170" stroke="#A9ADC4" stroke-opacity="0.6" stroke-width="1.5"/>
+<line x1="80" y1="370" x2="1120" y2="370" stroke="#FF681C" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="80" y1="420" x2="1120" y2="420" stroke="#9945FF" stroke-width="2"/>
+<polyline points="740,370 780,388 810,376 860,446" fill="none" stroke="#EEF1FF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 6"/>
+<polyline points="300,170 380,200 420,190 470,240 510,225 560,290 600,275 650,330 690,320 740,370" fill="none" stroke="#EEF1FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="370" r="8" fill="#FF681C"/><circle cx="740" cy="370" r="15" fill="#FF681C" fill-opacity="0.22"/>
+<text x="80" y="158" font-size="14" font-weight="600" text-anchor="start" fill="#A9ADC4">Entry  ·  $100  ·  a long at 5×</text>
+<text x="80" y="358" font-size="14" font-weight="600" text-anchor="start" fill="#FFB23F">Guard  ·  $84  ·  80 % of the way</text>
+<text x="80" y="408" font-size="14" font-weight="600" text-anchor="start" fill="#C9A2FF">Liquidation  ·  $80  ·  Hyperliquid's own price</text>
+<text x="770" y="330" font-size="13.5" font-weight="400" text-anchor="start" fill="#EEF1FF">Guard fires: the whole position closes at</text>
+<text x="770" y="349" font-size="13.5" font-weight="400" text-anchor="start" fill="#EEF1FF">the market, the margin left is the person's</text>
+<text x="880" y="456" font-size="13" font-weight="400" text-anchor="start" fill="#C9A2FF">what liquidation would have taken</text>
+<text x="80" y="506" font-size="13" font-weight="400" text-anchor="start" fill="#6F7290">Placed by the RXN key in the browser, kept by Hyperliquid: it works with the page closed. Never nearer the liquidation than 0.5 % of its price; one tap turns it off per market.</text>
+</svg>

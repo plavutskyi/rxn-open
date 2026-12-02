@@ -1,0 +1,88 @@
+import type { Messages } from '../index.ts';
+
+/**
+ * Words of a results card, in Korean: what an account, one of RXN's algorithms in it, or an agent did over a
+ * period, from Hyperliquid 체결 and 펀딩비. 순손익, 거래대금, 수수료, 최대 낙폭, 그리드 봇, 체이스, 분할 주문, 에이전트 as the
+ * other dictionaries say them; Close is 종료. Honest words only: every fee as charged, no promise of money; past results
+ * say nothing of the next.
+ */
+const results = {
+  card: {
+    practice: '모의 거래 · 실제 자금 아님',
+    tagline: '모든 마켓. 하나의 터미널.',
+    stamp: '모의 거래',
+    scope: '{scope, select, grid {그리드 봇} twap {TWAP} chase {체이스} scale {분할 주문} agent {에이전트} other {계정}}',
+    since: '{day}부터',
+    period: '{period, select, 24h {24시간} 7d {7일} 30d {30일} weeks {{weeks, plural, other {최근 #주}}} other {전체 기간}}',
+    caption: '{practice, select, yes {모의 거래 · } other {}}{kind, select, usd {순손익} account {계정 가치 대비 수익률} balance {잔고 대비 수익률} budget {운용 예산 대비 수익률} other {거래대금 대비 순손익}} · {funding, select, yes {수수료와 펀딩비 반영} part {수수료 반영, 펀딩비 일부 반영} other {수수료 반영, 펀딩비 제외}}',
+    second: '{kind, select, account {계정 가치 대비} balance {잔고 대비} other {운용 예산 대비}} {pct}',
+    volume: '거래대금',
+    fees: '수수료',
+    feeRate: '수수료 / 거래대금',
+    funding: '펀딩비',
+    count: '{unit, select, trades {거래 수} other {종료 수}}',
+    winRate: '{unit, select, trades {수익 거래 비율} other {수익 종료 비율}}',
+    drawdown: '최대 낙폭 · 실현',
+    open: '{n, plural, other {미청산 포지션 #개}}',
+    fills: '체결 수',
+    closedOnly: '청산된 포지션만',
+    source: '{kind, select, practice {모의 계정 · 실시간 가격} agent {Hyperliquid 체결 명세서} algo {자체 주문의 Hyperliquid 체결} other {Hyperliquid 체결과 펀딩비}} · {days}',
+  },
+  post: {
+    practice: '모의 계정, 실제 자금 아님.',
+    who: '{scope, select, account {내 RXN 계정} grid {RXN의 내 그리드 봇} twap {RXN의 내 TWAP} chase {RXN의 내 체이스 주문} scale {RXN의 내 분할 주문} other {RXN의 에이전트 {name}}}',
+    period: '{period, select, 24h {최근 24시간} 7d {최근 7일} 30d {최근 30일} weeks {{weeks, plural, other {최근 #주}}} other {전체 기간}}',
+    head: '{who}, {period}: {kind, select, usd {순손익} account {계정 가치 대비} balance {잔고 대비} budget {운용 예산 대비} other {거래대금 대비 순손익}} {result}, {funding, select, yes {수수료와 펀딩비 반영} part {수수료 반영, 펀딩비 일부 반영} other {수수료 반영, 펀딩비 제외}}.',
+    since: '{day}부터',
+    open: '{n, plural, other {아직 열려 있는 포지션 #개는 포함되지 않았어요.}}',
+    past: '과거 실적은 앞으로에 대해 아무것도 말해 주지 않아요.',
+    volume: '거래대금 {usd}',
+    feesUsd: '수수료 {usd}',
+    feeRate: '수수료 거래대금 대비 {rate}',
+    count: '{unit, select, trades {거래} other {종료}} {count}건{has, select, yes {, 승률 {win}} other {}}',
+  },
+  link: {
+    title: '{practice, select, yes {모의 거래 · } other {}}{who} · {period} {figure} · RXN',
+    who: '{scope, select, account {계정} grid {그리드 봇} twap {TWAP} chase {체이스} scale {분할 주문} other {에이전트 {name}}}',
+    periodShort: '{period, select, 24h {24시간} 7d {7일} 30d {30일} weeks {{weeks, plural, other {최근 #주}}} other {전체 기간}}',
+    since: '{day}부터',
+    description: '{caption}. {where}, {days}. {tagline}',
+    where: '{kind, select, practice {모의 계정, 실시간 가격, 실제 자금 아님} agent {Hyperliquid 체결 주간 명세서} algo {자체 주문의 Hyperliquid 체결} other {Hyperliquid 체결과 펀딩비}}',
+    alt: 'RXN 실적 카드: {practice, select, yes {모의 거래, } other {}}{who}, {period}, {figure} — {caption}.',
+    trade: '터미널 열기',
+    agent: 'RXN에서 {name} 보기',
+    notePractice: '모의 계정: 실시간 가격, 실제 자금 아님.',
+    noteLive: '트레이더가 자기 계정의 체결과 펀딩비로 RXN에서 만든 카드예요.',
+    noteAgent: 'Hyperliquid에서 읽은 에이전트의 주간 명세서로 만든 카드예요.',
+    noteRest: 'RXN은 공유된 그대로 보여 줘요. 모든 수수료는 부과된 그대로 반영돼 있어요. 과거 실적은 앞으로에 대해 아무것도 말해 주지 않아요.',
+    noteRestPractice: 'RXN은 공유된 그대로 보여 줘요. 수수료는 RXN이 부과했을 방식대로 계산돼 있어요. 과거 실적은 앞으로에 대해 아무것도 말해 주지 않아요.',
+    noteEarn: '이 링크를 공유한 사람은 링크로 온 트레이더가 낸 RXN 수수료 중 일부를 받을 수 있어요.',
+  },
+  dialog: {
+    open: '실적',
+    openLabel: '기간별 실적 공유하기',
+    title: '실적 공유',
+    period: '기간',
+    periodTab: '{period, select, 24h {24시간} 7d {7일} 30d {30일} weeks {{weeks}주} other {전체}}',
+    scope: '대상',
+    scopeTab: '{scope, select, grid {그리드} twap {TWAP} chase {체이스} scale {분할} agent {에이전트} other {계정}}',
+    reading: 'Hyperliquid에서 체결과 펀딩비를 읽는 중…',
+    failed: 'Hyperliquid가 응답하지 않아요. 1분 뒤에 다시 시도하세요.',
+    retry: '다시 시도',
+    empty: '이 기간에는 체결이 없어요.',
+    aboutDrawn: '{kind, select, practice {내 모의 거래 일지} agent {에이전트의 주간 명세서} other {Hyperliquid에 있는 내 계정의 체결과 펀딩비}}로 브라우저에서 그려요. X에 게시하면 가로형 카드가 별도 링크 rxn.gg/s/…에 올라가요. RXN으로 가는 건 그 이미지와 이미지에 담긴 내용뿐이고, 주소는 절대 보내지 않아요.',
+    aboutFees: '수수료는 체결에 붙은 모든 수수료로, Hyperliquid와 RXN 수수료를 합쳐 부과된 그대로예요.',
+    aboutNet: '순손익은 기간 중 체결의 실현 손익에서 모든 수수료를 뺀 값이에요{funding, select, yes {. 받은 펀딩비는 더하고 낸 펀딩비는 빼요} other {}}. 보유 중인 포지션은 들어가지 않아요.',
+    aboutAlgo: '알고리즘 카드는 자체 주문의 체결만 집계해요. 펀딩비는 봇 하나의 주문이 아니라 포지션 전체에 부과되므로 나누지 않아요.',
+    aboutBase: '{kind, select, account {금액을 숨기면 수익률은 Hyperliquid가 보고하는 기간 중 내 계정의 평균 가치 대비예요.} balance {금액을 숨기면 수익률은 기간이 시작될 때의 모의 잔고 대비예요.} budget {금액을 숨기면 수익률은 에이전트의 평균 운용 예산 대비예요.} other {금액을 숨기면 결과는 거래대금 대비예요.}}',
+    aboutRound: '모든 수치는 불리한 쪽으로 끊어요: 수익과 거래대금은 내림, 손실·수수료·낙폭은 올림이에요.',
+    aboutTrades: '거래 수는 포지션이 없는 상태에서 열어 다시 포지션이 없는 상태로 돌아오고 기간 안에 종료된 포지션을 세요. 읽은 체결보다 먼저 열린 포지션은 빠져요. 최대 낙폭은 누적 순손익이 체결마다 계산했을 때 가장 깊이 떨어진 폭이에요.',
+    aboutPartner: '링크에 내 파트너 코드가 들어 있어서, 이 링크로 온 트레이더는 내 추천이 돼요.',
+    aboutPublic: 'Hyperliquid는 체결을 계정과 함께 공개해요: 정확한 금액이 있으면 내 주소를 찾아낼 수 있어요. 주소와 연결돼도 괜찮은 것만 올리세요.',
+    readFrom: 'Hyperliquid는 최근 체결 10,000건까지만 제공해요: 이 카드는 {day}부터 시작해요.',
+    fundingPart: '이 기간의 펀딩비는 일부만 읽었어요.',
+    tagsSince: '그리드 주문과 TWAP은 처음부터 구분돼요. 체이스와 분할 주문은 2026년 11월 5일부터 구분돼요.',
+  },
+} satisfies Messages['results'];
+
+export default results;

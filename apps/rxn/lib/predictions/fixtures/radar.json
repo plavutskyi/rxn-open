@@ -1,0 +1,1375 @@
+{
+ "about": "The odds radar's stand: HIP-4 outcomes in the venue's own shape — the same question listed by two venues word for word, and twins one word apart — and AGG's matched markets as RXN's own route answers them (`/api/predictions/agg/radar`), with settlement the same, different, not stated, a level apart, an outcome turned round and a thin side. Composed for the tests and the eyes; `{{+Nh}}` is a time N hours after the hour the reader starts from. Nothing here is a live price.",
+ "outcomes": [
+  {
+   "outcome": 3101,
+   "name": "template:binaryPrice",
+   "description": "perp:SOL|priceDescription:SOL-USDC perp mark|seconds:60|threshold:188|time:{{+50h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3102,
+   "name": "template:binaryPrice",
+   "description": "perp:SOL|priceDescription:SOL-USDC perp mark|seconds:60|threshold:188|time:{{+50h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "skew",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3103,
+   "name": "template:binaryPrice",
+   "description": "perp:SOL|priceDescription:SOL-USDC perp mark|seconds:1|threshold:188|time:{{+50h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "txyz",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3201,
+   "name": "Recurring",
+   "description": "class:priceBinary|underlying:BTC|expiry:{{+26h}}|targetPrice:110000|period:1d",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": null
+  },
+  {
+   "outcome": 3202,
+   "name": "template:binaryPrice",
+   "description": "perp:BTC|priceDescription:BTC-USDC perp mark|seconds:60|threshold:110000|time:{{+26h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3301,
+   "name": "template:binaryPrice",
+   "description": "perp:ETH|priceDescription:ETH-USDC perp mark|seconds:60|threshold:3900|time:{{+74h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3302,
+   "name": "template:binaryPrice",
+   "description": "perp:ETH|priceDescription:ETH-USDC perp mark|seconds:60|threshold:3900|time:{{+74h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "skew",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3401,
+   "name": "template:sportsContestWinner",
+   "description": "competition:NFL|contestType:game|countedPlay:regulation time and any overtime|officialSource:ESPN|participantA:Philadelphia Eagles|participantB:Chicago Bears|resolutionDeadline:{{+36h}}|scheduledStart:{{+30h}}|season:2026|shortNameA:Eagles|shortNameB:Bears|sport:football|stage:Regular Season",
+   "sideSpecs": [
+    {
+     "name": "template:{shortNameA}"
+    },
+    {
+     "name": "template:{shortNameB}"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "txyz"
+  },
+  {
+   "outcome": 3402,
+   "name": "template:sportsContestWinner",
+   "description": "competition:NFL|contestType:game|countedPlay:regulation time|officialSource:ESPN|participantA:Philadelphia Eagles|participantB:Chicago Bears|resolutionDeadline:{{+36h}}|scheduledStart:{{+30h}}|season:2026|shortNameA:Eagles|shortNameB:Bears|sport:football|stage:Regular Season",
+   "sideSpecs": [
+    {
+     "name": "template:{shortNameA}"
+    },
+    {
+     "name": "template:{shortNameB}"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out"
+  },
+  {
+   "outcome": 3501,
+   "name": "template:binaryPrice",
+   "description": "perp:xyz:SP500|priceDescription:SP500-USDC perp mark|seconds:60|threshold:6900|time:{{+28h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3601,
+   "name": "template:binaryPrice",
+   "description": "perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:60|threshold:48|time:{{+98h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 3602,
+   "name": "template:binaryPrice",
+   "description": "perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:60|threshold:48|time:{{+98h}}",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  }
+ ],
+ "ctxs": [
+  {
+   "prevDayPx": "0.42000",
+   "dayNtlVlm": "41707.00000",
+   "markPx": "0.420000",
+   "midPx": "0.420000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.58000",
+   "dayNtlVlm": "41707.00000",
+   "markPx": "0.580000",
+   "midPx": "0.580000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.50000",
+   "dayNtlVlm": "41714.00000",
+   "markPx": "0.500000",
+   "midPx": "0.500000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31020",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.50000",
+   "dayNtlVlm": "41714.00000",
+   "markPx": "0.500000",
+   "midPx": "0.500000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31021",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.47000",
+   "dayNtlVlm": "41721.00000",
+   "markPx": "0.470000",
+   "midPx": "0.470000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31030",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.53000",
+   "dayNtlVlm": "41721.00000",
+   "markPx": "0.530000",
+   "midPx": "0.530000",
+   "circulatingSupply": "50000.0",
+   "coin": "#31031",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.38000",
+   "dayNtlVlm": "42407.00000",
+   "markPx": "0.380000",
+   "midPx": "0.380000",
+   "circulatingSupply": "50000.0",
+   "coin": "#32010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.62000",
+   "dayNtlVlm": "42407.00000",
+   "markPx": "0.620000",
+   "midPx": "0.620000",
+   "circulatingSupply": "50000.0",
+   "coin": "#32011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.40000",
+   "dayNtlVlm": "42414.00000",
+   "markPx": "0.400000",
+   "midPx": "0.400000",
+   "circulatingSupply": "50000.0",
+   "coin": "#32020",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.60000",
+   "dayNtlVlm": "42414.00000",
+   "markPx": "0.600000",
+   "midPx": "0.600000",
+   "circulatingSupply": "50000.0",
+   "coin": "#32021",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.31000",
+   "dayNtlVlm": "43107.00000",
+   "markPx": "0.310000",
+   "midPx": "0.310000",
+   "circulatingSupply": "50000.0",
+   "coin": "#33010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.69000",
+   "dayNtlVlm": "43107.00000",
+   "markPx": "0.690000",
+   "midPx": "0.690000",
+   "circulatingSupply": "50000.0",
+   "coin": "#33011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.36000",
+   "dayNtlVlm": "43114.00000",
+   "markPx": "0.360000",
+   "midPx": "0.360000",
+   "circulatingSupply": "50000.0",
+   "coin": "#33020",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.64000",
+   "dayNtlVlm": "43114.00000",
+   "markPx": "0.640000",
+   "midPx": "0.640000",
+   "circulatingSupply": "50000.0",
+   "coin": "#33021",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.58000",
+   "dayNtlVlm": "43807.00000",
+   "markPx": "0.580000",
+   "midPx": "0.580000",
+   "circulatingSupply": "50000.0",
+   "coin": "#34010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.42000",
+   "dayNtlVlm": "43807.00000",
+   "markPx": "0.420000",
+   "midPx": "0.420000",
+   "circulatingSupply": "50000.0",
+   "coin": "#34011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.60000",
+   "dayNtlVlm": "43814.00000",
+   "markPx": "0.600000",
+   "midPx": "0.600000",
+   "circulatingSupply": "50000.0",
+   "coin": "#34020",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.40000",
+   "dayNtlVlm": "43814.00000",
+   "markPx": "0.400000",
+   "midPx": "0.400000",
+   "circulatingSupply": "50000.0",
+   "coin": "#34021",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.64000",
+   "dayNtlVlm": "44507.00000",
+   "markPx": "0.640000",
+   "midPx": "0.640000",
+   "circulatingSupply": "50000.0",
+   "coin": "#35010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.36000",
+   "dayNtlVlm": "44507.00000",
+   "markPx": "0.360000",
+   "midPx": "0.360000",
+   "circulatingSupply": "50000.0",
+   "coin": "#35011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.22000",
+   "dayNtlVlm": "45207.00000",
+   "markPx": "0.220000",
+   "midPx": "0.220000",
+   "circulatingSupply": "50000.0",
+   "coin": "#36010",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.78000",
+   "dayNtlVlm": "45207.00000",
+   "markPx": "0.780000",
+   "midPx": "0.780000",
+   "circulatingSupply": "50000.0",
+   "coin": "#36011",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.24000",
+   "dayNtlVlm": "45214.00000",
+   "markPx": "0.240000",
+   "midPx": "0.240000",
+   "circulatingSupply": "50000.0",
+   "coin": "#36020",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  },
+  {
+   "prevDayPx": "0.76000",
+   "dayNtlVlm": "45214.00000",
+   "markPx": "0.760000",
+   "midPx": "0.760000",
+   "circulatingSupply": "50000.0",
+   "coin": "#36021",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "60000.0"
+  }
+ ],
+ "chance": {
+  "3101": 0.42,
+  "3102": 0.5,
+  "3103": 0.47,
+  "3201": 0.38,
+  "3202": 0.4,
+  "3301": 0.31,
+  "3302": 0.36,
+  "3401": 0.58,
+  "3402": 0.6,
+  "3501": 0.64,
+  "3601": 0.22,
+  "3602": 0.24
+ },
+ "thin": [
+  3302
+ ],
+ "pairs": [
+  {
+   "eventId": "agg:ev-fed",
+   "title": "Fed decision in December",
+   "category": "Economy",
+   "closesAt": "{{+960h:iso}}",
+   "marketId": "agg:pm-fed-hold",
+   "question": "Will the Fed hold rates in December?",
+   "outcomes": [
+    {
+     "id": "pm-fed-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-fed-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the FOMC statement after the December meeting: Yes if the target range is unchanged.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-fed-hold",
+     "question": "Will the Fed hold rates in December?",
+     "rules": "Resolves Yes if the FOMC leaves the target range unchanged at its December meeting.",
+     "yes": {
+      "id": "pm-fed-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.66,
+      "ask": 0.67
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.66,
+        "size": 1800
+       },
+       {
+        "price": 0.65,
+        "size": 2600
+       },
+       {
+        "price": 0.63,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.67,
+        "size": 1500
+       },
+       {
+        "price": 0.68,
+        "size": 2400
+       },
+       {
+        "price": 0.7,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-fed-hold",
+     "question": "Will the Fed keep the rate unchanged in December 2026?",
+     "rules": "If the target rate is unchanged after the December 2026 meeting, the market resolves to Yes.",
+     "yes": {
+      "id": "k-fed-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.7,
+      "ask": 0.72
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.7,
+        "size": 1800
+       },
+       {
+        "price": 0.69,
+        "size": 2600
+       },
+       {
+        "price": 0.67,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.72,
+        "size": 1500
+       },
+       {
+        "price": 0.73,
+        "size": 2400
+       },
+       {
+        "price": 0.75,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-btc",
+   "title": "Bitcoin above $110,000 tomorrow?",
+   "category": "Crypto",
+   "closesAt": "{{+26h:iso}}",
+   "marketId": "agg:pm-btc-110",
+   "question": "Bitcoin above $110,000 tomorrow?",
+   "outcomes": [
+    {
+     "id": "pm-btc-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-btc-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both ask whether Bitcoin trades above $110,000 at the close.",
+    "differences": [
+     {
+      "type": "resolution_source",
+      "title": "Different price sources",
+      "summary": "Polymarket reads the Binance BTC/USDT 1-minute candle; Kalshi reads the CF Benchmarks BRTI average.",
+      "perVenue": {
+       "polymarket": "Binance BTC/USDT 1-minute candle close",
+       "kalshi": "CF Benchmarks BRTI 60-second average"
+      }
+     }
+    ]
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-btc-110",
+     "question": "Bitcoin above $110,000 tomorrow?",
+     "rules": "Resolves Yes if the Binance BTC/USDT 1-minute candle closes above 110,000.",
+     "yes": {
+      "id": "pm-btc-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.33,
+      "ask": 0.35
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.33,
+        "size": 1800
+       },
+       {
+        "price": 0.32,
+        "size": 2600
+       },
+       {
+        "price": 0.3,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.35,
+        "size": 1500
+       },
+       {
+        "price": 0.36,
+        "size": 2400
+       },
+       {
+        "price": 0.38,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-btc-110",
+     "question": "Bitcoin price above $110,000 tomorrow?",
+     "rules": "Resolves Yes if the CF Benchmarks BRTI 60-second average is above 110,000.",
+     "yes": {
+      "id": "k-btc-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.4,
+      "ask": 0.42
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.4,
+        "size": 1800
+       },
+       {
+        "price": 0.39,
+        "size": 2600
+       },
+       {
+        "price": 0.37,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.42,
+        "size": 1500
+       },
+       {
+        "price": 0.43,
+        "size": 2400
+       },
+       {
+        "price": 0.45,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-btc-dec",
+   "title": "Bitcoin by year end",
+   "category": "Crypto",
+   "closesAt": "{{+1300h:iso}}",
+   "marketId": "agg:pm-btc-dec",
+   "question": "Will Bitcoin reach $110,000 by December 31?",
+   "outcomes": [
+    {
+     "id": "pm-btc-dec-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-btc-dec-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both ask about Bitcoin and $110,000 by the end of December.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-btc-dec",
+     "question": "Will Bitcoin reach $110,000 by December 31?",
+     "rules": "Resolves Yes if any Binance BTC/USDT 1-minute candle trades at or above 110,000 before the end of December 31.",
+     "yes": {
+      "id": "pm-btc-dec-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.56,
+      "ask": 0.58
+     },
+     "book": null,
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-btc-dec",
+     "question": "Bitcoin above $110,000 on Dec 31 at 5pm ET?",
+     "rules": "Resolves Yes if the CF Benchmarks BRTI is above 110,000 at 5pm ET on December 31.",
+     "yes": {
+      "id": "k-btc-dec-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.41,
+      "ask": 0.43
+     },
+     "book": null,
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-cpi",
+   "title": "October inflation",
+   "category": "Economy",
+   "closesAt": "{{+300h:iso}}",
+   "marketId": "agg:pm-cpi-30",
+   "question": "CPI above 3.0% in October?",
+   "outcomes": [
+    {
+     "id": "pm-cpi-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-cpi-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the BLS release.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-cpi-30",
+     "question": "CPI above 3.0% in October?",
+     "rules": "Resolves Yes if year-over-year CPI for October is above 3.0%.",
+     "yes": {
+      "id": "pm-cpi-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.48,
+      "ask": 0.5
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.48,
+        "size": 1800
+       },
+       {
+        "price": 0.47,
+        "size": 2600
+       },
+       {
+        "price": 0.45,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.5,
+        "size": 1500
+       },
+       {
+        "price": 0.51,
+        "size": 2400
+       },
+       {
+        "price": 0.53,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-cpi-31",
+     "question": "CPI above 3.1% in October?",
+     "rules": "Resolves Yes if year-over-year CPI for October is above 3.1%.",
+     "yes": {
+      "id": "k-cpi-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.31,
+      "ask": 0.33
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.31,
+        "size": 1800
+       },
+       {
+        "price": 0.3,
+        "size": 2600
+       },
+       {
+        "price": 0.28,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.33,
+        "size": 1500
+       },
+       {
+        "price": 0.34,
+        "size": 2400
+       },
+       {
+        "price": 0.36,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-mayor",
+   "title": "Next London mayor",
+   "category": "Politics",
+   "closesAt": "{{+4000h:iso}}",
+   "marketId": "agg:pm-mayor-a",
+   "question": "Will Candidate A win?",
+   "outcomes": [
+    {
+     "id": "pm-mayor-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-mayor-no",
+     "label": "No"
+    }
+   ],
+   "settlement": null,
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-mayor-a",
+     "question": "Will Candidate A win?",
+     "rules": null,
+     "yes": {
+      "id": "pm-mayor-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.21,
+      "ask": 0.23
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.21,
+        "size": 1800
+       },
+       {
+        "price": 0.2,
+        "size": 2600
+       },
+       {
+        "price": 0.18,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.23,
+        "size": 1500
+       },
+       {
+        "price": 0.24,
+        "size": 2400
+       },
+       {
+        "price": 0.26,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-mayor-a",
+     "question": "Candidate A to win the mayoral election?",
+     "rules": null,
+     "yes": null,
+     "top": {
+      "bid": 0.25,
+      "ask": 0.27
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.25,
+        "size": 1800
+       },
+       {
+        "price": 0.24,
+        "size": 2600
+       },
+       {
+        "price": 0.22,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.27,
+        "size": 1500
+       },
+       {
+        "price": 0.28,
+        "size": 2400
+       },
+       {
+        "price": 0.3,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-film",
+   "title": "Best Picture",
+   "category": "Culture",
+   "closesAt": "{{+2400h:iso}}",
+   "marketId": "agg:pm-film-x",
+   "question": "Will The Long Road win Best Picture?",
+   "outcomes": [
+    {
+     "id": "pm-film-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-film-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the Academy's announcement at the ceremony.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-film-x",
+     "question": "Will The Long Road win Best Picture?",
+     "rules": "Resolves Yes if the film wins Best Picture at the ceremony.",
+     "yes": {
+      "id": "pm-film-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.3,
+      "ask": 0.31
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.3,
+        "size": 1800
+       },
+       {
+        "price": 0.29,
+        "size": 2600
+       },
+       {
+        "price": 0.27,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.31,
+        "size": 1500
+       },
+       {
+        "price": 0.32,
+        "size": 2400
+       },
+       {
+        "price": 0.34,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "limitless",
+     "marketId": "l-film-x",
+     "question": "The Long Road wins Best Picture?",
+     "rules": "Yes if The Long Road is announced Best Picture.",
+     "yes": {
+      "id": "l-film-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.22,
+      "ask": 0.4
+     },
+     "book": null,
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-nfl",
+   "title": "Eagles vs. Bears",
+   "category": "Sports",
+   "closesAt": "{{+33h:iso}}",
+   "marketId": "agg:pm-nfl-phi",
+   "question": "Eagles vs. Bears",
+   "outcomes": [
+    {
+     "id": "pm-nfl-phi",
+     "label": "Eagles"
+    },
+    {
+     "id": "pm-nfl-chi",
+     "label": "Bears"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the official NFL result, overtime included.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-nfl",
+     "question": "Eagles vs. Bears",
+     "rules": "Resolves to the team that wins, overtime included.",
+     "yes": {
+      "id": "pm-nfl-phi",
+      "label": "Eagles",
+      "first": true
+     },
+     "top": {
+      "bid": 0.57,
+      "ask": 0.58
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.57,
+        "size": 1800
+       },
+       {
+        "price": 0.56,
+        "size": 2600
+       },
+       {
+        "price": 0.54,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.58,
+        "size": 1500
+       },
+       {
+        "price": 0.59,
+        "size": 2400
+       },
+       {
+        "price": 0.61,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-nfl",
+     "question": "Bears vs. Eagles",
+     "rules": "Resolves to the winner of the game.",
+     "yes": {
+      "id": "k-nfl-phi",
+      "label": "Eagles",
+      "first": false
+     },
+     "top": {
+      "bid": 0.41,
+      "ask": 0.43
+     },
+     "book": {
+      "bids": [
+       {
+        "price": 0.41,
+        "size": 1800
+       },
+       {
+        "price": 0.4,
+        "size": 2600
+       },
+       {
+        "price": 0.38,
+        "size": 5200
+       }
+      ],
+      "asks": [
+       {
+        "price": 0.43,
+        "size": 1500
+       },
+       {
+        "price": 0.44,
+        "size": 2400
+       },
+       {
+        "price": 0.46,
+        "size": 6100
+       }
+      ]
+     },
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-fed-march",
+   "title": "Fed cut in March",
+   "category": "Economy",
+   "closesAt": "{{+2900h:iso}}",
+   "marketId": "agg:pm-fed-march",
+   "question": "Will the Fed cut rates in March?",
+   "outcomes": [
+    {
+     "id": "pm-fed-march-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-fed-march-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the FOMC statement.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-fed-march",
+     "question": "Will the Fed cut rates in March?",
+     "rules": "Resolves Yes if the FOMC lowers the target range at its March meeting.",
+     "yes": {
+      "id": "pm-fed-march-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.31,
+      "ask": 0.33
+     },
+     "book": null,
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-fed-march",
+     "question": "Will the Fed cut rates by March?",
+     "rules": "Resolves Yes if the target rate is lower by the end of the March meeting than today.",
+     "yes": {
+      "id": "k-fed-march-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.44,
+      "ask": 0.46
+     },
+     "book": null,
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-btc-noon",
+   "title": "Bitcoin at noon",
+   "category": "Crypto",
+   "closesAt": "{{+30h:iso}}",
+   "marketId": "agg:pm-btc-noon",
+   "question": "Bitcoin above $105,000 at 12:00 PM ET tomorrow?",
+   "outcomes": [
+    {
+     "id": "pm-btc-noon-yes",
+     "label": "Yes"
+    },
+    {
+     "id": "pm-btc-noon-no",
+     "label": "No"
+    }
+   ],
+   "settlement": {
+    "shared": "Both ask about Bitcoin above $105,000 at noon.",
+    "differences": []
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-btc-noon",
+     "question": "Bitcoin above $105,000 at 12:00 PM ET tomorrow?",
+     "rules": "Resolves Yes if the Binance BTC/USDT 1-minute candle for 12:00 ET closes above 105,000.",
+     "yes": {
+      "id": "pm-btc-noon-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.71,
+      "ask": 0.73
+     },
+     "book": null,
+     "at": null
+    },
+    {
+     "venue": "kalshi",
+     "marketId": "k-btc-noon",
+     "question": "Bitcoin above $105,000 at 12pm UTC tomorrow?",
+     "rules": "Resolves Yes if the CF Benchmarks BRTI is above 105,000 at 12:00 UTC.",
+     "yes": {
+      "id": "k-btc-noon-yes",
+      "label": "Yes",
+      "first": true
+     },
+     "top": {
+      "bid": 0.64,
+      "ask": 0.66
+     },
+     "book": null,
+     "at": null
+    }
+   ]
+  },
+  {
+   "eventId": "agg:ev-lol",
+   "title": "LoL: Invictus Gaming vs Gen.G (BO5)",
+   "category": "Esports",
+   "closesAt": "{{+20h:iso}}",
+   "marketId": "agg:pm-lol-ig",
+   "question": "Invictus Gaming vs Gen.G (BO5)",
+   "outcomes": [
+    {
+     "id": "pm-lol-ig",
+     "label": "Invictus Gaming"
+    },
+    {
+     "id": "pm-lol-gen",
+     "label": "Gen.G"
+    }
+   ],
+   "settlement": {
+    "shared": "Both settle on the winner of the best-of-five series.",
+    "differences": [
+     {
+      "type": "resolution_source",
+      "title": "Resolution source",
+      "summary": null,
+      "perVenue": {
+       "polymarket": "Official info from https://gol.gg or credible reporting",
+       "hyperliquid": "gol.gg official record or consensus of credible reporting"
+      }
+     }
+    ]
+   },
+   "venues": [
+    {
+     "venue": "polymarket",
+     "marketId": "pm-lol",
+     "question": "Invictus Gaming vs Gen.G (BO5)",
+     "rules": "Resolves to the team that wins the series per gol.gg.",
+     "yes": {
+      "id": "pm-lol-ig",
+      "label": "Invictus Gaming",
+      "first": true
+     },
+     "top": {
+      "bid": 0.31,
+      "ask": 0.32
+     },
+     "book": null,
+     "at": null
+    },
+    {
+     "venue": "hyperliquid",
+     "marketId": "hl-lol",
+     "question": "Invictus Gaming vs Gen.G (BO5)",
+     "rules": "The winner of the series as gol.gg records it.",
+     "yes": {
+      "id": "hl-lol-ig",
+      "label": "Invictus Gaming",
+      "first": true
+     },
+     "top": {
+      "bid": 0.34,
+      "ask": 0.35
+     },
+     "book": null,
+     "at": null
+    }
+   ]
+  }
+ ],
+ "waves": {
+  "3102": 3101,
+  "3103": 3101,
+  "3202": 3201,
+  "3302": 3301,
+  "3402": 3401,
+  "3602": 3601
+ }
+}

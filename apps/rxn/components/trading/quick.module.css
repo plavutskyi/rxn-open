@@ -1,0 +1,313 @@
+/* The deposit window's one card: what the money is and where, one amount, three figures from the server's
+   quote, one orange action and the signatures it asks under it. The other ways sit folded under it («Other ways»). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.09);
+}
+
+.big {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.line {
+  margin: -4px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.have {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.have strong {
+  font-weight: 800;
+}
+
+.logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(238, 241, 255, 0.08);
+}
+
+/* The amount and its shares on one row; a phone keeps them so. */
+.amountRow {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.shares {
+  display: flex;
+  gap: 4px;
+}
+
+.shares button {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.shares button[aria-pressed='true'] {
+  background: rgba(255, 104, 28, 0.12);
+  box-shadow: inset 0 0 0 1px var(--action);
+  color: var(--text);
+}
+
+.shares button:disabled {
+  opacity: 0.5;
+}
+
+/* Three figures from the server's quote: the cost, the least that arrives, the time. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.facts dt {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* How many signatures the press asks, under the button. */
+.signs {
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The steps of a press, one line each: waiting, now, done, failed. */
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.steps li small {
+  color: var(--text-dim);
+  font-size: inherit;
+}
+
+.steps li[data-state='active'] {
+  color: var(--text);
+}
+
+.steps li[data-state='done'] {
+  color: var(--text-dim);
+}
+
+.steps li[data-state='failed'] {
+  color: var(--short);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+[data-state='active'] > .dot {
+  background: var(--action);
+  box-shadow: 0 0 0 4px rgba(255, 104, 28, 0.18);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+[data-state='done'] > .dot {
+  background: var(--long);
+  box-shadow: none;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 104, 28, 0.06);
+  }
+}
+
+/* While the wallet is read: one quiet bar, never a figure that is not one. */
+.bar {
+  display: block;
+  height: 44px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.03), rgba(238, 241, 255, 0.08), rgba(238, 241, 255, 0.03));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.again {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.quietButton {
+  align-self: center;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quietButton:hover {
+  color: var(--text);
+}
+
+/* «Other ways»: the window's ways in, folded under the card. */
+.other {
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+
+.other > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.other > summary::-webkit-details-marker {
+  display: none;
+}
+
+.other > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 160ms;
+}
+
+.other[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.other > summary small {
+  flex: 1;
+  color: var(--text-faint);
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.otherBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.shares button:focus-visible,
+.again:focus-visible,
+.quietButton:focus-visible,
+.other > summary:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state='active'] > .dot,
+  .bar {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 14px;
+  }
+
+  .shares button {
+    min-width: 44px;
+    padding: 0 6px;
+  }
+}

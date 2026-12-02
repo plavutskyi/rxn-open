@@ -1,0 +1,170 @@
+/* rxn.gg's front page — «the landing 3», from the «RXN — Homepage» mockup. One field of 1240,
+   Hubot Sans for display in capitals, Mona Sans for words, Geist Mono for figures (tabular). Motion is CSS only: the
+   hero's entrance, the rotating market word, the ticker and the reveals on scroll (scroll-driven where the browser has
+   it); under prefers-reduced-motion everything stands still. Faces from styles/fonts.ts. */
+/* The page's own links in orange; the bar and the footer keep their own colours, as on every page. */
+.rx a{text-decoration:none}.rx main a:not([class]){color:#ff8a47}.rx main a:not([class]):hover{color:#ffb23f}
+.rx{font-family:var(--font-ui), system-ui, sans-serif;color:#eef1ff;background:#06050c;-webkit-font-smoothing:antialiased;overflow-x:clip;font-size:15px;line-height:1.5;font-variant-numeric:normal}
+.rx *{box-sizing:border-box}
+.rx p,.rx h1,.rx h2,.rx h3,.rx ul,.rx ol{margin:0}
+.rx ul,.rx ol{padding:0;list-style:none}
+.dsp{font-family:var(--font-display), var(--font-ui), system-ui, sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:.94;text-wrap:balance}
+/* Figures in display: Mona Sans at 900, a little wide — Hubot Sans draws its zero with a dot, and «0.02%» read «θ.θ2%». */
+.num{font-family:var(--font-ui), system-ui, sans-serif;font-stretch:112%;font-weight:900}
+.btn .num{font-weight:800}
+/* A heading as large as its column lets its longest word be (`fitCqi`, `lib/landing.ts`), never larger than the scale. */
+.fit{container-type:inline-size}
+.h2{font-size:min(clamp(36px,5vw,72px),var(--fit,100cqi),max(56px,var(--fit-line,100cqi)))}
+.h1{font-size:min(104px,var(--fit-line,100cqi));line-height:.96}
+/* Vietnamese stacks its marks above and below the capitals (Ậ, Ủ): its headings take the room for them. */
+/* `!important` against the site's own 1.12 for these languages' headings (`app/globals.css`), which the landing's marks outgrow. */
+.vi .dsp,.vi .h1{line-height:1.24 !important;word-spacing:.06em}
+/* Vietnamese marks above the capitals stand inside the market word's box, and the next line's marks clear it. */
+.vi .rot{padding-top:.2em;clip-path:inset(0 -1em)}.vi .rot::before{bottom:0}.vi .stack .rot{margin-bottom:.14em}
+/* Chinese, Japanese and Korean headings break between clauses and words, never inside one; Korean a hair tighter. */
+.cjk .dsp,.cjk .h1{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+/* A card's title breaks as the language does, never before a stop or a comma; Korean between its words. */
+.cjk h3{line-break:strict}
+.cjk:lang(ko) h3{word-break:keep-all}
+.cjk .dsp{letter-spacing:-.02em;font-feature-settings:'palt'}
+.cjk:lang(ko) .dsp{letter-spacing:-.03em !important}
+/* Capitals with marks — Й and Ї, Д's and Ц's tails, Ó, Ã, Ç, Ş, İ — take a hair more room between the lines. */
+.marks .dsp,.marks .h1{line-height:1.06}
+.low .dsp,.low .h1{line-height:1.1 !important}
+.mono{font-family:var(--font-mono), ui-monospace, monospace;font-variant-numeric:tabular-nums}
+.wrap{width:var(--page-field);margin:0 auto;padding-inline:0}
+.eyebrow{font-family:var(--font-mono), ui-monospace, monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ff8a47;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.eyebrow .n{color:rgba(238,241,255,.55)}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:rgba(238,241,255,.7);max-width:620px}
+.small{font-size:13px;line-height:1.5;color:rgba(238,241,255,.62)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:10px;font-family:var(--font-display), var(--font-ui), sans-serif;font-weight:800;font-size:14px;letter-spacing:0.01em;text-transform:none;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;border:0;cursor:pointer}
+.btn-p{background:linear-gradient(180deg,#ff8a47,#ff681c);color:#160700;box-shadow:inset 0 0 0 1px rgba(255,178,63,.55),0 14px 40px -14px rgba(255,104,28,.8)}
+.btn-p:hover{color:#160700;transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,214,150,.8),0 20px 54px -14px rgba(255,104,28,1)}
+.btn-g{background:linear-gradient(rgba(238,241,255,.05),rgba(238,241,255,.05)) #0b0a14;color:#eef1ff;box-shadow:inset 0 0 0 1px rgba(238,241,255,.18)}
+.btn-g:hover{color:#ffffff;background:linear-gradient(rgba(238,241,255,.1),rgba(238,241,255,.1)) #0b0a14}
+.btn-pr{background:rgba(79,209,255,.1);color:#86e1ff;box-shadow:inset 0 0 0 1px rgba(79,209,255,.45)}
+.btn-pr:hover{color:#c8f2ff;background:rgba(79,209,255,.17)}
+/* A partner's link (`INVITE_SCRIPT`): the line naming the partner, and Demo first — the orange one — the terminal after. */
+.invite{display:none;margin:0;max-width:560px;font-size:15px;line-height:1.5;color:rgba(238,241,255,.86);text-wrap:balance}
+[data-invite] .invite{display:block}
+.inviteCode{color:#ffb27a;font-weight:800}
+.inviteCode::before{content:attr(data-code)}
+[data-invite] .ctaDemo{order:-1;background:linear-gradient(180deg,#ff8a47,#ff681c);color:#160700;box-shadow:inset 0 0 0 1px rgba(255,178,63,.55),0 14px 40px -14px rgba(255,104,28,.8)}
+[data-invite] .ctaDemo:hover{color:#160700;transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,214,150,.8),0 20px 54px -14px rgba(255,104,28,1)}
+[data-invite] .ctaOpen{background:linear-gradient(rgba(238,241,255,.05),rgba(238,241,255,.05)) #0b0a14;color:#eef1ff;box-shadow:inset 0 0 0 1px rgba(238,241,255,.18)}
+[data-invite] .ctaOpen:hover{color:#ffffff;transform:none;background:linear-gradient(rgba(238,241,255,.1),rgba(238,241,255,.1)) #0b0a14;box-shadow:inset 0 0 0 1px rgba(238,241,255,.18)}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#ff8a47}
+.lnk svg{transition:transform .2s ease}.lnk:hover svg{transform:translate(2px,-2px)}
+.card{background:linear-gradient(165deg,#161228,#09080f);border:1px solid rgba(153,69,255,.22);border-radius:22px;transition:border-color .25s ease,transform .25s ease}
+.card.hov:hover{border-color:rgba(201,162,255,.5);transform:translateY(-3px)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(238,241,255,.05);border:1px solid rgba(238,241,255,.13);color:rgba(238,241,255,.86)}
+.chip-v{background:rgba(153,69,255,.16);border-color:rgba(201,162,255,.35);color:#d9bfff}
+.dot{width:8px;height:8px;border-radius:50%;background:#14f195;flex:none;animation:pulse 2s infinite}
+.dot.off{background:#ff681c;animation:none}
+.navl{display:flex;gap:26px;font-size:14px;font-weight:500}
+.navl a{color:rgba(238,241,255,.72)}.navl a:hover{color:#ffffff}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(238,241,255,.05);border:1px solid rgba(238,241,255,.14);color:#eef1ff;cursor:pointer}
+.sec{padding-block:clamp(56px,7vw,104px);position:relative}
+.up{color:#14f195}.dn{color:#ff4b3a}
+.tab{min-height:40px;padding:6px 14px;line-height:1.25;border-radius:10px;border:1px solid rgba(238,241,255,.12);background:transparent;color:rgba(238,241,255,.72);font:600 13px var(--font-ui), sans-serif;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.tab:hover{color:#ffffff;border-color:rgba(238,241,255,.3)}
+.tab.on{background:#eef1ff;color:#0b0a14;border-color:#eef1ff}
+.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.9fr) minmax(0,.9fr);gap:12px;align-items:center;padding:14px 20px;border-top:1px solid rgba(238,241,255,.07);color:#eef1ff;transition:background-color .15s ease}
+a.mrow:hover{background:rgba(153,69,255,.08);color:#eef1ff}
+.stars{background-image:radial-gradient(1px 1px at 12% 22%,rgba(238,241,255,.55),transparent 70%),radial-gradient(1px 1px at 68% 14%,rgba(238,241,255,.4),transparent 70%),radial-gradient(1.5px 1.5px at 38% 62%,rgba(201,162,255,.5),transparent 70%),radial-gradient(1px 1px at 84% 48%,rgba(238,241,255,.45),transparent 70%),radial-gradient(1px 1px at 24% 84%,rgba(238,241,255,.3),transparent 70%),radial-gradient(1.5px 1.5px at 92% 86%,rgba(255,178,63,.4),transparent 70%);background-size:520px 520px}
+/* The H1 says the reader's day (`HERO_DAY_SCRIPT`): Saturday's or Sunday's wording on the weekend in New York, else the
+   line true on any day — also before the clock is read, and without scripts. */
+.day{display:none}
+[data-landing]:not([data-day=sat]):not([data-day=sun]) .day[data-on=other],[data-day=sat] .day[data-on=sat],[data-day=sun] .day[data-on=sun]{display:inline}
+/* The market word's box, as wide as the word it holds (`Rotor.tsx`). */
+/* Its plate is a layer of its own, a touch lower than the line so the capitals stand in its middle. The old word fades
+   out while the plate eases to the new word's width, and only then the new word fades in: it never shows while
+   the plate is still narrower than it, so no frame cuts it at the plate's edge («ЗОЛОТ…»). Never a blur: a
+   blurred orange word on its orange plate read as a smudge at 1440 — the word is sharp in every frame, only its opacity
+   moves, in under half a second. The clip cuts above and below the plate, never at its sides. */
+.rot{display:inline-block;position:relative;vertical-align:bottom;white-space:nowrap;text-align:center;padding:.04em .2em 0;margin-right:.04em;color:#ff8a47;transition:width .26s cubic-bezier(.6,0,.2,1);clip-path:inset(.06em -1em -.03em -1em)}
+.rot::before{content:'';position:absolute;inset:.06em 0 -.03em;background:rgba(255,104,28,.15);clip-path:polygon(.2em 0,100% 0,100% calc(100% - .2em),calc(100% - .2em) 100%,0 100%,0 .2em)}
+.rot>span{position:relative}
+.rotIn{display:inline-block;animation:rotIn .18s ease-out .26s both}
+.rotOut{position:absolute !important;left:0;right:0;top:.04em;animation:rotOut .24s ease-in both}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 120px,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(90deg,transparent,#000 120px,#000 calc(100% - 120px),transparent)}
+.marq-track{display:flex;width:max-content;animation:marq 52s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.glow{animation:breathe 7s ease-in-out infinite}
+.in{animation:heroIn .95s cubic-bezier(.2,.7,.2,1) backwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
+/* The heading and the line under it are the page's largest paint (LCP): seen from the first frame, they only rise into place — a
+   paint at opacity 0 is no paint to the browser's measure, so a fade would count the hero as drawn seconds late.
+   Never a blur, and nothing held once the entrance ends (`backwards`): a filter kept on the first screen left a phone's
+   browser drawing the whole hero soft for as long as it stood. */
+.in.d1,.in.d2{animation-name:heroFocus}
+.faq details{border-top:1px solid rgba(238,241,255,.09)}
+.faq details:last-child{border-bottom:1px solid rgba(238,241,255,.09)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:17px;color:#eef1ff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid rgba(238,241,255,.16);display:flex;align-items:center;justify-content:center;transition:background-color .25s ease,border-color .25s ease}
+.faq summary .pl svg{transition:transform .25s ease}
+.faq details[open] summary .pl{background:rgba(255,104,28,.16);border-color:rgba(255,138,71,.5)}
+.faq details[open] summary .pl svg{transform:rotate(45deg)}
+.faq details p{padding:0 48px 22px 0;color:rgba(238,241,255,.7);font-size:15px;line-height:1.6}
+.g2{display:grid;gap:clamp(32px,5vw,72px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.b4{grid-column:span 4;grid-row:span 2}.b2{grid-column:span 2}.b3{grid-column:span 3}
+/* The page's figures, one system: two to a row (three where the figures are short), the same size and the words under. */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 24px;padding-top:6px}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{display:flex;flex-direction:column;gap:8px;min-width:0;container-type:inline-size}
+.stat .fig{font-size:min(clamp(34px,3.2vw,44px),var(--fit,100cqi));line-height:.9;white-space:nowrap}
+.ticks li{display:flex;gap:12px;align-items:flex-start}.ticks li svg{flex:none;margin-top:2px}
+/* The steps to a first trade (`START` of `lib/landing.ts`): four in a row on a computer, two by two below. */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+/* The market word changes in place: a fade, never a slide under the box's clip and never a blur —
+   whatever frame a person or a screenshot catches, the word stands whole and sharp. */
+@keyframes rotIn{from{opacity:0}}
+@keyframes rotOut{to{opacity:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,241,149,.55)}70%{box-shadow:0 0 0 8px rgba(20,241,149,0)}100%{box-shadow:0 0 0 0 rgba(20,241,149,0)}}
+@keyframes breathe{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}}
+@keyframes heroFocus{from{transform:translateY(26px)}}
+@keyframes rise{from{opacity:0;transform:translateY(44px)}}
+@keyframes lift{from{transform:perspective(1600px) rotateX(16deg) scale(.92)}}
+@keyframes fillx{from{transform:scaleX(0)}}
+@keyframes blink{50%{opacity:.25}}
+.blink{animation:blink 1.2s steps(1) infinite}
+/* Not inside the scroll-timeline block below: Firefox and Safari before 26 have no `view()`, and the frame and the fold must hold there too. */
+/* A card with a real shot of rxn.gg: its title over it on a phone, beside it on a computer. */
+.shotCard{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px;align-items:start;overflow:hidden}
+.shot{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px rgba(238,241,255,.1),0 24px 48px -24px rgba(0,0,0,.8)}
+.crop{margin-top:auto;height:210px;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px rgba(238,241,255,.1);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+/* Chase in the new ticket's More options (`ALGO_SHOT`), whole from its top: the frame is cut to it already. */
+.crop img{display:block;width:100%;height:auto}
+/* In a card half the row wide, the ticket keeps its own column's width and stands taller, as wide as it is on the desk. */
+.b3 .crop{height:300px}.b3 .crop img{max-width:340px;margin-inline:auto}
+@media (max-width: 760px){.shotCard{grid-template-columns:1fr}.shot{max-height:300px}}
+.deskShot{display:block;width:100%;height:auto;margin-top:auto;border-radius:10px;background:#0b0a14;box-shadow:0 0 0 1px rgba(238,241,255,.1),0 24px 48px -24px rgba(0,0,0,.8)}
+/* A long section on a phone (`Fold.tsx`): the rest of it behind «Show more»; on a computer the button never shows. */
+.foldBtn{display:none !important}
+.part[tabindex="-1"]:focus{outline:none}
+@media (max-width: 640px){[data-fold] .part{display:none !important}[data-fold] .foldBtn{display:inline-flex !important;width:100%}}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.rv2{animation:rise linear both;animation-timeline:view();animation-range:entry 12% cover 34%}
+.lift{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 40%;transform-origin:50% 0}
+.fill{animation:fillx linear both;animation-timeline:view();animation-range:cover 10% cover 50%;transform-origin:0 50%}
+}
+}
+@media (prefers-reduced-motion: reduce){.rx *{animation:none !important;transition:none !important}}
+@media (max-width: 1080px){.navl{display:none}.menu-btn{display:inline-flex}}
+@media (max-width: 980px){.g2{grid-template-columns:minmax(0,1fr) !important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b4{grid-column:1/-1;grid-row:auto}.b2{grid-column:auto;grid-row:auto}.b3{grid-column:auto}.bento>.b2:last-child:nth-child(even){grid-column:1/-1}.term-grid{grid-template-columns:1fr !important}.hide-m{display:none !important}.mrow{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr)}}
+@media (max-width: 600px){.hide-s{display:none !important}.faq details p{padding-right:0}.bento{grid-template-columns:1fr}.mrow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr)}
+/* A phone: the two calls to act as wide as each other, the ticks in a column that starts on one edge, the kinds of market in one row that scrolls. */
+.ctas{width:100%;flex-direction:column}.ctas .btn{width:100%}.checks{display:grid !important;justify-content:center;justify-items:start}
+.chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.chips::-webkit-scrollbar{display:none}.chips .tab{flex:none}
+.shell{padding:14px !important}
+/* The four steps on a phone: two rows of two, each its number and its name. */
+.steps{gap:8px !important}.steps>li{padding:14px !important;gap:6px !important}.steps>li>span{font-size:30px !important}.steps>li>h3{font-size:15px !important;line-height:1.25}.stats.s3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* On a phone the market word stands on its own line, so the words after it never move when it changes. */
+@media (max-width: 639px){.h1.stack{font-size:min(52px,var(--fit-word,100cqi),max(36px,var(--fit-rest,100cqi)))}.stack .rot{display:block;width:fit-content;margin:0 auto .06em}}

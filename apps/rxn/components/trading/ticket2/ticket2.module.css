@@ -1,0 +1,1065 @@
+/* The new ticket: one form, simple at first sight — the head's chips, Long | Short, the amount with its quick
+   shares, «More options» closed (the order type, the switches that open their fields under them, the rules), one line of
+   figures and one button. */
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* A label and what it names, held together: the amount with its shares, the order type with its kinds. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* «More options»: one quiet row while closed — what is on in the accent, else a hint of what is there. */
+.options {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.optionsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.optionsRow:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+.optionsLabel {
+  flex: none;
+}
+
+.optionsOn,
+.optionsHint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-caption);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionsOn {
+  color: var(--violet-soft);
+  font-weight: 700;
+}
+
+.optionsHint {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.optionsRow svg {
+  flex: none;
+  color: var(--text-dim);
+  transition: transform 0.2s ease;
+}
+
+.optionsRow[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optionsRow svg {
+    transition: none;
+  }
+}
+
+.optionsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 4px 0 14px;
+}
+
+/* Closed: out of sight and out of reach, still mounted (the rules answer for the button from inside). */
+.optionsBody[hidden] {
+  display: none;
+}
+
+/* Inside «More options» the switches need no hairlines of their own: the row's frame holds them. */
+.optionsBody .switches {
+  padding-block: 0;
+  border: 0;
+}
+
+/* The send bar of this ticket stands right under the figures: it never leaves a hole above it. */
+.ticket .send {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The head: the market's name, then the chips — margin mode, leverage, the Guard. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.headName {
+  margin-right: auto;
+  font-size: var(--type-base);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The chips as one: under the name together when beside it is too narrow; only a block narrower than all three splits them. */
+.headTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid rgba(238, 241, 255, 0.14);
+  border-radius: 7px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled),
+.chip:focus-visible {
+  color: var(--text);
+  border-color: rgba(153, 69, 255, 0.46);
+}
+
+.chip:disabled {
+  cursor: default;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.guardOn {
+  color: var(--long);
+  border-color: rgba(20, 241, 149, 0.32);
+}
+
+.guardOn:hover:not(:disabled),
+.guardOn:focus-visible {
+  color: var(--long);
+  border-color: rgba(20, 241, 149, 0.6);
+}
+
+/* The leverage chip is the leverage picker's own button, drawn as a chip. */
+.lever {
+  display: inline-flex;
+}
+
+.lever > div > button {
+  min-height: 28px;
+  border: 1px solid rgba(238, 241, 255, 0.14);
+  border-radius: 7px;
+}
+
+/* Long | Short: the two sides, each lit in its own colour. */
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.sideItem {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sideItem:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.sideLong[aria-checked='true'] {
+  background: rgba(20, 241, 149, 0.17);
+  color: var(--long);
+}
+
+.sideShort[aria-checked='true'] {
+  background: rgba(255, 75, 58, 0.17);
+  color: var(--short);
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.label b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Market | Limit | More ▾. */
+.kinds {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.kindItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kindItem[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.kindItem:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.kindItem svg {
+  flex: none;
+}
+
+/* «More»'s list: under the row, at its right edge. */
+.more {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  width: min(240px, 100%);
+  padding: 6px;
+  border: 1px solid rgba(153, 69, 255, 0.46);
+  border-radius: 12px;
+  background: linear-gradient(165deg, #1b1531, #0b0914);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* No room under the row (a short screen, the ticket low in its window): the list opens above it (`lib/trading/menu-room.ts`). */
+.moreUp {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.moreItem {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.moreItem small {
+  display: block;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 400;
+}
+
+.moreItem:hover,
+.moreItem:focus-visible,
+.moreItem[aria-checked='true'] {
+  background: rgba(153, 69, 255, 0.14);
+  outline: 0;
+}
+
+/* The amount's label and its «i»: side by side, the free money at the row's end. */
+.labelWith {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* The amount: one frame — the figure with its unit at the field's end, and under a hairline the other figure of the same
+   order (the position it opens, or the money a size takes). The frame lights as one while the figure is typed. */
+.money {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  transition: box-shadow 0.15s ease;
+}
+
+.money:focus-within {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 4px 0 12px;
+}
+
+.amount input {
+  flex: 1;
+  /* The whole height of its box takes the tap, not the line of its figures (27 px on a phone). */
+  align-self: stretch;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount input::placeholder {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* Under the figure, inside the frame: «10× → position $1,000 · 0.01714 BTC». */
+.says {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  border-top: 1px solid rgba(238, 241, 255, 0.06);
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(90deg, rgba(153, 69, 255, 0.1), rgba(153, 69, 255, 0.025));
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.saysLabel {
+  flex: none;
+  white-space: nowrap;
+}
+
+.saysFigure {
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.saysFigure b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.saysLow .saysFigure b {
+  color: var(--amber);
+}
+
+/* The unit: a button at the field's end, its list under it. */
+.unitBox {
+  position: relative;
+  flex: none;
+}
+
+.unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 52px;
+  height: 40px;
+  justify-content: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.unit:hover,
+.unit:focus-visible,
+.unit[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.12);
+}
+
+.unit:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.unit svg {
+  transition: transform 0.2s ease;
+}
+
+.unit[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.units {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 6;
+  width: 232px;
+  padding: 6px;
+  border: 1px solid rgba(153, 69, 255, 0.46);
+  border-radius: 12px;
+  background: linear-gradient(165deg, #1b1531, #0b0914);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.unitItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.unitItem:hover,
+.unitItem:focus-visible,
+.unitItem[aria-checked='true'] {
+  background: rgba(153, 69, 255, 0.14);
+  outline: 0;
+}
+
+.unitSign {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: rgba(238, 241, 255, 0.07);
+  font-size: var(--type-caption);
+}
+
+.unitWords {
+  flex: 1;
+  min-width: 0;
+}
+
+.unitWords small {
+  display: block;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 400;
+}
+
+.unitTick {
+  flex: none;
+  color: var(--violet-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money,
+  .unit svg {
+    transition: none;
+  }
+}
+
+/* 25 · 50 · 75 · 100 % of the free dollars, as the person's own money. */
+.shares {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.share {
+  min-width: 0;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.share:hover:not(:disabled),
+.share:focus-visible {
+  color: var(--text);
+}
+
+.share:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.share[aria-pressed='true'] {
+  border-color: rgba(153, 69, 255, 0.46);
+  background: rgba(153, 69, 255, 0.15);
+  color: var(--text);
+}
+
+.share:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+/* The switches: a column between two hairlines, each row a switch, its fields under it when on. */
+.switches {
+  display: flex;
+  flex-direction: column;
+  padding-block: 4px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+.toggle:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.knob {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: rgba(238, 241, 255, 0.13);
+  transition: background-color 0.2s ease;
+}
+
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #cfd3e6;
+  transition: transform 0.2s ease;
+}
+
+.toggle[aria-checked='true'] .knob {
+  background: var(--violet);
+}
+
+.toggle[aria-checked='true'] .knob::after {
+  background: #fff;
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob,
+  .knob::after {
+    transition: none;
+  }
+}
+
+/* A switch's fields: under its row, indented to its words. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 10px 44px;
+}
+
+.mini {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.input {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+}
+
+.input:focus-within {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.input input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.input span {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.narrow {
+  flex: 0 0 76px;
+}
+
+/* A target's price keeps room for its digits: past it, what follows goes to the next line. */
+.price {
+  flex: 1 0 128px;
+}
+
+.tiny {
+  flex: 0 0 56px;
+}
+
+.up {
+  color: var(--long);
+  font-variant-numeric: tabular-nums;
+}
+
+.down {
+  color: var(--short);
+  font-variant-numeric: tabular-nums;
+}
+
+.violet {
+  color: var(--violet-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  min-height: 32px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--violet-soft);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text:hover,
+.text:focus-visible {
+  color: var(--text);
+}
+
+.text:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.remove {
+  flex: none;
+  /* At the row's end, also when it goes to a line of its own. */
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  color: var(--short);
+}
+
+/* One line before the button: Margin · Liq. · Fee, and Details at its end. */
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.sum b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum .text {
+  min-height: 28px;
+  padding: 0 2px;
+}
+
+.sum > span {
+  white-space: nowrap;
+}
+
+/* «with DCA» over the line: its figures are the whole trade's, every DCA order filled. */
+.sum > .whole {
+  flex-basis: 100%;
+  color: var(--violet-soft);
+  font-weight: 700;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--well);
+  font-size: var(--type-caption);
+}
+
+/* The big button and the line under it. */
+.go {
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.play {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--practice);
+  font-size: var(--type-caption);
+  text-align: center;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.play:hover,
+.play:focus-visible {
+  color: var(--practice-top);
+  text-decoration: underline;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.spot {
+  align-self: flex-start;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  text-decoration: none;
+}
+
+.spot:hover,
+.spot:focus-visible {
+  color: var(--text);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* A finger, not a pointer: every control of the ticket is at least 44 px to touch. */
+@media (pointer: coarse) {
+  .chip,
+  .lever > div > button,
+  .share,
+  .text,
+  .remove,
+  .play {
+    min-height: 44px;
+  }
+
+  .remove {
+    width: 44px;
+  }
+
+  .tipClose {
+    width: 44px;
+    height: 44px;
+    margin: -8px -4px -8px 0;
+  }
+
+  .row,
+  .toggle,
+  .kindItem,
+  .sideItem,
+  .moreItem,
+  .unit {
+    min-height: 44px;
+  }
+
+  .input {
+    height: 44px;
+  }
+
+  /* The line's «Details» and the amount's unit too (28 and 38 px on a phone). */
+  .sum .text {
+    min-height: 44px;
+  }
+
+  .unit {
+    height: 44px;
+  }
+}
+
+/* ---------- Pre-Trade Strategy & Note Bar ---------- */
+
+.prePlan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prePlanBar {
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(238, 241, 255, 0.08);
+  background: rgba(14, 11, 28, 0.65);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.prePlanBar:hover,
+.prePlanBarOn {
+  border-color: rgba(201, 162, 255, 0.34);
+  color: var(--text);
+  background: rgba(153, 69, 255, 0.1);
+}
+
+.prePlanLead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.prePlanLead strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.prePlanLead small {
+  font-weight: 600;
+  color: #c9a2ff;
+  font-size: 10.5px;
+}
+
+.prePlanChip {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.prePlanStar {
+  color: #ffd48a;
+  font-size: 11px;
+}
+
+.prePlanChev {
+  flex: none;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.prePlanNotePreview {
+  margin: -2px 2px 0;
+  font-size: 11px;
+  color: #c9bdf5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prePlanBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(10, 8, 20, 0.85);
+  border: 1px solid rgba(153, 69, 255, 0.25);
+}
+
+.prePlanSelect,
+.prePlanInput {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(238, 241, 255, 0.12);
+  background: rgba(6, 5, 12, 0.85);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  outline: none;
+}
+
+.prePlanSelect:focus,
+.prePlanInput:focus {
+  border-color: rgba(201, 162, 255, 0.5);
+}
+
+.prePlanTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.prePlanTag {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 241, 255, 0.1);
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prePlanTagOn {
+  background: rgba(153, 69, 255, 0.24);
+  border-color: rgba(201, 162, 255, 0.45);
+  color: var(--text);
+}

@@ -1,0 +1,88 @@
+import type { Messages } from '../index.ts';
+
+/**
+ * Words of a results card, in Russian: what an account, one of RXN's algorithms in it, or an agent did over a
+ * period, from Hyperliquid fills and funding. Grid is «грид-бот», the scale order «ордер-сетка», Chase keeps its name
+ * (on the card in capitals: «ЧЕЙЗ»). Honest words only: every fee as charged, no promise of money; past results say
+ * nothing of the next.
+ */
+const results = {
+  card: {
+    practice: 'Демо · без реальных денег',
+    tagline: 'Все рынки. Один терминал.',
+    stamp: 'ДЕМО',
+    scope: '{scope, select, grid {ГРИД-БОТ} twap {TWAP} chase {ЧЕЙЗ} scale {ОРДЕР-СЕТКА} agent {АГЕНТ} other {СЧЁТ}}',
+    since: 'С {day}',
+    period: '{period, select, 24h {24 ЧАСА} 7d {7 ДНЕЙ} 30d {30 ДНЕЙ} weeks {{weeks, plural, =1 {ПОСЛЕДНЯЯ НЕДЕЛЯ} one {ПОСЛЕДНЯЯ # НЕДЕЛЯ} few {ПОСЛЕДНИЕ # НЕДЕЛИ} many {ПОСЛЕДНИЕ # НЕДЕЛЬ} other {ПОСЛЕДНИЕ # НЕДЕЛИ}}} other {ВСЁ ВРЕМЯ}}',
+    caption: '{practice, select, yes {Демо · } other {}}{kind, select, usd {Чистый PnL} account {Доходность к стоимости счёта} balance {Доходность к балансу} budget {Доходность к задействованному бюджету} other {Чистый PnL к объёму}} · {funding, select, yes {после комиссий и финансирования} part {после комиссий, финансирование учтено частично} other {после комиссий, без учёта финансирования}}',
+    second: '{pct} {kind, select, account {к стоимости счёта} balance {к балансу} other {к задействованному бюджету}}',
+    volume: 'Объём',
+    fees: 'Комиссии',
+    feeRate: 'Комиссии / объём',
+    funding: 'Финансирование',
+    count: '{unit, select, trades {Сделки} other {Закрытия}}',
+    winRate: '{unit, select, trades {Прибыльные сделки} other {Прибыльные закрытия}}',
+    drawdown: 'Просадка · закрытые',
+    open: '{n, plural, one {# открытая позиция} few {# открытые позиции} many {# открытых позиций} other {# открытой позиции}}',
+    fills: 'Исполнения',
+    closedOnly: 'Только закрытые позиции',
+    source: '{kind, select, practice {Демо-счёт · живые цены} agent {Выписки его исполнений на Hyperliquid} algo {Исполнения его ордеров на Hyperliquid} other {Исполнения и финансирование на Hyperliquid}} · {days}',
+  },
+  post: {
+    practice: 'Демо-счёт, без реальных денег.',
+    who: '{scope, select, account {Мой счёт на RXN} grid {Мой грид-бот на RXN} twap {Мои TWAP на RXN} chase {Мои ордера Chase на RXN} scale {Мои ордера-сетки на RXN} other {Агент {name} на RXN}}',
+    period: '{period, select, 24h {за последние 24 часа} 7d {за последние 7 дней} 30d {за последние 30 дней} weeks {{weeks, plural, =1 {за последнюю неделю} one {за последнюю # неделю} few {за последние # недели} many {за последние # недель} other {за последние # недели}}} other {за всё время}}',
+    head: '{who}, {period}: {result} {kind, select, usd {чистыми} account {к стоимости счёта} balance {к балансу} budget {к задействованному бюджету} other {чистыми к объёму}}, {funding, select, yes {после комиссий и финансирования} part {после комиссий, финансирование учтено частично} other {после комиссий, без учёта финансирования}}.',
+    since: 'с {day}',
+    open: '{n, plural, one {# ещё открытая позиция в него не вошла.} few {# ещё открытые позиции в него не вошли.} many {# ещё открытых позиций в него не вошли.} other {# ещё открытой позиции в него не вошли.}}',
+    past: 'Прошлые результаты ничего не говорят о том, что будет дальше.',
+    volume: 'объём {usd}',
+    feesUsd: 'комиссии {usd}',
+    feeRate: 'комиссии — {rate} от объёма',
+    count: '{unit, select, trades {{count, plural, one {# сделка} few {# сделки} many {# сделок} other {# сделки}}} other {{count, plural, one {# закрытие} few {# закрытия} many {# закрытий} other {# закрытия}}}}{has, select, yes {, прибыльных — {win}} other {}}',
+  },
+  link: {
+    title: '{practice, select, yes {Демо · } other {}}{who} · {period} {figure} · RXN',
+    who: '{scope, select, account {Счёт} grid {Грид-бот} twap {TWAP} chase {Chase} scale {Ордер-сетка} other {Агент {name}}}',
+    periodShort: '{period, select, 24h {24 ч} 7d {7 дней} 30d {30 дней} weeks {{weeks, plural, =1 {последняя неделя} one {последняя # неделя} few {последние # недели} many {последние # недель} other {последние # недели}}} other {всё время}}',
+    since: 'с {day}',
+    description: '{caption}. {where}, {days}. {tagline}',
+    where: '{kind, select, practice {Демо-счёт, живые цены, без реальных денег} agent {Еженедельные выписки его исполнений на Hyperliquid} algo {Исполнения его собственных ордеров на Hyperliquid} other {Исполнения и финансирование на Hyperliquid}}',
+    alt: 'Карточка результатов RXN: {practice, select, yes {демо, } other {}}{who}, {period}, {figure} — {caption}.',
+    trade: 'Открыть терминал',
+    agent: 'Смотреть {name} на RXN',
+    notePractice: 'Демо-счёт: живые цены, без реальных денег.',
+    noteLive: 'Карточку нарисовал в RXN трейдер по исполнениям и финансированию своего собственного счёта.',
+    noteAgent: 'Нарисована по еженедельным выпискам агента, считанным с Hyperliquid.',
+    noteRest: 'RXN показывает её в том виде, в каком ей поделились. Все комиссии учтены в ней так, как были списаны. Прошлые результаты ничего не говорят о том, что будет дальше.',
+    noteRestPractice: 'RXN показывает её в том виде, в каком ей поделились. Комиссии посчитаны так, как их списал бы RXN. Прошлые результаты ничего не говорят о том, что будет дальше.',
+    noteEarn: 'Тот, кто поделился этой ссылкой, может получить долю комиссий RXN с трейдеров, которые придут по ней.',
+  },
+  dialog: {
+    open: 'Результаты',
+    openLabel: 'Поделиться результатами за период',
+    title: 'Поделиться результатами',
+    period: 'Период',
+    periodTab: '{period, select, 24h {24 ч} 7d {7 дн.} 30d {30 дн.} weeks {{weeks} нед.} other {Всё}}',
+    scope: 'Чьи результаты',
+    scopeTab: '{scope, select, grid {Грид} twap {TWAP} chase {Chase} scale {Сетка} agent {Агент} other {Счёт}}',
+    reading: 'Читаем исполнения и финансирование с Hyperliquid…',
+    failed: 'Hyperliquid не ответил. Попробуйте снова через минуту.',
+    retry: 'Попробовать снова',
+    empty: 'За этот период исполнений нет.',
+    aboutDrawn: 'Рисуется в вашем браузере по {kind, select, practice {вашему демо-журналу} agent {еженедельным выпискам агента} other {исполнениям и финансированию вашего счёта на Hyperliquid}}. «Опубликовать в X» кладёт широкую карточку на отдельную ссылку rxn.gg/s/…: в RXN уходит только эта картинка и то, что на ней, и никогда — ваш адрес.',
+    aboutFees: 'Комиссии — это все комиссии по исполнениям, Hyperliquid и RXN вместе, в том размере, в каком они были списаны.',
+    aboutNet: 'Чистый PnL — это закрытый PnL исполнений за период минус все комиссии{funding, select, yes {, плюс полученное и минус уплаченное финансирование} other {}}. Открытые позиции в него не входят.',
+    aboutAlgo: 'Карточка алгоритма учитывает исполнения только его собственных ордеров. Финансирование начисляется на всю позицию, а не на ордера одного бота, поэтому оно не делится.',
+    aboutBase: '{kind, select, account {Без долларов доходность считается к средней стоимости вашего счёта за период, по данным Hyperliquid.} balance {Без долларов доходность считается к демо-балансу на начало периода.} budget {Без долларов доходность считается к среднему задействованному бюджету агента.} other {Без долларов результат считается к проторгованному объёму.}}',
+    aboutRound: 'Каждая цифра округлена в худшую сторону: прибыль и объём — вниз, убытки, комиссии и просадка — вверх.',
+    aboutTrades: 'Сделками считаются позиции, открытые с нуля, возвращённые к нулю и закрытые в этом периоде; позиция, открытая раньше первого считанного исполнения, не учитывается. Максимальная просадка — самое глубокое падение текущего чистого PnL, исполнение за исполнением.',
+    aboutPartner: 'В ссылке есть ваш партнёрский код, так что трейдеры, пришедшие по ней, — ваши.',
+    aboutPublic: 'Hyperliquid публикует исполнения вместе со счетами: точные суммы в долларах можно сопоставить с вашим адресом. Публикуйте то, что готовы с ним связать.',
+    readFrom: 'Hyperliquid отдаёт последние 10 000 исполнений: эта карточка начинается с {day}.',
+    fundingPart: 'Финансирование за этот период считано лишь частично.',
+    tagsSince: 'Ордера грида и TWAP различаются с самого начала; Chase и ордера-сетки — с 5 ноября 2026 г.',
+  },
+} satisfies Messages['results'];
+
+export default results;

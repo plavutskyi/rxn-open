@@ -1,0 +1,56 @@
+/* The autopilot's corner on the terminal: while a bot runs, its count and one red «Stop all». */
+.chip {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  background: rgba(14, 12, 28, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(255, 93, 110, 0.45), 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+}
+.name {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.stop {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  background: var(--short);
+  cursor: pointer;
+}
+.stop:disabled {
+  opacity: 0.5;
+}
+/* What the last «Stop all» could not stop: the chip grows a line under its button. */
+.chip:has(.left) {
+  flex-wrap: wrap;
+  max-width: min(380px, calc(100vw - 24px));
+  border-radius: 14px;
+}
+.left {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0 6px 4px 0;
+  color: var(--short);
+  font-size: 12px;
+  line-height: 1.35;
+}
+/* On the phone the terminal's foot is its Long and Short and the site's bar: no corner over them. Bots never run on a phone
+   (DCA and Trend run in the desktop app); its «Stop all» is rxn.gg/autopilot's. */
+@media (max-width: 899px) {
+  .chip {
+    display: none;
+  }
+}

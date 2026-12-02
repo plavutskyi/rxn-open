@@ -1,0 +1,390 @@
+/* The Community Cup: the account pages' calm look (../account/page.module.css) and the competitions'
+   table (../competitions/community.module.css) — the cup's name at reading size, one orange action in its own card, the
+   prize (or the plain line that there is none) and the terms in short beside it, then the tables. Tokens from
+   app/globals.css. */
+
+.hook {
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.start {
+  max-width: 640px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---------- Above the fold: the action and the terms side by side on a desk ---------- */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.terms {
+  padding: 22px 22px 18px;
+}
+.termsTitle {
+  margin: 0 0 10px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.terms ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.prize {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.prize strong {
+  font-weight: 600;
+}
+.prizeLine {
+  font-variant-numeric: tabular-nums;
+}
+.noPrize {
+  margin: 0 0 14px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.links a {
+  color: var(--violet-soft);
+  text-decoration: none;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- The join card ---------- */
+
+.joinCard {
+  padding: 26px 22px;
+}
+.place {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.placeTitle {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.placeLine {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.checks {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.checks li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.checks li::before {
+  flex: none;
+  width: 14px;
+  text-align: center;
+  font-weight: 700;
+}
+.ok::before {
+  content: '✓';
+  color: var(--long);
+}
+.miss::before {
+  content: '·';
+  color: var(--action-top);
+}
+.unread::before {
+  content: '…';
+  color: var(--text-faint);
+}
+.miss {
+  color: var(--text);
+}
+.unread {
+  color: var(--text-faint);
+}
+
+/* ---------- While the teams gather: the teams to choose, the join beside the terms ---------- */
+
+.pickCard {
+  margin-bottom: 16px;
+  padding: 20px 22px 22px;
+}
+.pickLine {
+  max-width: 640px;
+  margin: 6px 0 14px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.pickList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pickTeam {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pickTeam:hover {
+  border-color: var(--edge);
+}
+.pickTeam:focus-visible {
+  outline: 2px solid var(--edge-focus);
+  outline-offset: 2px;
+}
+.pickTeam[aria-pressed='true'] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.pickName {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pickFacts {
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.pickNote {
+  margin: 14px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.pickJoin {
+  scroll-margin: 72px 0 88px;
+  display: grid;
+  gap: 10px;
+}
+.pickLink {
+  justify-self: start;
+  color: var(--violet-soft);
+  font-size: 14px;
+  text-decoration: none;
+}
+.pickLink:hover {
+  text-decoration: underline;
+}
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 20px 18px;
+  list-style: none;
+}
+.roster li {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-top: 16px;
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px 20px 6px;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sectionLine {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.teamLink {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+.teamLink:hover {
+  text-decoration: underline;
+}
+.reason {
+  white-space: normal;
+  text-align: left;
+  color: var(--text-dim);
+}
+.txLink {
+  color: var(--violet-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+.risk {
+  margin: 18px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- The rules ---------- */
+
+.rules {
+  max-width: 760px;
+}
+.rules section {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.rules h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.rules p {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.changes {
+  margin: 0;
+  padding: 0 0 0 18px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* ---------- The bar's button ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 104, 28, 0.38);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--action);
+}
+.chip:hover {
+  border-color: var(--action);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .joinCard {
+    padding: 22px 16px;
+  }
+  .pickCard {
+    padding: 18px 16px;
+  }
+  .pickList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roster {
+    padding: 6px 14px 16px;
+  }
+  .terms {
+    padding: 18px 16px 14px;
+  }
+  .sectionHead {
+    padding: 14px 14px 4px;
+  }
+  .hook {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .chip {
+    padding: 0 9px;
+  }
+}

@@ -1,0 +1,774 @@
+/* The Scalp desk's trading ladder (`RXN_DOM`), in the desk's tokens (`scalp.module.css`): RXN Figures for every number,
+   so prices and sizes stand in columns; one row a price, 16 px high — forty rows and more on a 1080 screen, as a
+   scalper's ladder stands. The rows are buttons a keyboard and a screen reader reach; their bars are quiet, from the
+   price outwards. The tape's circles stand in a strip beside the rows, each on the row of its price. */
+
+.dom {
+  composes: tokens from './scalp.module.css';
+  --tape-w: 64px;
+  --dom-cols: 44px minmax(0, 1fr) minmax(64px, auto) minmax(0, 1fr);
+  --dom-areas: 'traded buy price sell';
+  --dom-cols-pnl: 44px minmax(0, 1fr) minmax(64px, auto) minmax(0, 1fr) 56px;
+  --dom-areas-pnl: 'traded buy price sell pnl';
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ryntra-text);
+}
+
+.dom[data-compact] {
+  --dom-cols: minmax(0, 1fr) minmax(56px, auto) minmax(0, 1fr);
+  --dom-areas: 'buy price sell';
+  --dom-cols-pnl: minmax(0, 1fr) minmax(56px, auto) minmax(0, 1fr) 50px;
+  --dom-areas-pnl: 'buy price sell pnl';
+}
+
+.head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ryntra-space-2);
+  min-height: 24px;
+  padding: 0 var(--ryntra-space-1) 0 var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The depth's own age beside the prices': quiet while young, amber once the levels past the best may have moved. */
+.depthAge {
+  color: var(--ryntra-muted);
+  white-space: nowrap;
+}
+
+.depthAge::before {
+  content: '·';
+  margin-inline-end: 5px;
+}
+
+.depthAge[data-old] {
+  color: var(--ryntra-warn-text);
+}
+
+/* Depth past its age: the sizes stand quieter — the best prices still trade. */
+.rows[data-depth-old] .size {
+  opacity: 0.55;
+}
+
+/* The book's age, always in sight: green while it is young enough to trade from, amber once it is not. */
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ryntra-muted);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ryntra-muted);
+}
+
+.state[data-tone='live'] {
+  color: var(--ryntra-up-text);
+}
+
+.state[data-tone='live'] .dot {
+  background: var(--ryntra-up);
+}
+
+.state[data-tone='off'] {
+  color: var(--ryntra-warn-text);
+}
+
+.state[data-tone='off'] .dot {
+  background: var(--ryntra-warn);
+}
+
+.speed {
+  margin-inline-start: auto;
+  color: var(--ryntra-muted);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.step select {
+  max-width: 76px;
+  height: 20px;
+  padding: 0 2px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: var(--ryntra-bg);
+  color: var(--ryntra-text);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+}
+
+.stepBtn,
+.centre {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.stepBtn:hover:not(:disabled),
+.centre:hover {
+  border-color: var(--ryntra-border-hover);
+  color: var(--ryntra-text);
+}
+
+.stepBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The price went past the rows while they stood still: the way back says where it went. */
+.centre[data-away] {
+  border-color: var(--ryntra-brand);
+  color: var(--ryntra-brand-text);
+}
+
+.stepBtn:focus-visible,
+.centre:focus-visible,
+.step select:focus-visible,
+.act:focus-visible,
+.guard:focus-visible,
+.x:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: var(--ryntra-focus-offset);
+}
+
+.cols,
+.row {
+  display: grid;
+  grid-template-columns: var(--dom-cols);
+  grid-template-areas: var(--dom-areas);
+}
+
+.cols[data-pnl],
+.rows[data-pnl] .row {
+  grid-template-columns: var(--dom-cols-pnl);
+  grid-template-areas: var(--dom-areas-pnl);
+}
+
+.cols {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 1px 0 1px var(--tape-w);
+  border-bottom: 1px solid var(--ryntra-border);
+  color: var(--ryntra-muted);
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cols > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The tape's filter over its strip: every order, or those over $1K, $10K, $100K — a press goes on to the next. */
+.tapeFilter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--tape-w);
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--ryntra-border);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  cursor: pointer;
+}
+
+.tapeFilter:hover {
+  color: var(--ryntra-text);
+}
+
+.rows {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding-left: var(--tape-w);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.rows[data-dragging] {
+  cursor: grabbing;
+}
+
+/* A key held with the click: V for a stop, C for a take-profit or a stop-loss — the rows say a click is not a plain one. */
+.dom[data-held] .rows {
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px var(--ryntra-brand);
+}
+
+.tape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-inline-end: 1px solid var(--ryntra-border);
+}
+
+.bubbleBuy,
+.bubbleSell {
+  fill-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.bubbleBuy {
+  fill: var(--ryntra-up);
+  stroke: var(--ryntra-up);
+}
+
+.bubbleSell {
+  fill: var(--ryntra-down);
+  stroke: var(--ryntra-down);
+}
+
+.bubbleText {
+  fill: var(--ryntra-text);
+  font-family: var(--ryntra-font-mono);
+  font-size: 8px;
+}
+
+.row {
+  flex: 0 0 16px;
+  height: 16px;
+}
+
+.row[data-beyond] {
+  opacity: 0.45;
+}
+
+/* Inside the spread: no side rests there. */
+.row:not([data-side]):not([data-beyond]) {
+  background: color-mix(in srgb, var(--ryntra-muted) 6%, transparent);
+}
+
+.row[data-hover] {
+  background: var(--ryntra-surface-hover);
+}
+
+.row[data-drop] {
+  box-shadow: inset 0 0 0 1px var(--ryntra-brand);
+}
+
+.cell {
+  --share: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* The size's bar: quiet, from the price outwards. */
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: calc(var(--share) * 100%);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.buy {
+  grid-area: buy;
+  justify-content: flex-end;
+  color: var(--ryntra-up-text);
+}
+
+.buy::before {
+  right: 0;
+  background: var(--ryntra-up);
+}
+
+.sell {
+  grid-area: sell;
+  justify-content: flex-start;
+  color: var(--ryntra-down-text);
+}
+
+.sell::before {
+  left: 0;
+  background: var(--ryntra-down);
+}
+
+.cell:hover {
+  background: color-mix(in srgb, var(--ryntra-text) 8%, transparent);
+}
+
+.cell:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: -2px;
+}
+
+.cell[data-best] {
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+/* Densities: the market's two thresholds in dollars, the second one louder. */
+.cell[data-density='1'] {
+  background: color-mix(in srgb, var(--ryntra-warn) 14%, transparent);
+}
+
+.cell[data-density='2'] {
+  background: color-mix(in srgb, var(--ryntra-warn) 32%, transparent);
+  color: var(--ryntra-text);
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.cell[data-busy] {
+  opacity: 0.6;
+}
+
+.size {
+  position: relative;
+}
+
+/* The person's own: on the edge nearest the price, theirs to drag. */
+.own,
+.ownStop {
+  position: relative;
+  padding: 0 3px;
+  border: 1px solid var(--ryntra-brand);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ryntra-brand) 22%, transparent);
+  color: var(--ryntra-text);
+  line-height: 12px;
+  cursor: grab;
+}
+
+/* A stop entry waits: dashed, not dragged — a cross takes it, V and a click put it elsewhere. */
+.ownStop {
+  border-style: dashed;
+  background: transparent;
+  cursor: inherit;
+}
+
+.buy .own,
+.buy .ownStop {
+  order: 3;
+}
+
+.buy .flash {
+  order: 2;
+}
+
+.flash {
+  position: relative;
+  padding: 0 3px;
+  border-radius: 3px;
+  color: var(--ryntra-down-text);
+  font-size: 10px;
+}
+
+.flash[data-ok] {
+  color: var(--ryntra-up-text);
+}
+
+/* Taken in part, or no answer yet: neither done nor refused. */
+.flash[data-mark='part'],
+.flash[data-mark='maybe'] {
+  color: var(--ryntra-warn-text);
+}
+
+/* The cross beside the person's own: at the cell's inner edge, by the price and by the order it cancels — the cell
+   keeps that room free. */
+.x {
+  z-index: 1;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ryntra-brand) 30%, var(--ryntra-bg));
+  color: var(--ryntra-text);
+  font: inherit;
+  font-size: 11px;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.x:hover {
+  background: var(--ryntra-down);
+  color: var(--ryntra-bg);
+}
+
+.xBuy {
+  grid-area: buy;
+  justify-self: end;
+  margin-inline-end: 2px;
+}
+
+.xSell {
+  grid-area: sell;
+  justify-self: start;
+  margin-inline-start: 2px;
+}
+
+.buy[data-mine],
+.buy[data-stop] {
+  padding-inline-end: 19px;
+}
+
+.sell[data-mine],
+.sell[data-stop] {
+  padding-inline-start: 19px;
+}
+
+.price {
+  grid-area: price;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 3px;
+  color: var(--ryntra-muted);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.price[data-exit] {
+  cursor: grab;
+}
+
+.row[data-best] .price,
+.row[data-marks] .price {
+  color: var(--ryntra-text);
+}
+
+.row[data-marks~='entry'] .price {
+  box-shadow: inset 0 0 0 1px var(--ryntra-muted);
+  border-radius: 2px;
+}
+
+.row[data-marks~='liquidation'] .price {
+  box-shadow: inset 0 0 0 1px var(--ryntra-warn);
+  border-radius: 2px;
+}
+
+.marks {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--ryntra-muted);
+  color: var(--ryntra-bg);
+  font-size: 9px;
+  line-height: 11px;
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.mark[data-mark='liquidation'] {
+  background: var(--ryntra-warn);
+}
+
+.mark[data-mark='tp'] {
+  background: var(--ryntra-up);
+}
+
+.mark[data-mark='sl'] {
+  background: var(--ryntra-down);
+}
+
+/* The trades at the price since the desk began counting: bought in the rising colour, sold in the falling one. */
+.traded {
+  --traded: 0;
+  --bought: 0;
+  grid-area: traded;
+  position: relative;
+  padding: 0 3px;
+  overflow: hidden;
+  color: var(--ryntra-muted);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.traded::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: calc(var(--traded) * 100%);
+  background: linear-gradient(to right, var(--ryntra-up) calc(var(--bought) * 100%), var(--ryntra-down) calc(var(--bought) * 100%));
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.pnl {
+  grid-area: pnl;
+  padding: 0 3px;
+  overflow: hidden;
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.pnl[data-dir='up'] {
+  color: var(--ryntra-up-text);
+}
+
+.pnl[data-dir='down'] {
+  color: var(--ryntra-down-text);
+}
+
+.foot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: var(--ryntra-space-2);
+  padding: 3px var(--ryntra-space-2);
+  border-top: 1px solid var(--ryntra-border);
+}
+
+/* Two lines at most: how far the row is from the best price, what the press would place and what it costs — or what a press did. */
+.line {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ryntra-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line[data-tone='info'] {
+  color: var(--ryntra-text);
+}
+
+.line[data-tone='good'] {
+  color: var(--ryntra-up-text);
+}
+
+.line[data-tone='bad'] {
+  color: var(--ryntra-warn-text);
+}
+
+.ruler {
+  margin-inline-end: 6px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ryntra-brand) 16%, transparent);
+  color: var(--ryntra-brand-text);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.spread {
+  flex: 0 0 auto;
+  color: var(--ryntra-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The position under the ladder: its size, entry and what closing now makes; Close, Reverse, Cancel all and the Guard. */
+.position {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--ryntra-space-2);
+  min-height: 32px;
+  padding: 4px var(--ryntra-space-2);
+  border-top: 1px solid var(--ryntra-border);
+  background: color-mix(in srgb, var(--ryntra-muted) 5%, transparent);
+}
+
+.position[data-side='long'] {
+  box-shadow: inset 2px 0 0 var(--ryntra-up);
+}
+
+.position[data-side='short'] {
+  box-shadow: inset 2px 0 0 var(--ryntra-down);
+}
+
+.posFigures {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.posSide {
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.posSide[data-side='long'] {
+  color: var(--ryntra-up-text);
+}
+
+.posSide[data-side='short'] {
+  color: var(--ryntra-down-text);
+}
+
+.posEntry,
+.posMore {
+  color: var(--ryntra-muted);
+}
+
+.posPnl {
+  font-size: 12px;
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+/* The foot's dollars and percent on one count: after the closing fee and the funding, said so. */
+.posNet {
+  margin-inline-start: 4px;
+  color: var(--ryntra-muted);
+  font-size: 10px;
+  font-weight: normal;
+}
+
+.posPnl[data-dir='up'],
+.posMore[data-dir='up'] {
+  color: var(--ryntra-up-text);
+}
+
+.posPnl[data-dir='down'],
+.posMore[data-dir='down'] {
+  color: var(--ryntra-down-text);
+}
+
+.posNone {
+  color: var(--ryntra-muted);
+}
+
+.posActs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.act,
+.guard {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.act:hover:not(:disabled),
+.guard:hover {
+  border-color: var(--ryntra-border-hover);
+}
+
+.act:disabled {
+  color: var(--ryntra-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.guard[aria-checked='true'] {
+  border-color: var(--ryntra-up);
+  color: var(--ryntra-up-text);
+}
+
+.guard[aria-checked='false'] {
+  color: var(--ryntra-muted);
+}
+
+.dom[data-compact] .head {
+  gap: var(--ryntra-space-1);
+  padding: 0 var(--ryntra-space-1);
+}
+
+.dom[data-compact] .cell {
+  padding: 0 3px;
+}
+
+.dom[data-compact] .foot,
+.dom[data-compact] .position {
+  padding-inline: var(--ryntra-space-1);
+}
+
+/* A narrow ladder (several markets side by side) keeps a cell for the size and the person's own: an order's time stays in
+   the line under the rows and at the head. */
+.dom[data-compact] .flash {
+  display: none;
+}
+
+/* …and where the person's own order rests there, the cell shows it in place of the book's size (said to a screen reader). */
+.dom[data-compact] .cell[data-mine] .size {
+  display: none;
+}
+
+/* A narrow ladder keeps its speed in the line and its spread out of the foot: the rows keep the width. */
+.dom[data-compact] .speed,
+.dom[data-compact] .spread {
+  display: none;
+}
+
+.dom[data-compact] .step select {
+  max-width: 60px;
+}
+
+.dom[data-compact] .step {
+  margin-inline-start: auto;
+}

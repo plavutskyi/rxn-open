@@ -1,0 +1,45 @@
+{
+  "name": "@rxn/sdk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A thin TypeScript client for RXN: the read-only REST API at rxn.gg/v1 with types from its OpenAPI, webhook signatures, and RXN's MCP server over stdio — paper first. RXN's server works out every number; the SDK only carries them.",
+  "license": "UNLICENSED",
+  "homepage": "https://rxn.gg/docs/developers#sdk",
+  "keywords": [
+    "hyperliquid",
+    "perps",
+    "mcp",
+    "ai-agents",
+    "openapi",
+    "webhooks"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "openapi.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "openapi": "node --no-warnings scripts/openapi.mjs",
+    "prepare": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs && node --no-warnings scripts/openapi.mjs --check",
+    "prepublishOnly": "node scripts/publish-guard.mjs",
+    "test": "node --test --no-warnings \"test/*.test.mjs\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

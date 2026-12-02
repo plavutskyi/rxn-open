@@ -1,0 +1,359 @@
+/* rxn.gg/daily: the account pages' calm look (../account/page.module.css) — the day's question in its own card
+   with its two answers, the streak beside it, yesterday's crowd and the board under them. One action a screen: the
+   answer; after it, nothing shouts. Tokens from app/globals.css. */
+
+.head {
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 10px;
+  color: var(--violet-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 118;
+  font-stretch: 118%;
+  font-size: 34px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.side {
+  display: grid;
+  gap: 16px;
+}
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+/* Neither card has its crowd yet: no row at all. One that has stands the row's whole width. */
+.lower:empty {
+  display: none;
+}
+.lower > :only-child {
+  grid-column: 1 / -1;
+}
+
+.pad {
+  padding: 24px;
+}
+
+/* ---------- The question ---------- */
+
+.ask {
+  margin: 0;
+  /* The UI face, as the account pages' figures: the display face draws its zero barred, and the question says 00:00. */
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 108;
+  font-stretch: 108%;
+  font-size: 28px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.price {
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+.picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-stretch: 112%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 180ms, box-shadow 180ms, transform 120ms;
+}
+.pick:active {
+  transform: translateY(1px);
+}
+.pick:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.pick svg {
+  width: 18px;
+  height: 18px;
+}
+.higher {
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.45);
+}
+.higher:hover:not(:disabled) {
+  background: rgba(20, 241, 149, 0.1);
+}
+.higher svg {
+  color: var(--long);
+}
+.lowerPick {
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.5);
+}
+.lowerPick:hover:not(:disabled) {
+  background: rgba(255, 75, 58, 0.1);
+}
+.lowerPick svg {
+  color: var(--short);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 16px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.said {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: 15px;
+}
+.said p {
+  margin: 0;
+}
+.said p + p {
+  margin-top: 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.cheer {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(153, 69, 255, 0.22), rgba(153, 69, 255, 0.06));
+  color: var(--text);
+  font-weight: 600;
+}
+.fine {
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- The streak ---------- */
+
+.big {
+  margin: 4px 0 0;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 108;
+  font-stretch: 108%;
+  font-size: 40px;
+  line-height: 1;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dot {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.08);
+}
+.dot[data-mark='answered'] {
+  background: var(--violet);
+}
+.dot[data-mark='frozen'] {
+  background: #7cc4ff;
+}
+.dot[data-mark='today'] {
+  box-shadow: inset 0 0 0 1px var(--violet-soft);
+  background: transparent;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.warn {
+  margin: 12px 0 0;
+  color: var(--action-top, #ffb23f);
+  font-size: 13px;
+}
+.who {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.who p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.wallets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Together ---------- */
+
+.h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.line {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.link {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* ---------- Yesterday and the board ---------- */
+
+.settle {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.bars {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.board {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: place;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.board li::before {
+  counter-increment: place;
+  content: counter(place);
+  width: 20px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.board li span:last-child {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+.empty {
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.leagueLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 16px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.leagueLink a {
+  color: var(--violet-soft);
+  font-weight: 600;
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .title {
+    font-size: 26px;
+  }
+  .grid,
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pad {
+    padding: 20px 16px;
+  }
+  .ask {
+    font-size: 22px;
+  }
+  .pick {
+    min-height: 56px;
+    font-size: 16px;
+  }
+  .big {
+    font-size: 34px;
+  }
+}
+
+/* A card's name with its «i» at the far end. */
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.labelRow > p {
+  margin: 0;
+}

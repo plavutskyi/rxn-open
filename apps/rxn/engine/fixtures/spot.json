@@ -1,0 +1,161 @@
+[
+ {
+  "tokens": [
+   {
+    "name": "USDC",
+    "szDecimals": 8,
+    "weiDecimals": 8,
+    "index": 0,
+    "tokenId": "0x6d1e7cde53ba9467b783cb7c530ce054",
+    "isCanonical": true,
+    "evmContract": null,
+    "fullName": null
+   },
+   {
+    "name": "PURR",
+    "szDecimals": 0,
+    "weiDecimals": 5,
+    "index": 1,
+    "tokenId": "0x00000000000000000000000000000001",
+    "isCanonical": true,
+    "evmContract": null,
+    "fullName": null
+   },
+   {
+    "name": "HYPE",
+    "szDecimals": 2,
+    "weiDecimals": 8,
+    "index": 150,
+    "tokenId": "0x00000000000000000000000000000096",
+    "isCanonical": false,
+    "evmContract": {
+     "address": "0x2222222222222222222222222222222222222222",
+     "evm_extra_wei_decimals": 0
+    },
+    "fullName": "Hyperliquid"
+   },
+   {
+    "name": "UBTC",
+    "szDecimals": 5,
+    "weiDecimals": 10,
+    "index": 197,
+    "tokenId": "0x000000000000000000000000000000c5",
+    "isCanonical": false,
+    "evmContract": {
+     "address": "0x5555555555555555555555555555555555555555",
+     "evm_extra_wei_decimals": -2
+    },
+    "fullName": "Unit Bitcoin"
+   },
+   {
+    "name": "QUIET",
+    "szDecimals": 1,
+    "weiDecimals": 6,
+    "index": 251,
+    "tokenId": "0x000000000000000000000000000000fb",
+    "isCanonical": false,
+    "evmContract": null,
+    "fullName": null
+   }
+  ],
+  "universe": [
+   {
+    "name": "PURR/USDC",
+    "tokens": [
+     1,
+     0
+    ],
+    "index": 0,
+    "isCanonical": true
+   },
+   {
+    "name": "@107",
+    "tokens": [
+     150,
+     0
+    ],
+    "index": 107,
+    "isCanonical": false
+   },
+   {
+    "name": "@142",
+    "tokens": [
+     197,
+     0
+    ],
+    "index": 142,
+    "isCanonical": false
+   },
+   {
+    "name": "@250",
+    "tokens": [
+     251,
+     0
+    ],
+    "index": 250,
+    "isCanonical": false
+   },
+   {
+    "name": "@300",
+    "tokens": [
+     400,
+     0
+    ],
+    "index": 300,
+    "isCanonical": false
+   }
+  ]
+ },
+ [
+  {
+   "prevDayPx": "47.02",
+   "dayNtlVlm": "402300000.0",
+   "markPx": "47.3",
+   "midPx": "47.305",
+   "circulatingSupply": "333900000.0",
+   "coin": "@107",
+   "totalSupply": "999800000.0",
+   "dayBaseVlm": "8500000.0"
+  },
+  {
+   "prevDayPx": "0.1621",
+   "dayNtlVlm": "412000.0",
+   "markPx": "0.1598",
+   "midPx": "0.15985",
+   "circulatingSupply": "596000000.0",
+   "coin": "PURR/USDC",
+   "totalSupply": "596000000.0",
+   "dayBaseVlm": "2570000.0"
+  },
+  {
+   "prevDayPx": "108700.0",
+   "dayNtlVlm": "61200000.0",
+   "markPx": "109190.0",
+   "midPx": null,
+   "circulatingSupply": "2100.0",
+   "coin": "@142",
+   "totalSupply": "2100.0",
+   "dayBaseVlm": "560.0"
+  },
+  {
+   "prevDayPx": "0.02",
+   "dayNtlVlm": "0.0",
+   "markPx": "0.02",
+   "midPx": null,
+   "circulatingSupply": "1000000.0",
+   "coin": "@250",
+   "totalSupply": "1000000.0",
+   "dayBaseVlm": "0.0"
+  },
+  {
+   "prevDayPx": "1.0",
+   "dayNtlVlm": "5.0",
+   "markPx": "1.0",
+   "midPx": null,
+   "circulatingSupply": "1.0",
+   "coin": "@300",
+   "totalSupply": "1.0",
+   "dayBaseVlm": "5.0"
+  }
+ ]
+]

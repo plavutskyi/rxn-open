@@ -1,0 +1,24 @@
+{
+  "name": "@rxn/agent-template",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Your AI agent on RXN, from nothing: one rule, a mandate on paper, RXN's SDK — it reads a market, sizes from risk and trades $10,000 of play money on Hyperliquid's live prices. Nothing signed or sent.",
+  "license": "UNLICENSED",
+  "homepage": "https://rxn.gg/docs/build",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --no-warnings agent.ts",
+    "test": "node --test --no-warnings \"test/*.test.mjs\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rxn/sdk": "file:../rxn-sdk"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

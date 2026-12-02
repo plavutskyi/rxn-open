@@ -1,0 +1,118 @@
+/*
+ * The one suggestion of a language: a quiet strip over the page, above RXN's bar, in the page's own flow — it pushes the
+ * page down by its height and scrolls away with it, so it never stands over anything the page shows (9.11: the card at
+ * the foot covered a page's last lines and, on a phone, the text over the tabs).
+ */
+/* The strip's place, kept from the first paint on a page the bar's script marked (`HINT_ATTR`). */
+:global(:root[data-lang-hint]) .slot {
+  min-height: 48px;
+}
+
+.hint {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 6px max(var(--gutter), env(safe-area-inset-right, 0px)) 6px max(var(--gutter), env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--edge);
+  background: var(--glass);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.line {
+  color: var(--text-dim);
+  min-width: 0;
+}
+
+.go {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--action);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.go:hover {
+  background: var(--action-top);
+}
+
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--text);
+}
+
+.close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.go:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--edge-focus);
+  outline-offset: 2px;
+}
+
+/* A finger's target: 44 px. */
+@media (pointer: coarse) {
+  .go {
+    min-height: 44px;
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* On a phone the strip stays one quiet row over the page: the line in the reader's words and the way to it as a link in
+   the action's colour — never a slab of orange across the first screen. */
+@media (max-width: 520px) {
+  :global(:root[data-lang-hint]) .slot {
+    min-height: 44px;
+  }
+  .hint {
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .line {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .go {
+    padding: 0 8px;
+    background: none;
+    color: var(--action);
+  }
+  .go:hover {
+    background: none;
+    color: var(--action-top);
+  }
+}

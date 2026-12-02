@@ -1,0 +1,1608 @@
+/* rxn.gg/spot as a spot market. On a desk: the perps terminal's layout — the pair's head over everything, the chart, the
+   book and the trades as tabs, the ticket on the right, the account's tabs under the chart; the pairs in the terminal's
+   market window. On a phone: one column. Tokens from app/globals.css. */
+
+.page {
+  --radius: 10px;
+  --panel: linear-gradient(180deg, rgba(22, 18, 40, 0.86), rgba(9, 8, 15, 0.92));
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 50% -160px, rgba(153, 69, 255, 0.12), transparent 70%),
+    var(--ink-deep);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: var(--type-body);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.main {
+  padding: 8px max(8px, env(safe-area-inset-left, 0px)) 40px;
+}
+
+/* The desk sits in the terminal's gutter: 16 px around, 8 between its blocks. */
+@media (min-width: 1024px) {
+  .main {
+    padding: 8px 16px 16px;
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.reading {
+  margin: 120px auto;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.quiet {
+  margin: 0;
+  padding: 10px 2px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.bad {
+  margin: 0;
+  color: var(--short);
+  font-size: var(--type-small);
+}
+
+.good {
+  margin: 0;
+  color: var(--long);
+  font-size: var(--type-small);
+}
+
+/* Said before the button, not wrong: a limit that would fill at once. */
+.warn {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  border-left: 2px solid var(--amber);
+  padding-left: 8px;
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.alert {
+  color: var(--amber);
+}
+
+/* ---------- The desk ---------- */
+
+/*
+ * The perps terminal's own layout and frames (`lib/blocks.ts` `presetOf('trade')`, `components/window`): the chart takes
+ * what the book and the ticket leave — the book's column a fifth of the width (240–320 px), the ticket's 22.7 % (280–360
+ * px) — the ticket runs the whole height, and the account's tabs lie under the chart and the book, 24 % of the height
+ * (220–280 px), scrolling inside as the terminal's positions do. The desk fills the screen under the site's header; the pairs open from the
+ * pair's name in the terminal's market window, never as a column of their own.
+ */
+.desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 20vw, 320px) clamp(280px, 22.7vw, 360px);
+  grid-template-rows: auto minmax(260px, 1fr) clamp(260px, 27vh, 300px);
+  grid-template-areas:
+    'head head head'
+    'chart book ticket'
+    'mine mine ticket';
+  gap: 8px;
+  /* A height of its own, as the terminal's windows have: the book's levels never stretch the chart's row. */
+  height: max(640px, calc(100dvh - 82px));
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 3px;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 22px 48px -22px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.deskHead {
+  grid-area: head;
+  position: relative;
+  /* Edge to edge under the site's header, as the terminal's market row. */
+  margin: -8px -16px 0;
+}
+
+.deskChart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+}
+
+.deskChart > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+/* A block's head drawn as the terminal's, without its drag: these blocks stay where the layout puts them. */
+.blockHead {
+  cursor: default;
+  touch-action: auto;
+  user-select: auto;
+}
+
+.blockHead:active {
+  cursor: default;
+}
+
+.deskBook {
+  grid-area: book;
+  display: flex;
+  flex-direction: column;
+}
+
+.deskTicket {
+  grid-area: ticket;
+  overflow: visible;
+}
+
+.deskMine {
+  grid-area: mine;
+  display: flex;
+  flex-direction: column;
+}
+
+.deskMine > section {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The tabs keep their height while what is under them scrolls. */
+.deskMine .tabs {
+  flex: none;
+}
+
+/* The book and the trades: two tabs of one column, as the terminal's book block. */
+.bookTabs {
+  display: flex;
+  gap: 18px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.05);
+}
+
+.bookTabs .tab {
+  height: 36px;
+  padding: 0;
+}
+
+.bookTabs .tab[aria-selected='true'] {
+  border-bottom-color: var(--action);
+}
+
+.bookPane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.deskBook[data-side='book'] .bookPane[data-pane='trades'],
+.deskBook[data-side='trades'] .bookPane[data-pane='book'] {
+  display: none;
+}
+
+/* ---------- The pair's head ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(11, 10, 20, 0.72), rgba(6, 5, 12, 0.55));
+  white-space: nowrap;
+}
+
+.headName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+}
+
+.headName b {
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* The terminal's market button: the symbol, a chevron, the market window under it. */
+.headPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px 0 10px;
+  margin-left: -10px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.headPick[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.08);
+}
+
+.headPhone .headPick {
+  height: 40px;
+  margin-left: 0;
+  border-radius: 8px;
+}
+
+.headPickIcon {
+  color: var(--text-faint);
+}
+
+@media (hover: hover) {
+  .headPick:hover {
+    background: rgba(238, 241, 255, 0.08);
+  }
+}
+
+.headPrice {
+  font-size: var(--type-figure);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  min-width: 96px;
+}
+
+.headStat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.headStat small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  white-space: nowrap;
+}
+
+.headStat b {
+  font-size: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leverage {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(153, 69, 255, 0.4);
+  border-radius: 999px;
+  color: var(--violet-soft);
+  font-size: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .leverage:hover {
+    background: rgba(153, 69, 255, 0.14);
+    color: var(--text);
+  }
+}
+
+.headPhone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+/* Pair selector on the left, live price + 24h change neatly stacked on the right to mirror Perps. */
+.headPhoneTop {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.headPhoneTop .headName {
+  min-width: 0;
+}
+
+.headPhoneTop .leverage {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: var(--type-micro);
+}
+
+.headPhonePrice {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  line-height: 1.15;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.headPhonePrice b {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.headPhonePrice span {
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+/* Keep day range, volume and basis on one compact horizontal strip so chart and order book stay above the fold. */
+.headPhoneStats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding-bottom: 1px;
+}
+
+.headPhoneStats .headStat {
+  flex: 0 1 auto;
+}
+
+.headPhoneStats .headStat small {
+  font-size: 11px;
+}
+
+.headPhoneStats .headStat b {
+  font-size: 12.5px;
+}
+
+.headPhoneStats .headStat:first-child {
+  display: none;
+}
+
+.headName small {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+/* ---------- The chart ---------- */
+
+.chart {
+  height: 100%;
+}
+
+/* ---------- The book and the trades ---------- */
+
+.book,
+.trades {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--type-micro);
+}
+
+.bookTools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px 4px;
+  box-sizing: border-box;
+}
+
+/* The tape's name: only where it stands beside the book, the height of the book's tools row. */
+.tradesTitle {
+  display: none;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px 4px;
+  box-sizing: border-box;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.stepBox {
+  position: relative;
+}
+
+.stepButton,
+.unitButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  cursor: pointer;
+}
+
+.stepMenu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 96px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.stepItem {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepItem[aria-selected='true'],
+.stepItem:hover {
+  background: rgba(153, 69, 255, 0.16);
+  color: var(--text);
+}
+
+.bookRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  height: 18px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-align: right;
+}
+
+button.bookRow {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.bookRow:hover {
+    background: rgba(238, 241, 255, 0.06);
+  }
+}
+
+.bookRow > span {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookRow > .bookPx {
+  text-align: left;
+  font-weight: 600;
+}
+
+.bookRow.ask > .bookPx {
+  color: var(--short);
+}
+
+.bookRow.bid > .bookPx {
+  color: var(--long);
+}
+
+.bookTotal {
+  color: var(--text-dim);
+}
+
+.bookHeads {
+  height: 22px;
+  color: var(--text-faint);
+}
+
+.bookHeads > span:first-child {
+  text-align: left;
+}
+
+.bookHeads small {
+  color: var(--text-faint);
+  opacity: 0.8;
+}
+
+.depth {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  right: 0;
+  pointer-events: none;
+}
+
+.ask .depth {
+  background: rgba(255, 75, 58, 0.13);
+}
+
+.bid .depth {
+  background: rgba(20, 241, 149, 0.11);
+}
+
+.old {
+  opacity: 0.45;
+}
+
+.wait {
+  pointer-events: none;
+}
+
+.asks,
+.bids {
+  display: flex;
+  flex-direction: column;
+}
+
+.spread {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.spread b {
+  font-size: 15px;
+}
+
+.spread span {
+  color: var(--text-faint);
+}
+
+.tradeRows {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.tradeRows .bookRow.bid > .bookPx {
+  color: var(--long);
+}
+
+.big {
+  background: rgba(255, 178, 63, 0.1);
+}
+
+.bookPhone .bookRow {
+  height: 22px;
+  font-size: var(--type-small);
+}
+
+/* ---------- The ticket ---------- */
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modes {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--well);
+}
+
+.mode {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mode[aria-checked='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.modePractice[aria-checked='true'],
+span.modePractice {
+  background: rgba(79, 209, 255, 0.16);
+  color: var(--practice-top);
+}
+
+.chip {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  white-space: nowrap;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+}
+
+.side {
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sideBuy[aria-checked='true'] {
+  background: var(--long);
+  color: #04110b;
+}
+
+.sideSell[aria-checked='true'] {
+  background: var(--short);
+  color: #fff;
+}
+
+.kinds {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kind {
+  padding: 4px 0 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kind[aria-checked='true'] {
+  border-bottom-color: var(--action);
+  color: var(--text);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--well);
+}
+
+.field:focus-within {
+  border-color: var(--edge);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 600;
+  text-align: right;
+  outline: none;
+}
+
+.fieldLabel {
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  white-space: nowrap;
+}
+
+.fieldUnit {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.fieldEnd {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  cursor: pointer;
+}
+
+.unitToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.formLine label {
+  color: var(--text-dim);
+}
+
+.shares {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.share {
+  min-height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  cursor: pointer;
+}
+
+.share[aria-pressed='true'] {
+  border-color: var(--action-soft);
+  color: var(--text);
+}
+
+.share:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.minLine {
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.figures {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.figures > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.figures dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.figures dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-align: right;
+}
+
+.figures dd small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 400;
+}
+
+.feeNote {
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  text-align: right;
+}
+
+.full dt,
+.full dd {
+  color: var(--text);
+}
+
+.go {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.goBuy {
+  background: var(--long);
+  color: #04110b;
+}
+
+.goSell {
+  background: var(--short);
+  color: #fff;
+}
+
+.goMove {
+  background: var(--action);
+  color: #140703;
+}
+
+.practiceNote {
+  margin: 0;
+  color: var(--practice);
+  font-size: var(--type-micro);
+  text-align: center;
+}
+
+.moveNeed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------- The account's tabs ---------- */
+
+.mine {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  padding: 6px 8px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--action);
+  color: var(--text);
+}
+
+.practiceTag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(79, 209, 255, 0.14);
+  color: var(--practice-top);
+  font-size: var(--type-micro);
+  font-weight: 600;
+}
+
+.tabBody {
+  padding: 4px 12px 12px;
+}
+
+.tableBox {
+  overflow-x: auto;
+}
+
+/* On the desk a long table — a busy account's history — scrolls in its panel under a header that stays, as an
+   exchange's does: the page and the pair list beside it keep their height. */
+.deskMine .tableBox {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.deskMine .table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+
+.tableTools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 0 2px;
+}
+
+.hideSmall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small);
+}
+
+.table th {
+  padding: 8px 8px 6px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 7px 8px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.table td small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.rowActs {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+td.rowActs {
+  display: table-cell;
+}
+
+td.rowActs .act + .act {
+  margin-left: 6px;
+}
+
+.act {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-micro);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.actBuy {
+  border-color: rgba(20, 241, 149, 0.35);
+  color: var(--long);
+}
+
+.actSell {
+  border-color: rgba(255, 75, 58, 0.35);
+  color: var(--short);
+}
+
+.example {
+  position: relative;
+  padding-top: 4px;
+}
+
+.example .table {
+  opacity: 0.38;
+}
+
+/* A phone's example keeps the columns the phone's own table keeps: without the average, the row fits the screen. */
+.minePhone .example .table th:nth-child(4),
+.minePhone .example .table td:nth-child(4) {
+  display: none;
+}
+
+.exampleTag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px dashed var(--text-faint);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 500;
+}
+
+.exampleAct {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 0 8px;
+}
+
+.exampleAct p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+}
+
+.subTabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 8px 0 2px;
+}
+
+.subTab {
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  cursor: pointer;
+}
+
+.subTab[aria-checked='true'] {
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+}
+
+.transfers {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 18px;
+  padding: 10px 0 4px;
+}
+
+.transferBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.transferTitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.moveBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moveLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.moveWay {
+  display: flex;
+}
+
+.moveSide {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--well);
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.moveSide span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.moveSide span:last-child {
+  text-align: right;
+}
+
+.moveSide b {
+  color: var(--text);
+  font-size: var(--type-small);
+}
+
+.moveSide small {
+  font-size: var(--type-micro);
+}
+
+.unitRows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unitRow {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.unitName,
+.unitFacts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.unitName small,
+.unitFacts small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.unitFacts b {
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+/* ---------- The phone ---------- */
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Perpetuals | Spot, the page's first row on a phone: its room kept while the page's shape stands in. */
+.phoneKind {
+  flex: none;
+  height: 40px;
+}
+
+.phoneChart {
+  height: clamp(256px, 34dvh, 300px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.phoneActs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.phoneActs .go {
+  min-height: 50px;
+  transition:
+    filter 120ms ease,
+    transform 100ms ease;
+}
+
+.phoneActs .go:active {
+  filter: brightness(0.94);
+  transform: scale(0.98);
+}
+
+.phone > .tabs {
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--panel);
+}
+
+.phonePane {
+  margin-top: -6px;
+  min-height: 320px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.minePhone .tabs {
+  padding-top: 4px;
+}
+
+.minePhone .tab {
+  font-size: var(--type-micro);
+}
+
+/* The ticket says Live or Practice on a phone: the tabs keep their row. */
+.minePhone .practiceTag {
+  display: none;
+}
+
+.tablePhone td,
+.tablePhone th {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.minePhone .transfers {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.minePhone .unitRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.minePhone .unitFacts {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.minePhone .unitRow .rowActs {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.sheetBack {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(6, 5, 12, 0.6);
+}
+
+.sheet {
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--edge);
+  border-radius: 16px 16px 0 0;
+  background: var(--ink);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 6px 16px;
+}
+
+.sheetClose {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.sheetBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+
+/* A finger needs room: every control on a touch screen is at least 44 px tall. */
+@media (pointer: coarse) {
+  .side,
+  .share,
+  .act,
+  .mode,
+  .tab,
+  .subTab,
+  .stepButton,
+  .unitButton,
+  .fieldEnd,
+  .unitToggle {
+    min-height: 44px;
+  }
+}
+
+/* The confirm window's lines: what is sent, at what price, for what. */
+.review {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.review > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.review dt {
+  color: var(--text-dim);
+}
+
+.review dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* A word that acts: «Try again» after a read that did not answer. */
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* A coin's Unit way, opened under its row across the whole row. */
+.unitPanel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--well);
+  min-width: 0;
+}
+
+.unitPanel input {
+  min-width: 0;
+  flex: 1;
+}
+
+/* The coin's minimum, right under its address: under it Unit does not credit. */
+.unitMin {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+/* ---------- The page while its market comes ---------- */
+
+/* The frame the server sends (`SpotPro.tsx` `Shell`): the desk's blocks, or the phone's column, with quiet plates where
+   the figures will stand — which of the two is this stylesheet's word, before the browser's code wakes. */
+.shell {
+  display: block;
+}
+
+.shellDesk {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .shellDesk {
+    display: grid;
+  }
+
+  .shellPhone {
+    display: none;
+  }
+}
+
+.sk {
+  display: block;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.04) 0%, rgba(238, 241, 255, 0.09) 50%, rgba(238, 241, 255, 0.04) 100%) 0 0 / 200% 100%;
+  animation: shellLight 1.4s ease-in-out infinite;
+}
+
+@keyframes shellLight {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.shellHead .sk {
+  width: 76px;
+  height: 14px;
+}
+
+.shellHead .sk:first-child {
+  width: 132px;
+  height: 20px;
+}
+
+.shellChart {
+  flex: 1;
+  min-height: 0;
+}
+
+.shellRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.shellTicket .sk {
+  height: 36px;
+}
+
+.shellHeadPhone .sk {
+  width: 46%;
+  height: 22px;
+}
+
+.shellHeadPhone .sk + .sk {
+  width: 72%;
+  height: 14px;
+  margin-top: 8px;
+}
+
+.shellGo {
+  height: 48px;
+  border-radius: 10px;
+}
+
+/* Perpetuals · Spot at the row's end, where «Trade with leverage» stood. */
+.headTabs {
+  margin-left: auto;
+  display: inline-flex;
+}
+
+/* On the narrowest desk the day's high and low give way to the tabs: the chart under the row shows both. */
+@media (max-width: 1179px) {
+  .head [data-stat='high'],
+  .head [data-stat='low'] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}

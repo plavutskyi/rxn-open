@@ -1,0 +1,21 @@
+/* rxn.gg/desktop on a build that does not trade: the mark and the words, in the middle. */
+
+.page {
+  min-height: calc(100dvh - 57px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px var(--gutter);
+  background: radial-gradient(900px 480px at 75% -10%, #1a1033, var(--ink-deep) 70%);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: var(--type-title);
+  letter-spacing: 0.02em;
+}

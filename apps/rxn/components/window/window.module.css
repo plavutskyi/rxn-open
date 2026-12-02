@@ -1,0 +1,777 @@
+/* The desk's blocks — one window frame for all: dark glass with a thin violet edge, the orange for
+   what the hand can pull — the corners of the block in front, the seam grips, the guides of a drag. Tokens from
+   app/globals.css. */
+
+.layer,
+.sheet {
+  --accent: var(--action);
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  color: var(--text);
+}
+
+/* ---------- The frame ---------- */
+
+.window {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  outline: none;
+  animation: windowIn 180ms ease-out both;
+}
+
+@keyframes windowIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 3px;
+  /* Solid: what stands behind a block never shows through its figures. */
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 22px 48px -22px rgba(0, 0, 0, 0.75);
+}
+
+/* The block in front has the keyboard: its one-pixel edge warms to orange. */
+.front .panel {
+  box-shadow:
+    inset 0 0 0 1px var(--edge-focus),
+    0 26px 56px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* In the hand: lifted off the desk, a little see-through, so the place it snaps into shows beneath. */
+.dragging .panel {
+  opacity: 0.9;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 104, 28, 0.6),
+    0 32px 70px -10px rgba(0, 0, 0, 0.95),
+    0 0 48px -8px rgba(255, 104, 28, 0.28);
+}
+
+/* The place a block was dragged from, outlined while it is in the hand: home. */
+.home {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 3px;
+  border: 1px dashed rgba(201, 162, 255, 0.5);
+  pointer-events: none;
+}
+
+/* The place a dragged block snaps into when let go. */
+.drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 3px;
+  background: rgba(255, 104, 28, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(255, 104, 28, 0.7);
+  pointer-events: none;
+  animation: windowIn 120ms ease-out both;
+}
+
+/* The word stands over everything, near the top of the place, where the block in the hand does not hide it. */
+.dropWord {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 64px;
+  pointer-events: none;
+}
+
+.dropLabel {
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--action);
+  color: var(--ink);
+  font-size: var(--type-caption);
+  font-weight: 800;
+}
+
+/* ---------- The head ---------- */
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.head:active {
+  cursor: grabbing;
+}
+
+.locked .head {
+  cursor: default;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  color: var(--accent, var(--action));
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--type-body);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+/* A block's tools wait for the hand: three icons on every head are noise on a desk of four blocks. */
+.tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 120ms ease-out;
+}
+
+.window .tools {
+  opacity: 0;
+}
+
+.window:hover .tools,
+.window .tools:focus-within,
+.full .tools {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .window .tools {
+    opacity: 1;
+  }
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tool:hover:not(:disabled) {
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+}
+
+.tool:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tool:disabled {
+  opacity: 0.28;
+}
+
+/* What the block brings: as large as the block under its head. A size container, so a block's contents lay out for its
+   own width (`@container window (min-width: 900px)`). */
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container: window / inline-size;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 255, 0.14) transparent;
+}
+
+.body[hidden] {
+  display: none;
+}
+
+/* ---------- The whole screen ---------- */
+
+.full .panel {
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.32),
+    0 30px 90px -24px rgba(0, 0, 0, 0.9);
+}
+
+.headFull {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: 56px;
+  padding: 0 12px 0 16px;
+  cursor: default;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.word {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--type-title);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.titleFull {
+  flex: none;
+  font-size: var(--type-base);
+  text-align: center;
+}
+
+.headFull .tools {
+  justify-self: end;
+  gap: 8px;
+}
+
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.exit svg {
+  width: 14px;
+  height: 14px;
+}
+
+.exit:hover {
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+  background: rgba(255, 104, 28, 0.08);
+}
+
+.exit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at 50% 50%, rgba(6, 5, 12, 0.55), rgba(6, 5, 12, 0.9) 78%);
+  animation: windowIn 160ms ease-out both;
+}
+
+/* While one block has the whole screen the others step out of sight, their contents kept; the block covers the header
+   and the bar of views too. */
+.layerFull {
+  z-index: 30;
+}
+
+.layerFull .window:not(.full) {
+  visibility: hidden;
+}
+
+/* ---------- Stretching: every edge and corner ---------- */
+
+.handle {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.handleN,
+.handleS {
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.handleN {
+  top: -4px;
+}
+
+.handleS {
+  bottom: -4px;
+}
+
+.handleE,
+.handleW {
+  top: 12px;
+  bottom: 12px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.handleE {
+  right: -4px;
+}
+
+.handleW {
+  left: -4px;
+}
+
+.handleNw,
+.handleNe,
+.handleSw,
+.handleSe {
+  width: 18px;
+  height: 18px;
+}
+
+.handleNw {
+  left: -6px;
+  top: -6px;
+  cursor: nwse-resize;
+}
+
+.handleNe {
+  right: -6px;
+  top: -6px;
+  cursor: nesw-resize;
+}
+
+.handleSw {
+  left: -6px;
+  bottom: -6px;
+  cursor: nesw-resize;
+}
+
+.handleSe {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+
+/* An edge under the pointer lights up along its length. */
+.handleN::after,
+.handleS::after,
+.handleE::after,
+.handleW::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.handleN::after,
+.handleS::after {
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 2px;
+}
+
+.handleE::after,
+.handleW::after {
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+}
+
+.handle:hover::after,
+.handle:active::after {
+  opacity: 0.9;
+}
+
+/* The orange corners of the block in front, standing in the seam around it. */
+.bracket {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 0 solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease-out,
+    width 120ms ease-out,
+    height 120ms ease-out;
+}
+
+/* The block in front says so by its one-pixel edge: the corners show only under the pointer, as grips. */
+.front .bracket {
+  opacity: 0;
+}
+
+.bracketNw {
+  left: -4px;
+  top: -4px;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+
+.bracketNe {
+  right: -4px;
+  top: -4px;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+
+.bracketSw {
+  left: -4px;
+  bottom: -4px;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.bracketSe {
+  right: -4px;
+  bottom: -4px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.handleNw:hover ~ .bracketNw,
+.handleNe:hover ~ .bracketNe,
+.handleSw:hover ~ .bracketSw,
+.handleSe:hover ~ .bracketSe {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+}
+
+/* ---------- Seams and guides ---------- */
+
+/* The grip in the middle of a seam: what to pull to stretch both blocks. */
+.grip {
+  position: absolute;
+  z-index: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 104, 28, 0.55);
+  opacity: 0.85;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: windowIn 120ms ease-out both;
+}
+
+.gripUpright {
+  width: 3px;
+  height: 24px;
+}
+
+.gripLevel {
+  width: 24px;
+  height: 3px;
+}
+
+/* The orange line of an edge a dragged block sticks to. */
+.guide {
+  position: absolute;
+  z-index: 1100;
+  background: var(--accent);
+  box-shadow:
+    0 0 10px rgba(255, 104, 28, 0.8),
+    0 0 2px var(--accent);
+  pointer-events: none;
+}
+
+.guideUpright {
+  width: 2px;
+  margin-left: -1px;
+}
+
+.guideLevel {
+  height: 2px;
+  margin-top: -1px;
+}
+
+/* No text in the blocks is picked up while one of them moves. */
+:global(html[data-window-drag]) .layer {
+  user-select: none;
+}
+
+/* ---------- The phone: the bottom sheet and the whole screen ---------- */
+
+/* On a phone the sheets stand above the foot's tabs, which stay in reach and show where the person is — and reach down to
+   the keyboard while it is up and the tabs step aside (`--rb-foot`, the bar's style): a sheet grows into the tabs' room
+   and keeps its top, so the field just tapped — Deposit's amount — never moves under the finger. */
+.sheetScrim {
+  position: fixed;
+  inset: 0 0 var(--rb-foot, calc(60px + env(safe-area-inset-bottom))) 0;
+  z-index: 11;
+  background: rgba(6, 5, 12, 0.6);
+  animation: windowIn 200ms ease-out both;
+}
+
+.sheet {
+  position: fixed;
+  z-index: 12;
+  /* Clear of the notch when the phone lies on its side. */
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
+  bottom: var(--rb-foot, calc(60px + env(safe-area-inset-bottom)));
+  /* Its height over the tabs, and the tabs' room on top while they step aside: the top stands where it stood. */
+  height: calc(min(72dvh, calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) + 60px + env(safe-area-inset-bottom) - var(--rb-foot, calc(60px + env(safe-area-inset-bottom))));
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 10px 0 0;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.3),
+    0 -18px 48px -20px rgba(0, 0, 0, 0.75);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  color: var(--text);
+  outline: none;
+  animation: sheetIn 240ms ease-out both;
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* The grabber: this is a sheet. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.22);
+}
+
+.sheetFull {
+  inset: 0 0 var(--rb-foot, calc(60px + env(safe-area-inset-bottom))) 0;
+  height: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  border-radius: 0;
+}
+
+.sheetFull::before {
+  display: none;
+}
+
+.sheetHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 6px 4px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolTouch {
+  width: 44px;
+  height: 44px;
+}
+
+.toolTouch svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(238, 241, 255, 0.12);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--accent);
+  background: rgba(255, 104, 28, 0.12);
+  color: var(--text);
+}
+
+/* ---------- On another monitor ---------- */
+
+/* The page of a block out there: Picture-in-Picture or a browser window of its own, the frame's glass filling it. */
+.outPage {
+  --accent: var(--action);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  background: var(--glass);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  color: var(--text);
+}
+
+.out {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.2);
+  animation: windowIn 180ms ease-out both;
+}
+
+.outHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+
+/* A signature asked from Picture-in-Picture: one quiet line while the wallet's own window asks over the desk. */
+.outHeld {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 104, 28, 0.08);
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.outDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: outPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes outPulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* On the desk, the blocks that are out: in the bar of views, one quiet button each that brings its block back. */
+.tray {
+  --accent: var(--action);
+  display: flex;
+  gap: 6px;
+}
+
+.trayItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+  color: var(--text-dim);
+  animation: windowIn 180ms ease-out both;
+}
+
+.trayItem > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.trayItem:disabled {
+  opacity: 0.4;
+}
+
+.trayItem:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: rgba(255, 104, 28, 0.1);
+  color: var(--text);
+}
+
+.trayItem:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The page of a block on its own while its contents arrive: the glass, a quiet light sweeping across. */
+.outWait {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(238, 241, 255, 0.05) 50%, transparent 70%) 0 0 / 220% 100%;
+  animation: outSweep 1.6s linear infinite;
+}
+
+@keyframes outSweep {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .out,
+  .trayItem,
+  .outDot,
+  .outWait {
+    animation: none;
+  }
+}

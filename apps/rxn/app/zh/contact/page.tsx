@@ -1,0 +1,13 @@
+// Written by scripts/locales.mjs from app/(site)/contact/page.tsx: edit that page, then run `node scripts/locales.mjs`.
+import type { Metadata } from 'next';
+import { LegalDocument, legalMetadata } from '@/components/legal/Legal';
+
+export const metadata: Metadata = legalMetadata('contact', 'zh');
+
+// Built once and kept on the CDN (lib/route.ts `STATIC_PAGES`): anything that would draw it per request fails the build.
+export const dynamic = 'error';
+
+/** rxn.gg/contact: lib/legal/pages.ts. */
+export default function Page() {
+  return <LegalDocument locale="zh" doc="contact" />;
+}

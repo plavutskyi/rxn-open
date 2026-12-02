@@ -1,0 +1,31 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desk",
+  "description": "rxn.gg in a desk window: a notification through the system, one more desk window, the person's wallet in their browser, the autopilot's one-executor lease and how many bots the window drives (so the bots go on with the terminal closed), and the system's key store (which answers only in a build with the os-vault flag, on by default).",
+  "windows": ["main", "desk-*"],
+  "local": false,
+  "remote": { "urls": ["https://rxn.gg/*"] },
+  "permissions": [
+    "allow-rxn-notify",
+    "allow-rxn-new-desk",
+    "allow-rxn-vault-get",
+    "allow-rxn-vault-put",
+    "allow-rxn-vault-put-if-absent",
+    "allow-rxn-vault-delete",
+    "allow-rxn-wallet-ask",
+    "allow-rxn-wallet-answer",
+    "allow-rxn-wallet-cancel",
+    "allow-rxn-pilot-lease",
+    "allow-rxn-pilot-release",
+    "allow-rxn-pilot-live",
+    "allow-rxn-close-desk",
+    "allow-rxn-net-get",
+    "allow-rxn-net-set",
+    "allow-rxn-net-ping",
+    "allow-rxn-net-exchange",
+    "allow-rxn-net-info",
+    "allow-rxn-net-ws-open",
+    "allow-rxn-net-ws-send",
+    "allow-rxn-net-ws-close"
+  ]
+}

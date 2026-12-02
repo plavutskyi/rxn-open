@@ -1,0 +1,1053 @@
+/* The lists of markets: the block and the phone's sheet (a column that shows more figures as it widens), and the
+   Markets page on a desk. */
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+/* ---------- Shared: search, classes, star, sorting heads, names ---------- */
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  min-width: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.09);
+}
+
+.search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+.search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: 100%;
+  padding: 0 10px 0 32px;
+  border: 0;
+  background: none;
+  font-size: var(--type-small);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--text-faint);
+}
+
+/* The classes in one row; a narrow block scrolls them sideways and fades their end. */
+.chips {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(255, 104, 28, 0.12);
+  color: var(--action);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.45);
+}
+
+.count {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* A class with nothing in the open view: still there to press, quiet. */
+.chipEmpty:not([aria-pressed='true']) {
+  opacity: 0.55;
+}
+
+.chip[aria-pressed='true'] .count {
+  color: rgba(255, 104, 28, 0.75);
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+}
+
+.star svg {
+  width: 14px;
+  height: 14px;
+}
+
+.starOn {
+  color: var(--amber);
+}
+
+.head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+.headOn {
+  color: var(--text);
+}
+
+.arrow {
+  color: var(--action);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The venue's own logo, round; where no venue shows one, the ticker's letters in a circle of the same size. */
+.logo,
+.logoLetters {
+  flex: none;
+  border-radius: 50%;
+}
+
+.logo {
+  background: rgba(238, 241, 255, 0.06);
+  object-fit: cover;
+}
+
+/* The picture over its letters: both in one cell, the letters until the picture has come. */
+.logoBox {
+  flex: none;
+  display: inline-grid;
+}
+
+.logoBox > * {
+  grid-area: 1 / 1;
+}
+
+.logo[data-wait] {
+  opacity: 0;
+}
+
+/* A dark mark on a clear ground (Ethereum's, XRP's) on a light disc, as the pages rxn.gg writes whole draw it
+   (`lib/market/plates.ts`): never an empty circle on the ink. */
+.logo[data-plate] {
+  box-sizing: border-box;
+  padding: 2px;
+  background: #eef1ff;
+}
+
+.logoLetters {
+  display: inline-grid;
+  place-items: center;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-dim);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The name a person knows, whole — a long one takes a second line, never an ellipsis — and under it the ticker. */
+.nameText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.nameText b {
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.nameText small {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.itemOn {
+  background: rgba(255, 104, 28, 0.08);
+  box-shadow: inset 2px 0 0 var(--action);
+}
+
+.none {
+  margin: 0;
+  padding: 28px 14px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  text-align: center;
+  list-style: none;
+}
+
+/* ---------- The list: the block and the phone's sheet ---------- */
+
+.list {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  padding-top: 10px;
+}
+
+.top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.top .search {
+  flex: 1;
+}
+
+.list .chips {
+  padding: 0 12px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+
+/* A row of the list: the star, the market, then the figures the width has room for (set where the list is drawn). */
+.line {
+  display: grid;
+  column-gap: 8px;
+  align-items: center;
+  padding-right: 14px;
+  padding-left: 4px;
+}
+
+
+.heads {
+  flex: none;
+  height: 24px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+/* The list fades at its foot, so the last row never stops flush on the block's edge. */
+.rows {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+  overflow-y: auto;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 255, 0.14) transparent;
+}
+
+.item {
+  min-height: 44px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: var(--type-small);
+}
+
+.pickRow {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: right;
+}
+
+.pickRow > span:not(.name) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickRow > .name {
+  text-align: left;
+}
+
+/* ---------- The Markets page on a desk ---------- */
+
+/* Under RXN's bar and the market's row (56 + 44 px). */
+.page {
+  position: fixed;
+  inset: 100px 0 0;
+  z-index: 12;
+  overflow-y: auto;
+  padding: 8px 16px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 255, 0.14) transparent;
+}
+
+.pageBar {
+  position: sticky;
+  top: -8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0 12px;
+  background: var(--ink-deep);
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.barEnd {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageBar .chip {
+  height: 30px;
+  padding: 0 12px;
+  font-size: var(--type-small);
+}
+
+.pageBar .search {
+  width: 240px;
+}
+
+/* The quick views on the page: words in a row, an orange line under the open one. */
+.tabsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.viewTabs {
+  display: flex;
+  gap: 22px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.viewTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.viewTab {
+  flex: none;
+  position: relative;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-base);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.viewTab[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.viewTab[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--action);
+}
+
+/* The floors: a button with how many are raised, and their steps under the bar. */
+.filters {
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.09);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.filters svg {
+  width: 15px;
+  height: 15px;
+}
+
+.filtersCompact {
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+}
+
+.filters[aria-expanded='true'],
+.filtersOn {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+.filtersCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--action);
+  color: #1a0d05;
+  font-size: var(--type-micro);
+  font-weight: 800;
+}
+
+.filtersCompact .filtersCount {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+
+.floors {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.025);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.list .floors {
+  margin: 0 12px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.floor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.list .floor {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.floorName {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.floorSteps {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.floorStep {
+  flex: none;
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.floorStep[aria-pressed='true'] {
+  background: rgba(255, 104, 28, 0.12);
+  color: var(--action);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.45);
+}
+
+.floorsReset,
+.inlineReset {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.list .floorsReset {
+  align-self: flex-start;
+}
+
+.inlineReset {
+  margin-left: 8px;
+  font-size: inherit;
+}
+
+/* While the venue's candles are still read for what the view needs: a thin moving line, no words. */
+.reading {
+  flex: none;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 104, 28, 0.12);
+}
+
+.reading::after {
+  content: '';
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: var(--action);
+  animation: reading 1.4s ease-in-out infinite;
+}
+
+@keyframes reading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+/* A market listed in the last 30 days. */
+.fresh {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(255, 104, 28, 0.14);
+  color: var(--action-top);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+}
+
+/* The lines of the screener's «i»: each term in bold, then what it means. */
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terms b {
+  margin-right: 4px;
+  color: var(--text);
+}
+
+.table {
+  border-radius: 3px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: var(--type-body);
+}
+
+.tline {
+  display: grid;
+  column-gap: 12px;
+  align-items: center;
+  padding: 0 16px 0 8px;
+}
+
+.tline > span {
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tline > .tleft:has(.name) {
+  white-space: normal;
+}
+
+.tline > .tleft {
+  text-align: left;
+}
+
+.theads {
+  position: sticky;
+  top: calc(var(--bar, 52px) - 8px);
+  z-index: 1;
+  height: 40px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 3px 3px 0 0;
+  background: #100d1c;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+
+/* A head longer than its column («OI change, 42m», longer in other languages) takes a second line, not a cut. */
+.theads .head {
+  line-height: 1.2;
+  text-align: right;
+  white-space: normal;
+}
+
+.trow {
+  min-height: 52px;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.04);
+  cursor: pointer;
+}
+
+/* A mouse needs no finger's row: a screener's density; a touch screen keeps its own. */
+@media (hover: hover) and (pointer: fine) {
+  .trow {
+    min-height: 44px;
+  }
+}
+
+.trow:last-child {
+  border-bottom: 0;
+}
+
+.trow .name b {
+  font-size: var(--type-base);
+}
+
+/* A market's class in its column: a quiet word — violet stays the glass's edge, never a fill on data. */
+.pill {
+  display: inline-block;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 500;
+}
+
+/* The four figures over the page. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.tile {
+  min-width: 0;
+  padding: 14px 18px 16px;
+  border-radius: 3px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.tile dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tile dd {
+  margin: 6px 0 0;
+  font-size: var(--type-figure);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tile dd small {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+/* «Trade» in each row: quiet until the row is under the hand, so the page does not shout in orange. */
+.trade {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-dim);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.chip:focus-visible,
+.viewTab:focus-visible,
+.filters:focus-visible,
+.floorStep:focus-visible,
+.floorsReset:focus-visible,
+.inlineReset:focus-visible,
+.star:focus-visible,
+.head:focus-visible,
+.pickRow:focus-visible,
+.trade:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .chip:hover,
+  .head:hover,
+  .viewTab:hover,
+  .filters:hover,
+  .floorStep:hover {
+    color: var(--text);
+  }
+
+  .floorStep[aria-pressed='true']:hover {
+    color: var(--action);
+  }
+
+  .chip[aria-pressed='true']:hover {
+    color: var(--action);
+  }
+
+  .star:hover {
+    color: var(--amber);
+  }
+
+  .item:hover,
+  .trow:hover {
+    background: rgba(238, 241, 255, 0.035);
+  }
+
+  .trow:hover .trade,
+  .trade:hover {
+    color: var(--action);
+    box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.6);
+  }
+}
+
+/*
+ * The Markets sheet under a thumb: every target answers 44 px, as the rest of the phone. The whole row is the
+ * market's button (a row of 44 had a button of 36: its top and foot answered nothing); the star, the chips and the column
+ * heads reach 44 without a heavier look — the chips 36 tall and 4 px of reach above and below, so the two rows of chips
+ * meet in the 8 px between them and never cross. A desk on a touch screen (`html[data-desk]`) keeps its list as it was.
+ */
+@media (pointer: coarse) {
+  :global(:where(html:not([data-desk]))) .item {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  :global(:where(html:not([data-desk]))) .pickRow {
+    min-height: 44px;
+  }
+
+  :global(:where(html:not([data-desk]))) .star {
+    position: relative;
+  }
+
+  :global(:where(html:not([data-desk]))) .star::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  /* The row scrolls sideways, and a scrolling box clips what reaches past it: the reach gets room inside, the row the same
+     place outside. */
+  :global(:where(html:not([data-desk]))) .list .chips {
+    margin-block: -4px;
+    padding-block: 4px;
+  }
+
+  :global(:where(html:not([data-desk]))) .list .chip {
+    position: relative;
+    justify-content: center;
+    min-width: 44px;
+    height: 36px;
+  }
+
+  :global(:where(html:not([data-desk]))) .list .chip::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  :global(:where(html:not([data-desk]))) .list .heads {
+    height: 44px;
+  }
+
+  /* The «i» beside Filters reaches 14 px around its circle: the gap keeps the two apart. */
+  :global(:where(html:not([data-desk]))) .top {
+    gap: 14px;
+  }
+
+  :global(:where(html:not([data-desk]))) .top .filters {
+    height: 44px;
+  }
+
+  :global(:where(html:not([data-desk]))) .top .filtersCompact {
+    width: 44px;
+  }
+}
+
+.screenerBridge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: rgba(153, 69, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 255, 0.34);
+  color: #e6d7ff;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.screenerBridge:hover {
+  background: rgba(153, 69, 255, 0.28);
+  color: #fff;
+}
+
+/* ---------- Compact live pulse inside Markets sidebar & enriched desk tiles ---------- */
+
+.pulseBox {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 12px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.028);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.pulseMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--type-micro);
+  color: var(--text-dim);
+}
+
+.pulseVol {
+  white-space: nowrap;
+}
+
+.pulseVol b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pulseBreadth {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pulseSep {
+  color: var(--text-faint);
+}
+
+.pulseLink {
+  margin-left: auto;
+  color: #d8c2ff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pulseLink:hover {
+  color: #fff;
+}
+
+.pulseBar,
+.tileBar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 1.5px;
+  overflow: hidden;
+}
+
+.pulseSignals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pulseBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  color: var(--text);
+  font-size: var(--type-micro);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pulseBtn:hover {
+  background: rgba(255, 104, 28, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.42);
+}
+
+.pulseBtn:focus-visible,
+.tileAct:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+.pulseBtn b {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pulseBtn > span:last-child {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.pulseTag {
+  flex: none;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+@container (max-width: 340px) {
+  .pulseTag {
+    display: none;
+  }
+}
+
+.tileSub {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.tileBreadth {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.tileAct {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 140ms ease;
+}
+
+.tileAct:hover {
+  color: var(--text);
+}
+
+.tileAct b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@media (pointer: coarse) {
+  :global(:where(html:not([data-desk]))) .pulseBtn {
+    height: 32px;
+  }
+}

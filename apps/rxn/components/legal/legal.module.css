@@ -1,0 +1,500 @@
+/* rxn.gg's legal pages: the docs' ink and faces at reading size — a quiet heading, contents beside the text on
+   a computer and behind «Contents» on a phone, numbered sections, a measure of about 72 characters. Tokens from
+   app/globals.css; the faces from styles/fonts.ts. */
+
+.page {
+  --field: var(--page-field);
+  --display: var(--font-display), system-ui, sans-serif;
+  --nav: 64px;
+  position: relative;
+  min-height: 100vh;
+  background: var(--ink-deep);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: normal;
+}
+.page a {
+  color: inherit;
+}
+.page :focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Heading ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 72px 0 40px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(80% 140% at 85% -20%, rgba(153, 69, 255, 0.16), transparent 60%), radial-gradient(60% 120% at 0% 0%, rgba(255, 104, 28, 0.07), transparent 60%);
+}
+.heroIn,
+.field {
+  width: var(--field);
+  margin-inline: auto;
+}
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--violet-soft);
+  text-decoration: none;
+}
+.eyebrow:hover {
+  color: var(--text);
+}
+.h1 {
+  margin: 0;
+  max-width: 860px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 680px;
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 20px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.lang {
+  max-width: 760px;
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.lang a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Contact cards ---------- */
+
+/* The brand's four contacts: email, X, the channel and the chat — one row on a desk, two by two narrower. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  text-decoration: none;
+  transition: box-shadow 180ms;
+}
+.card:hover {
+  box-shadow: inset 0 0 0 1px var(--edge-focus), 0 10px 30px -18px rgba(255, 104, 28, 0.7);
+}
+.card span {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.card b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Hub ---------- */
+
+.hub {
+  width: var(--field);
+  margin: 40px auto 96px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 1440px) {
+  .hub {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+.hubItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration: none;
+  transition: box-shadow 180ms;
+}
+.hubItem:hover {
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.hubItem b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 19px;
+}
+.hubItem span {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Body ---------- */
+
+.body {
+  width: var(--field);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 248px minmax(0, var(--page-reading));
+  justify-content: center;
+  gap: clamp(40px, 4vw, 72px);
+  padding-bottom: 96px;
+}
+.side {
+  min-width: 0;
+}
+.toc {
+  position: sticky;
+  top: calc(var(--nav) + 24px);
+  max-height: calc(100vh - var(--nav) - 48px);
+  overflow-y: auto;
+  padding-top: 40px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 255, 0.14) transparent;
+}
+.toc h2,
+.others h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.side ol a {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 160ms;
+}
+.side ol a:hover {
+  color: var(--text);
+}
+.num {
+  flex: none;
+  min-width: 1.6em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.tocPhone {
+  display: none;
+}
+
+.text {
+  min-width: 0;
+  padding-top: 32px;
+}
+.points {
+  margin: 8px 0 8px;
+  padding: 22px 24px;
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.points h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet-soft);
+}
+.points ul {
+  margin: 0;
+  padding-left: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.points li {
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.points li::marker {
+  color: var(--action);
+}
+.section {
+  padding-top: 36px;
+  scroll-margin-top: calc(var(--nav) + 16px);
+}
+/* An older anchor of a merged section: no box of its own, it lands where the section's heading starts. */
+.also {
+  display: block;
+  scroll-margin-top: calc(var(--nav) + 16px);
+}
+.h2 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.h2 .num {
+  min-width: 1.5em;
+  color: var(--action);
+}
+.text p {
+  margin: 0 0 14px;
+  color: rgba(238, 241, 255, 0.82);
+}
+.text b {
+  color: var(--text);
+  font-weight: 650;
+}
+.text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 71, 0.6);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.text a:hover {
+  text-decoration-color: var(--action);
+}
+.list {
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+  color: rgba(238, 241, 255, 0.82);
+}
+.list li {
+  margin-bottom: 8px;
+}
+.list li::marker {
+  color: var(--text-faint);
+}
+.text .important {
+  padding: 14px 16px;
+  border-left: 2px solid var(--action);
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 104, 28, 0.06);
+  color: var(--text);
+}
+.tableWrap {
+  margin: 4px 0 18px;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.table th {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid rgba(238, 241, 255, 0.16);
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dim);
+  vertical-align: bottom;
+}
+.table td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: rgba(238, 241, 255, 0.82);
+}
+.table td:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+.table code,
+.text code {
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.others {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.others div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.others a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 160ms;
+}
+.others a:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 900px) {
+  .body {
+    display: block;
+  }
+  .toc {
+    display: none;
+  }
+  .tocPhone {
+    display: block;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: var(--glass);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .tocPhone summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    list-style: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .tocPhone summary::-webkit-details-marker {
+    display: none;
+  }
+  .tocPhone summary svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 180ms ease-out;
+  }
+  .tocPhone[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .tocPhone nav {
+    padding: 0 16px 12px;
+  }
+  .tocPhone ol a {
+    min-height: 40px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .text {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    --nav: 60px;
+  }
+  .hero {
+    padding: 44px 0 28px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .cards,
+  .hub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hub {
+    margin-top: 24px;
+  }
+  .points {
+    padding: 18px 18px;
+  }
+  .h2 {
+    font-size: 19px;
+  }
+  /* A table reads as cards on a phone: each row a block, each cell under its heading's name. */
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .table td:not(:first-child)::before {
+    content: attr(data-label) ': ';
+    color: var(--text-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}

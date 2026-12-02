@@ -1,0 +1,319 @@
+/* rxn.gg/agents/connect — the agent market's cards and buttons (`components/agents/agents.module.css`), laid
+   out as four steps with the account's keys beside them. One orange button at a time; a step to come shows its title only. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+/* A grid item's least width is its content's: a code that never wraps would widen the page past a phone's. */
+.step,
+.keys {
+  min-width: 0;
+}
+.step {
+  padding: 24px 28px;
+}
+.step[data-state='later'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.step[data-state='later'] .stepHead {
+  margin: 0;
+  color: var(--text-dim);
+}
+.step[data-state='done'] .num {
+  background: rgba(20, 241, 149, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.4);
+  color: var(--long);
+}
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 104, 28, 0.14);
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+  color: var(--action-top);
+  font-size: 13px;
+}
+.step[data-state='later'] .num {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+}
+/* A line of code never wider than its step: clipped, the whole of it in its title and its Copy. */
+.clip {
+  min-width: 0;
+  overflow: hidden;
+}
+.agentRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.address {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--text);
+}
+/* The address's last characters, the ones the person checks against their own terminal. */
+.tail {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: rgba(255, 104, 28, 0.18);
+  color: var(--action-top);
+}
+.check {
+  margin: 16px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.tailBig {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--action-top);
+}
+.warn {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(255, 75, 58, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.35);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 14px 0 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.confirm input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--action);
+  cursor: pointer;
+}
+.paste {
+  display: grid;
+  gap: 8px;
+}
+.label {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.pasteRow {
+  display: flex;
+  gap: 10px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+}
+.input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+.input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--short);
+}
+.other {
+  flex: none;
+  width: 104px;
+  height: 44px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 15px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 0;
+}
+.wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--action-top);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hintInline {
+  color: var(--text-dim);
+  opacity: 0.8;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.small {
+  min-width: 56px;
+  padding: 0 12px;
+}
+.copyMain {
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: none;
+  color: #160a03;
+}
+.keys {
+  position: sticky;
+  top: calc(var(--nav) + 16px);
+  padding: 24px;
+}
+.rows {
+  display: grid;
+  gap: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.meta {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.meta code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+.revoke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 75, 58, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.4);
+  color: var(--short);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Above the page's own «a { color: inherit }» (agents.module.css). */
+.keys a.revoke {
+  color: var(--short);
+}
+.revoke:hover {
+  background: rgba(255, 75, 58, 0.14);
+}
+.revokeHow {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .keys {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .step,
+  .keys {
+    padding: 20px 16px;
+  }
+  .pasteRow {
+    flex-direction: column;
+  }
+}

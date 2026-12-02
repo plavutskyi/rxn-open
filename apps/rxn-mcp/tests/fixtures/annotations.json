@@ -1,0 +1,14 @@
+[
+  ["xyz:TSLA", { "category": "stocks", "displayName": "TSLA", "keywords": ["tesla", "ev"] }],
+  ["xyz:NVDA", { "category": "stocks", "displayName": "NVDA" }],
+  ["xyz:SP500", { "category": "indices", "displayName": "S&P500" }],
+  ["xyz:XYZ100", { "category": "indices", "displayName": "XYZ100" }],
+  ["xyz:GOLD", { "category": "commodities", "displayName": "GOLD", "keywords": ["gold"] }],
+  ["xyz:EUR", { "category": "fx", "displayName": "EURUSD" }],
+  ["io:OAI", { "category": "preipo", "displayName": "OPENAI", "keywords": ["openai"] }],
+  ["io:ANTH", { "category": "preipo", "displayName": "ANT", "keywords": ["anthropic"] }],
+  ["io:SNDK", { "category": "stocks" }],
+  ["para:US10Y", { "category": "rates" }],
+  ["para:TOTAL2", { "category": "crypto", "displayName": "TOTAL2" }],
+  ["para:CRDO", { "category": "stock" }]
+]

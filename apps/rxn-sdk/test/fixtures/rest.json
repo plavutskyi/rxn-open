@@ -1,0 +1,788 @@
+{
+  "recordedAt": "2026-11-03T15:00:00.000Z",
+  "source": "apps/rxn/lib/v1/serve.ts on apps/rxn/lib/v1/recorded.mjs",
+  "answers": {
+    "index": {
+      "method": "GET",
+      "path": "/v1/",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "name": "RXN public API",
+        "version": "1.1.0",
+        "readOnly": true,
+        "openapi": "https://rxn.gg/v1/openapi.json",
+        "docs": "https://rxn.gg/docs/developers#rest",
+        "routes": [
+          "/v1/markets",
+          "/v1/markets/{coin}",
+          "/v1/markets/{coin}/book",
+          "/v1/markets/{coin}/candles",
+          "/v1/markets/{coin}/funding",
+          "/v1/markets/{coin}/size",
+          "/v1/markets/{coin}/trades",
+          "/v1/markets/{coin}/basis",
+          "/v1/events",
+          "/v1/screener"
+        ],
+        "limits": {
+          "requestsPerMinute": 60
+        }
+      }
+    },
+    "markets": {
+      "method": "GET",
+      "path": "/v1/markets?class=crypto&limit=3",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "59",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "network": "mainnet",
+        "asOf": "2026-11-03T15:00:00.000Z",
+        "markets": [
+          {
+            "coin": "BTC",
+            "name": "BTC",
+            "dex": "hyperliquid",
+            "class": "crypto",
+            "className": "Crypto",
+            "price": 109251.5,
+            "mark": 109250,
+            "oracle": 109250,
+            "change24hPct": 0.32,
+            "volume24hUsd": 2918300000,
+            "openInterestUsd": 2917204425,
+            "fundingHourlyPct": 0.00125,
+            "fundingAnnualPct": 10.95,
+            "maxLeverage": 40,
+            "rxnMaxLeverage": 40,
+            "isolatedOnly": false,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          },
+          {
+            "coin": "ETH",
+            "name": "ETH",
+            "dex": "hyperliquid",
+            "class": "crypto",
+            "className": "Crypto",
+            "price": 3871.4,
+            "mark": 3871.4,
+            "oracle": 3871.4,
+            "change24hPct": -0.76,
+            "volume24hUsd": 858600000,
+            "openInterestUsd": 1982169188.48,
+            "fundingHourlyPct": 0.00091,
+            "fundingAnnualPct": 7.97,
+            "maxLeverage": 25,
+            "rxnMaxLeverage": 25,
+            "isolatedOnly": false,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          },
+          {
+            "coin": "HYPE",
+            "name": "HYPE",
+            "dex": "hyperliquid",
+            "class": "crypto",
+            "className": "Crypto",
+            "price": 47.311,
+            "mark": 47.311,
+            "oracle": 47.311,
+            "change24hPct": 3.07,
+            "volume24hUsd": 724600000,
+            "openInterestUsd": 1007729598.83,
+            "fundingHourlyPct": 0.00143,
+            "fundingAnnualPct": 12.53,
+            "maxLeverage": 10,
+            "rxnMaxLeverage": 10,
+            "isolatedOnly": false,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          }
+        ],
+        "total": 5,
+        "classes": {
+          "crypto": {
+            "name": "Crypto",
+            "markets": 5
+          }
+        },
+        "allMarkets": {
+          "markets": 31,
+          "volume24hUsd": 5718500000,
+          "openInterestUsd": 7295117351.99
+        }
+      }
+    },
+    "market": {
+      "method": "GET",
+      "path": "/v1/markets/BTC",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "58",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "name": "BTC",
+        "dex": "hyperliquid",
+        "class": "crypto",
+        "className": "Crypto",
+        "price": 109251.5,
+        "mark": 109250,
+        "oracle": 109250,
+        "change24hPct": 0.32,
+        "volume24hUsd": 2918300000,
+        "openInterestUsd": 2917204425,
+        "fundingHourlyPct": 0.00125,
+        "fundingAnnualPct": 10.95,
+        "maxLeverage": 40,
+        "rxnMaxLeverage": 40,
+        "isolatedOnly": false,
+        "growthMode": false,
+        "rxnFeeBps": {
+          "taker": 2,
+          "postOnly": 0
+        },
+        "bestBid": 109246,
+        "bestAsk": 109257,
+        "spreadBps": 1.01,
+        "nextFunding": "2026-11-03T16:00:00.000Z",
+        "fees": {
+          "hyperliquidTakerPct": 0.045,
+          "hyperliquidMakerPct": 0.015,
+          "rxnTakerPct": 0.02,
+          "rxnPostOnlyPct": 0,
+          "note": "Hyperliquid’s base tier; an account with volume pays less. RXN’s fee rides only when the account approved it."
+        },
+        "minOrderUsd": 10
+      }
+    },
+    "hip3": {
+      "method": "GET",
+      "path": "/v1/markets/xyz:TSLA",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "57",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "xyz:TSLA",
+        "name": "TSLA",
+        "dex": "xyz",
+        "class": null,
+        "className": null,
+        "price": 448.27,
+        "mark": 448.27,
+        "oracle": 448.27,
+        "change24hPct": -1.02,
+        "volume24hUsd": 131200000,
+        "openInterestUsd": 39632447.24,
+        "fundingHourlyPct": 0.00071,
+        "fundingAnnualPct": 6.22,
+        "maxLeverage": 10,
+        "rxnMaxLeverage": 10,
+        "isolatedOnly": true,
+        "growthMode": true,
+        "rxnFeeBps": {
+          "taker": 0.5,
+          "postOnly": 0
+        },
+        "bestBid": 448.248,
+        "bestAsk": 448.292,
+        "spreadBps": 0.982,
+        "nextFunding": "2026-11-03T16:00:00.000Z",
+        "fees": {
+          "hyperliquidTakerPct": 0.009,
+          "hyperliquidMakerPct": 0.003,
+          "rxnTakerPct": 0.005,
+          "rxnPostOnlyPct": 0,
+          "note": "Hyperliquid’s base tier; an account with volume pays less. RXN’s fee rides only when the account approved it."
+        },
+        "minOrderUsd": 10
+      }
+    },
+    "book": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/book?levels=3",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "56",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "time": "2026-11-03T15:00:00.000Z",
+        "mid": 109251.5,
+        "spreadBps": 1.01,
+        "bids": [
+          {
+            "price": 109246,
+            "size": 0.45766,
+            "orders": 3
+          },
+          {
+            "price": 109235,
+            "size": 0.686489,
+            "orders": 4
+          },
+          {
+            "price": 109224,
+            "size": 0.915319,
+            "orders": 5
+          }
+        ],
+        "asks": [
+          {
+            "price": 109257,
+            "size": 0.45766,
+            "orders": 2
+          },
+          {
+            "price": 109268,
+            "size": 0.686489,
+            "orders": 3
+          },
+          {
+            "price": 109279,
+            "size": 0.915319,
+            "orders": 4
+          }
+        ],
+        "depthUsd": {
+          "within0.5Pct": {
+            "bids": 5742541.26,
+            "asks": 5757467.84
+          },
+          "within1Pct": {
+            "bids": 5742541.26,
+            "asks": 5757467.84
+          },
+          "within2Pct": {
+            "bids": 5742541.26,
+            "asks": 5757467.84
+          }
+        },
+        "note": "Hyperliquid sends 20 levels a side; depth beyond them is not counted."
+      }
+    },
+    "candles": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/candles?interval=1h&count=24",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "55",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "interval": "1h",
+        "candles": [
+          {
+            "time": "2026-11-02T16:00:00.000Z",
+            "open": 109268,
+            "high": 109354,
+            "low": 109214,
+            "close": 109299,
+            "volume": 1366237.5
+          },
+          {
+            "time": "2026-11-02T17:00:00.000Z",
+            "open": 109299,
+            "high": 109384,
+            "low": 109244,
+            "close": 109329,
+            "volume": 1366612.5
+          },
+          {
+            "time": "2026-11-02T18:00:00.000Z",
+            "open": 109329,
+            "high": 109412,
+            "low": 109274,
+            "close": 109357,
+            "volume": 1366962.5
+          },
+          {
+            "time": "2026-11-02T19:00:00.000Z",
+            "open": 109357,
+            "high": 109438,
+            "low": 109303,
+            "close": 109383,
+            "volume": 1367287.5
+          },
+          {
+            "time": "2026-11-02T20:00:00.000Z",
+            "open": 109383,
+            "high": 109462,
+            "low": 109329,
+            "close": 109407,
+            "volume": 1367587.5
+          },
+          {
+            "time": "2026-11-02T21:00:00.000Z",
+            "open": 109407,
+            "high": 109482,
+            "low": 109352,
+            "close": 109427,
+            "volume": 1367837.5
+          },
+          {
+            "time": "2026-11-02T22:00:00.000Z",
+            "open": 109427,
+            "high": 109499,
+            "low": 109372,
+            "close": 109444,
+            "volume": 1368050
+          },
+          {
+            "time": "2026-11-02T23:00:00.000Z",
+            "open": 109444,
+            "high": 109511,
+            "low": 109389,
+            "close": 109457,
+            "volume": 1368212.5
+          },
+          {
+            "time": "2026-11-03T00:00:00.000Z",
+            "open": 109457,
+            "high": 109520,
+            "low": 109402,
+            "close": 109465,
+            "volume": 1368312.5
+          },
+          {
+            "time": "2026-11-03T01:00:00.000Z",
+            "open": 109465,
+            "high": 109524,
+            "low": 109411,
+            "close": 109470,
+            "volume": 1368375
+          },
+          {
+            "time": "2026-11-03T02:00:00.000Z",
+            "open": 109470,
+            "high": 109524,
+            "low": 109415,
+            "close": 109469,
+            "volume": 1368362.5
+          },
+          {
+            "time": "2026-11-03T03:00:00.000Z",
+            "open": 109469,
+            "high": 109524,
+            "low": 109410,
+            "close": 109465,
+            "volume": 1368312.5
+          },
+          {
+            "time": "2026-11-03T04:00:00.000Z",
+            "open": 109465,
+            "high": 109519,
+            "low": 109401,
+            "close": 109456,
+            "volume": 1368200
+          },
+          {
+            "time": "2026-11-03T05:00:00.000Z",
+            "open": 109456,
+            "high": 109510,
+            "low": 109388,
+            "close": 109443,
+            "volume": 1368037.5
+          },
+          {
+            "time": "2026-11-03T06:00:00.000Z",
+            "open": 109443,
+            "high": 109497,
+            "low": 109371,
+            "close": 109426,
+            "volume": 1367825
+          },
+          {
+            "time": "2026-11-03T07:00:00.000Z",
+            "open": 109426,
+            "high": 109480,
+            "low": 109350,
+            "close": 109405,
+            "volume": 1367562.5
+          },
+          {
+            "time": "2026-11-03T08:00:00.000Z",
+            "open": 109405,
+            "high": 109460,
+            "low": 109327,
+            "close": 109381,
+            "volume": 1367262.5
+          },
+          {
+            "time": "2026-11-03T09:00:00.000Z",
+            "open": 109381,
+            "high": 109436,
+            "low": 109300,
+            "close": 109355,
+            "volume": 1366937.5
+          },
+          {
+            "time": "2026-11-03T10:00:00.000Z",
+            "open": 109355,
+            "high": 109410,
+            "low": 109272,
+            "close": 109327,
+            "volume": 1366587.5
+          },
+          {
+            "time": "2026-11-03T11:00:00.000Z",
+            "open": 109327,
+            "high": 109381,
+            "low": 109242,
+            "close": 109297,
+            "volume": 1366212.5
+          },
+          {
+            "time": "2026-11-03T12:00:00.000Z",
+            "open": 109297,
+            "high": 109351,
+            "low": 109211,
+            "close": 109266,
+            "volume": 1365825
+          },
+          {
+            "time": "2026-11-03T13:00:00.000Z",
+            "open": 109266,
+            "high": 109320,
+            "low": 109180,
+            "close": 109234,
+            "volume": 1365425
+          },
+          {
+            "time": "2026-11-03T14:00:00.000Z",
+            "open": 109234,
+            "high": 109289,
+            "low": 109149,
+            "close": 109204,
+            "volume": 1365050
+          },
+          {
+            "time": "2026-11-03T15:00:00.000Z",
+            "open": 109204,
+            "high": 109258,
+            "low": 109119,
+            "close": 109174,
+            "volume": 1364675
+          }
+        ]
+      }
+    },
+    "funding": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/funding?hours=24",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "54",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "now": {
+          "hourlyPct": 0.00125,
+          "per8hPct": 0.01,
+          "annualPct": 10.95,
+          "nextPayment": "2026-11-03T16:00:00.000Z"
+        },
+        "openInterest": {
+          "usd": 2917204425,
+          "coins": 26702.1
+        },
+        "predicted": null,
+        "history": {
+          "hours": 24,
+          "meanHourlyPct": 0.00126,
+          "medianHourlyPct": 0.00127,
+          "minHourlyPct": 0.001,
+          "maxHourlyPct": 0.0015,
+          "longsPaidShare": 1
+        },
+        "note": "A funding gap between venues is not profit: two legs on two venues carry their own risks and fees."
+      }
+    },
+    "size": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/size?side=long&stop=107000&riskUsd=25&leverage=3",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "53",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "side": "long",
+        "entry": 109252,
+        "stop": 107000,
+        "leverage": 3,
+        "size": "0.01045",
+        "coins": 0.01045,
+        "valueUsd": 1141.68,
+        "marginUsd": 380.56,
+        "lossAtStopUsd": 25,
+        "problem": null,
+        "note": "Fees counted: Hyperliquid’s base taker rate and RXN’s 2 bps on the way in and out. Leverage capped at this market’s 40× on Hyperliquid."
+      }
+    },
+    "trades": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/trades?limit=5",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "52",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "trades": [
+          {
+            "price": 109252,
+            "size": 0.5,
+            "side": "sell",
+            "time": "2026-11-03T15:00:00.000Z",
+            "valueUsd": 54626
+          },
+          {
+            "price": 109252,
+            "size": 0.5,
+            "side": "buy",
+            "time": "2026-11-03T14:59:59.000Z",
+            "valueUsd": 54626
+          },
+          {
+            "price": 109252,
+            "size": 0.5,
+            "side": "buy",
+            "time": "2026-11-03T14:59:58.000Z",
+            "valueUsd": 54626
+          },
+          {
+            "price": 109252,
+            "size": 0.5,
+            "side": "sell",
+            "time": "2026-11-03T14:59:57.000Z",
+            "valueUsd": 54626
+          },
+          {
+            "price": 109252,
+            "size": 0.5,
+            "side": "buy",
+            "time": "2026-11-03T14:59:56.000Z",
+            "valueUsd": 54626
+          }
+        ],
+        "buyUsd": 163878,
+        "sellUsd": 109252
+      }
+    },
+    "basis": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/basis",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "51",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "BTC",
+        "spot": {
+          "pair": "UBTC/USDC",
+          "coin": "@142",
+          "price": 109190,
+          "volume24hUsd": 61200000
+        },
+        "perpPrice": 109251.5,
+        "basis": {
+          "bps": 5.63,
+          "pct": 0.05632,
+          "usd": 61.5
+        },
+        "dayMedianBps": null,
+        "awayFromUsualBps": null,
+        "signal": false,
+        "historyBars": 0
+      }
+    },
+    "events": {
+      "method": "GET",
+      "path": "/v1/events?coin=xyz:TSLA",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "50",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "coin": "xyz:TSLA",
+        "events": [],
+        "note": "Crypto markets trade around the clock with no calendar here."
+      }
+    },
+    "screener": {
+      "method": "GET",
+      "path": "/v1/screener?view=movers&limit=3",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "49",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "network": "mainnet",
+        "asOf": "2026-11-03T15:00:00.000Z",
+        "view": "movers",
+        "rows": [
+          {
+            "coin": "HYPE",
+            "name": "HYPE",
+            "dex": "hyperliquid",
+            "class": "crypto",
+            "className": "Crypto",
+            "price": 47.311,
+            "mark": 47.311,
+            "oracle": 47.311,
+            "change24hPct": 3.07,
+            "volume24hUsd": 724600000,
+            "openInterestUsd": 1007729598.83,
+            "fundingHourlyPct": 0.00143,
+            "fundingAnnualPct": 12.53,
+            "maxLeverage": 10,
+            "rxnMaxLeverage": 10,
+            "isolatedOnly": false,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          },
+          {
+            "coin": "io:CRBS",
+            "name": "CRBS",
+            "dex": "io",
+            "class": null,
+            "className": null,
+            "price": 19.5,
+            "mark": 19.5,
+            "oracle": 19.5,
+            "change24hPct": 2.63,
+            "volume24hUsd": 1000000,
+            "openInterestUsd": 19675.5,
+            "fundingHourlyPct": 0.001,
+            "fundingAnnualPct": 8.76,
+            "maxLeverage": 25,
+            "rxnMaxLeverage": 25,
+            "isolatedOnly": true,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          },
+          {
+            "coin": "io:MSTL",
+            "name": "MSTL",
+            "dex": "io",
+            "class": null,
+            "className": null,
+            "price": 20.5,
+            "mark": 20.5,
+            "oracle": 20.5,
+            "change24hPct": 2.5,
+            "volume24hUsd": 1100000,
+            "openInterestUsd": 20705,
+            "fundingHourlyPct": 0.001,
+            "fundingAnnualPct": 8.76,
+            "maxLeverage": 25,
+            "rxnMaxLeverage": 25,
+            "isolatedOnly": true,
+            "growthMode": false,
+            "rxnFeeBps": {
+              "taker": 2,
+              "postOnly": 0
+            }
+          }
+        ],
+        "total": 14
+      }
+    },
+    "noMarket": {
+      "method": "GET",
+      "path": "/v1/markets/NOPE",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "48",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "error": "No market \"NOPE\" on Hyperliquid mainnet. GET /v1/markets lists every name (HIP-3 markets carry their dex: \"xyz:TSLA\")."
+      }
+    },
+    "badQuery": {
+      "method": "GET",
+      "path": "/v1/markets/BTC/size?side=up&stop=1&riskUsd=1",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "ratelimit-limit": "60",
+        "ratelimit-remaining": "47",
+        "ratelimit-reset": "60",
+        "ratelimit-policy": "60;w=60"
+      },
+      "body": {
+        "error": "Invalid request: side must be one of: long, short."
+      }
+    }
+  }
+}

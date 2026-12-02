@@ -1,0 +1,563 @@
+/* The autopilot's page: one red «Stop all» above everything, the bots as cards, the five steps below — the account
+   pages' calm look (components/account/page.module.css), tokens from app/globals.css. */
+
+.wrap {
+  display: grid;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(22, 17, 42, 0.85), rgba(11, 10, 20, 0.92));
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.22), 0 18px 48px -32px rgba(153, 69, 255, 0.5);
+}
+.here {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+.dot.on {
+  background: var(--long);
+  box-shadow: 0 0 10px rgba(20, 241, 149, 0.6);
+}
+.stopRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.stopAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ff5d6e, var(--short));
+  box-shadow: inset 0 0 0 1px rgba(255, 140, 150, 0.4), 0 10px 30px -12px rgba(255, 60, 80, 0.8);
+  cursor: pointer;
+}
+.stopAll:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.closeAll {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 93, 110, 0.4);
+  cursor: pointer;
+}
+.closeAll:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.barNote {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+/* What «Stop all» stops exactly, behind Details: one line stays in sight above it. */
+.barMore {
+  flex-basis: 100%;
+  margin: -4px 0 0;
+}
+.barMore summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.barMore summary::-webkit-details-marker {
+  display: none;
+}
+.barMore summary::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.barMore[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+.barMore summary:hover {
+  color: var(--text);
+}
+.barMore .barNote {
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  .barMore summary {
+    min-height: 44px;
+  }
+}
+.said {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+
+.h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.runs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.run {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+}
+.runHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.runName {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.state {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.state.running {
+  color: var(--long);
+}
+.meter {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.08);
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet-soft), var(--short));
+}
+.journal {
+  font-size: 12px;
+}
+.journal summary {
+  min-height: 32px;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.journal ol {
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.journal li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px solid rgba(238, 241, 255, 0.06);
+  overflow-wrap: anywhere;
+}
+.journal time {
+  color: var(--text-dim);
+}
+.runActions {
+  display: flex;
+  gap: 8px;
+}
+
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  color: var(--text-dim);
+}
+.empty p {
+  margin: 0;
+}
+
+.launch {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 13px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+}
+.steps li[aria-current='step'] {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.steps li.done {
+  color: var(--text);
+}
+.steps {
+  margin-bottom: 14px;
+}
+.bots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.bot {
+  display: grid;
+  gap: 6px;
+  min-height: 44px;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  cursor: pointer;
+}
+.bot[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.bot:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.bot b {
+  font-size: 15px;
+}
+.bot span {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.bot em {
+  color: var(--violet-soft);
+  font-size: 12px;
+  font-style: normal;
+}
+.form {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+.select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+}
+.words {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .runs {
+    grid-template-columns: 1fr;
+  }
+  .stopAll,
+  .closeAll {
+    flex: 1 1 100%;
+  }
+}
+
+.other {
+  flex-basis: 100%;
+  padding-top: 8px;
+  border-top: 1px solid rgba(238, 241, 255, 0.08);
+}
+.warn {
+  margin: 0;
+  color: var(--short);
+  font-size: 13px;
+}
+.journal li.mark {
+  opacity: 0.7;
+}
+
+/* What «Stop all and close» could not close: one calm red plate — the market, the reason in a line, the two ways on. */
+.alert {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 75, 58, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.45);
+}
+.alertText {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.alertText b {
+  color: var(--short);
+  font-size: 15px;
+  font-weight: 700;
+}
+.alertActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.alertGo,
+.alertLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.alertGo {
+  background: linear-gradient(180deg, #ff5d6e, var(--short));
+  color: #fff;
+}
+.alertGo:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.alertLink {
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+}
+/* On a stopped bot's card: its position is still on Hyperliquid. */
+.chip {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--short);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 75, 58, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.4);
+}
+
+/* ---------- Figures, not sentences ---------- */
+
+/* The loss limit: its name on the left, «$1.98 of $30.00» on the right, the meter under them. */
+.meterHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.meterHead b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Four small figures under the meter: the deepest loss, what stands at risk to the stop, fees, funding. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #100d1c;
+}
+.stats dt {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.stats dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stats dd.risk {
+  color: var(--amber);
+}
+/* The journal's second level: every line as recorded, for whoever wants the record itself. */
+.raw {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  opacity: 0.8;
+}
+.raw summary {
+  min-height: 28px;
+}
+/* What is rarely needed waits behind its own question: the bots of another computer; how the test and the bot work. */
+.other summary,
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+.other summary:hover,
+.more summary:hover {
+  color: var(--text);
+}
+.otherBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 8px;
+}
+.otherBody .barNote {
+  flex: 1 1 320px;
+}
+.more {
+  display: grid;
+  gap: 6px;
+}
+.more p {
+  margin: 6px 0 0;
+}
+/* Before the signature: what can go past the limits, said once, in amber. */
+.caution {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--amber);
+  font-size: 13px;
+  background: rgba(255, 178, 62, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 62, 0.3);
+}
+.caution p {
+  margin: 0;
+}
+.other summary,
+.more summary {
+  gap: 8px;
+  list-style: none;
+}
+.other summary::-webkit-details-marker,
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.other summary::before,
+.more summary::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.other[open] > summary::before,
+.more[open] > summary::before {
+  transform: rotate(45deg);
+}

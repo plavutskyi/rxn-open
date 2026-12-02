@@ -1,0 +1,390 @@
+/* RXN as an app: the account menu's quiet rows and the price alerts' bell, in the blocks' glass. */
+
+/* ---------- The account menu's rows: install, alerts ---------- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-align: left;
+}
+
+.row:hover,
+.row[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text);
+}
+
+.row:focus-visible,
+.bell:focus-visible,
+.add:focus-visible,
+.drop:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.row > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The row's words take the room; the «i» and the switch keep their own size at the end. */
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The «i» of a row whose words open under it. */
+.mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.32);
+  font: 700 10px/1 var(--font-ui), system-ui, sans-serif;
+  color: rgba(238, 241, 255, 0.75);
+}
+
+.row[aria-expanded='true'] .mark {
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+/* On or off, as a switch: the track orange when on. */
+.switch {
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(238, 241, 255, 0.14);
+  transition: background 160ms ease-out;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 160ms ease-out;
+}
+
+.on .switch {
+  background: var(--action);
+}
+
+.on .switch::after {
+  transform: translateX(12px);
+  background: var(--ink);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 6px 8px 32px;
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.5;
+  animation: open 140ms ease-out both;
+}
+
+/* Push refused: a sentence, wrapped wherever the row or the bell stands — a header's `nowrap` included. */
+.wraps {
+  white-space: normal;
+}
+
+.refused {
+  margin: 10px 2px 2px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.hint svg {
+  width: 14px;
+  height: 14px;
+  color: var(--action-top);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- The bell: price alerts on the market ---------- */
+
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.bell svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bell:hover,
+.bell[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+/* The market has an alert set: a small orange dot on the bell. */
+.dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* Under a finger, the bell is a full target. */
+@media (pointer: coarse) {
+  .bell {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dot {
+    top: 11px;
+    right: 12px;
+  }
+}
+
+.pop {
+  position: absolute;
+  z-index: 60;
+  outline: none;
+  /* The header it opens from keeps its figures on one line (`white-space: nowrap`): the bell's words wrap inside the box. */
+  white-space: normal;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(296px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 3px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  animation: open 140ms ease-out both;
+}
+
+.head {
+  margin: 0 2px 10px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+/* No alert yet: what the box is for, in one quiet line. */
+.none {
+  margin: 10px 2px 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+}
+
+.level {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.level:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+/* The one orange action of the bell: dark words on the orange. */
+.add {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.add:disabled {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-faint);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The alerts as a list: a hairline between two, none over the first. */
+.item:first-child {
+  border-top: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 2px 0 4px;
+  border-top: 1px solid var(--line);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.item > span:first-child {
+  flex: 1;
+}
+
+.op {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.drop {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.drop:hover {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.drop svg {
+  width: 12px;
+  height: 12px;
+}
+
+.pop .rows {
+  margin-top: 10px;
+}
+
+/* The way to the notifications screen: the bell's last row, quiet. */
+.toScreen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: calc(100% + 24px);
+  min-height: 40px;
+  margin: 10px -12px -12px;
+  padding: 0 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 3px 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-align: left;
+}
+
+.toScreen:hover {
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text);
+}
+
+.toScreen:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+.toScreen svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+@media (pointer: coarse) {
+  .toScreen {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint,
+  .pop {
+    animation: none;
+  }
+
+  .switch,
+  .switch::after {
+    transition: none;
+  }
+}

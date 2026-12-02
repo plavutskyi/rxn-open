@@ -1,0 +1,1273 @@
+/* The desk's top: RXN's one bar, and under it the market's row; the layout menu hangs from that row. */
+
+.desk {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+}
+
+.header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 92%, transparent), color-mix(in srgb, var(--ink-deep) 88%, transparent));
+}
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.word {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+/* ---------- Sections ---------- */
+
+.sections {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+}
+
+.sectionsColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sectionsColumn .section {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 2px;
+  align-items: center;
+}
+
+.sectionsColumn .sectionOn {
+  box-shadow: inset 2px 0 0 var(--action);
+}
+
+.section {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.section:hover:not(.sectionSoon) {
+  color: var(--text);
+}
+
+.sectionOn {
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--action);
+}
+
+.sectionSoon {
+  cursor: default;
+  color: rgba(238, 241, 255, 0.45);
+}
+
+.sectionSoon small {
+  font-size: var(--type-micro);
+  font-weight: 700;
+  color: var(--violet-soft);
+}
+
+/* The sections in the menu, over the rest of RXN — only where the header has folded them away. */
+.sectionsFolded {
+  display: none;
+}
+
+/* The person's place in the season beside the wallet: gone where the header runs out of room. */
+.points {
+  flex: none;
+}
+
+/* ---------- Market and its day ---------- */
+
+/* The market and, where several venues list it, the venue switch beside it. */
+.marketWrap {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.market {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 240px;
+  height: 44px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.market:hover {
+  background: rgba(238, 241, 255, 0.08);
+}
+
+.market svg {
+  color: var(--text-dim);
+}
+
+/* While a replay runs, the header's price and day are now's, beside yesterday's chart: quiet. */
+:global(html[data-replay]) .quote,
+:global(html[data-replay]) .stats {
+  opacity: 0.38;
+}
+
+.quote {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.price {
+  font-size: var(--type-figure);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* A market its venue delisted: its last price grey with its words beside it — never a figure that could pass for a live price. */
+.gone {
+  color: var(--text-dim);
+}
+
+.goneWord {
+  margin-left: 8px;
+  font-size: var(--type-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.change {
+  display: inline-flex;
+  gap: 6px;
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The day's move in the market's own price, before its percent: as Hyperliquid, Binance and Bybit write it. */
+.move {
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+/* The line to the venue is down: the figures are not moving until it comes back. */
+.offline {
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(255, 178, 63, 0.16);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.stats {
+  flex: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  font-size: var(--type-caption);
+}
+
+.stats dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.stats dd {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The time to the next funding payment beside the rate: a figure, quieter than the rate. */
+.countdown {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.per {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* The perp's spot: its price with the day's move, and the basis — amber while it runs from its usual. */
+.statSpot dd,
+.statBasis dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.statChange {
+  margin-left: 6px;
+}
+
+.basisAlert {
+  color: var(--amber);
+}
+
+/* ---------- Right side ---------- */
+
+.right {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The practice pill's place: no box of its own, so the right keeps its gaps; gone on the narrowest desk. */
+.practice {
+  display: contents;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.iconButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.iconButton:hover,
+.iconButton[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+/* Where the wallet will stand: a live orange dot and «Trading soon» — words without a frame, so nothing looks pressable.
+   The width is the wallet button's, so the header's measured breakpoints hold. */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 132px;
+  height: 36px;
+  padding: 0 14px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.soonDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action);
+  box-shadow: 0 0 10px rgba(255, 104, 28, 0.75);
+}
+
+/* ---------- Layout ---------- */
+
+.menuWrap {
+  position: relative;
+}
+
+/* The layout: a quiet framed button like its neighbours, the view drawn and named. */
+.layoutButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.layoutButton:hover,
+.layoutOpen {
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.28);
+  color: var(--text);
+}
+
+.layoutPicture {
+  display: grid;
+  width: 20px;
+  height: 16px;
+}
+
+
+.lockBadge {
+  width: 13px;
+  height: 13px;
+  color: var(--action-top);
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+}
+
+.menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 272px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 24px 60px -20px rgba(0, 0, 0, 0.92);
+  white-space: normal;
+  animation: menuIn 140ms ease-out both;
+}
+
+.menuNarrow {
+  width: 224px;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+.menuHead {
+  margin: 4px 6px 6px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.viewCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.viewCard svg {
+  width: 40px;
+  height: 32px;
+}
+
+.viewCard:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.viewOn,
+.viewOn:hover {
+  color: var(--action-top);
+  background: color-mix(in srgb, var(--action) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--action) 55%, transparent);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-align: left;
+}
+
+/* A setting with a line of what it does under its name. */
+.menuItemTall {
+  height: auto;
+  min-height: 44px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.menuWords {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.menuWords small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 500;
+  white-space: normal;
+}
+
+.menuItem:hover:not(:disabled) {
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.menuItem:disabled {
+  opacity: 0.38;
+}
+
+.menuIcon {
+  flex: none;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  color: var(--action);
+}
+
+.check {
+  margin-left: auto;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  color: var(--action-top);
+}
+
+.menuRule {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+
+.switch {
+  position: relative;
+  margin-left: auto;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.14);
+  transition: background 140ms ease-out;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 140ms ease-out;
+}
+
+.switchOn {
+  background: var(--action);
+}
+
+.switchOn::after {
+  transform: translateX(12px);
+  background: var(--ink);
+}
+
+.market:focus-visible,
+.section:focus-visible,
+.iconButton:focus-visible,
+.layoutButton:focus-visible,
+.viewCard:focus-visible,
+.menuItem:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* As the screen narrows, the day's figures give way one by one where their room really runs out (measured with the
+   widest prices, the layout, the alerts and the search at the right). With «Spot & basis» on, a perp with a
+   spot carries two more figures: the spot's price gives way first, then the volume, and the basis last. */
+@media (max-width: 1299px) {
+  .statOracle {
+    display: none;
+  }
+}
+
+@media (max-width: 1179px) {
+  .statOi,
+  .move {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .statVolume,
+  .countdown {
+    display: none;
+  }
+}
+
+/* With the spot's two figures the oracle and the open interest give way first: the spot is the person's own choice. */
+@media (max-width: 1599px) {
+  .header[data-spot] .statOracle {
+    display: none;
+  }
+}
+
+@media (max-width: 1499px) {
+  .header[data-spot] .statOi {
+    display: none;
+  }
+}
+
+@media (max-width: 1379px) {
+  .header[data-spot] .statSpot {
+    display: none;
+  }
+}
+
+@media (max-width: 1239px) {
+  .header[data-spot] .statVolume {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header[data-spot] .statBasis {
+    display: none;
+  }
+}
+
+/* With Perpetuals · Spot at the row's end (`data-kind`, `components/kind`) the figures give way a step sooner: the tabs
+   take the room of two figures, and a way to the market's spot outweighs its oracle price on a laptop. Measured in every
+   language of the site, with the widest prices. */
+@media (max-width: 1439px) {
+  .header[data-kind] .statOracle {
+    display: none;
+  }
+}
+
+@media (max-width: 1299px) {
+  .header[data-kind] .statOi,
+  .header[data-kind] .move {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .header[data-kind] .statVolume,
+  .header[data-kind] .countdown {
+    display: none;
+  }
+}
+
+/* The hour's range (1H Vol) is the newest figure and the first to give way beside the tabs: under 1500 px the row would
+   run past the screen in Ukrainian, Russian, Vietnamese and Portuguese (measured in every language with BTC's prices). */
+@media (max-width: 1499px) {
+  .header[data-kind] .statVol1h {
+    display: none;
+  }
+}
+
+@media (max-width: 1799px) {
+  .header[data-kind][data-spot] .statVol1h,
+  .header[data-kind][data-spot] .statOracle {
+    display: none;
+  }
+}
+
+@media (max-width: 1699px) {
+  .header[data-kind][data-spot] .statOi {
+    display: none;
+  }
+}
+
+@media (max-width: 1579px) {
+  .header[data-kind][data-spot] .statSpot {
+    display: none;
+  }
+}
+
+@media (max-width: 1439px) {
+  .header[data-kind][data-spot] .statVolume {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .header[data-kind][data-spot] .statBasis {
+    display: none;
+  }
+}
+
+/* Price or market cap: a small switch beside the figure; «MCap» stands off where no supply is known. */
+.quote {
+  position: relative;
+}
+
+.capPrice {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.measure {
+  position: relative;
+  align-self: center;
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.measure > button {
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.measure > button:hover {
+  color: var(--text);
+}
+
+.measure > button[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.measure > button[aria-disabled='true'] {
+  color: var(--text-dim);
+  opacity: 0.5;
+  cursor: help;
+}
+
+/* A finger's room on a touch screen: the plate stays as drawn, its press reaches further. */
+@media (pointer: coarse) {
+  .measure > button {
+    position: relative;
+    min-width: 44px;
+  }
+
+  .measure > button::after {
+    content: '';
+    position: absolute;
+    inset: -12px 0;
+  }
+}
+
+.measure > button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+.measureWhy {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  white-space: normal;
+  text-align: left;
+  border-radius: 3px;
+  background: var(--glass-strong, #15122a);
+  box-shadow:
+    inset 0 0 0 1px var(--edge-focus, rgba(238, 241, 255, 0.16)),
+    0 20px 40px -16px rgba(0, 0, 0, 0.8);
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.measureWhyEnd {
+  right: 0;
+  left: auto;
+}
+
+/* With the desk of trading ladders' bar in the row (`RXN_DOM`, Scalp), the day's figures give way sooner. */
+@media (max-width: 1799px) {
+  .header:has([data-dom-bar]) .statOracle,
+  .header:has([data-dom-bar]) .statOi {
+    display: none;
+  }
+}
+
+@media (max-width: 1599px) {
+  .header:has([data-dom-bar]) .statVolume {
+    display: none;
+  }
+}
+
+/* ---------- Pinned Screener Day Plan Pill (Header.tsx) ---------- */
+
+.dayPlanWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dayPlanBtn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 178, 63, 0.32);
+  background: rgba(255, 178, 63, 0.09);
+  color: #ffd48a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dayPlanBtn:hover,
+.dayPlanBtnOn {
+  background: rgba(153, 69, 255, 0.22);
+  border-color: rgba(201, 162, 255, 0.55);
+  color: #eef1ff;
+}
+
+.dayPlanPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 45;
+  width: min(320px, 88vw);
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(14, 11, 28, 0.98);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(153, 69, 255, 0.36),
+    0 22px 48px -12px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dayPlanHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.dayPlanLink {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c9a2ff;
+  text-decoration: none;
+}
+
+.dayPlanLink:hover {
+  color: #fff;
+}
+
+.dayPlanList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dayPlanRow {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+  border: 1px solid rgba(238, 241, 255, 0.08);
+}
+
+.dayPlanRowOn {
+  border-color: rgba(201, 162, 255, 0.45);
+  background: rgba(153, 69, 255, 0.14);
+}
+
+.dayPlanPick {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 7px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: inherit;
+}
+
+.dayPlanSym {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.dayPlanMeta {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.dayPlanNote {
+  font-size: 11px;
+  color: #d7cbff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dayPlanDel {
+  width: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.dayPlanDel:hover {
+  color: var(--text);
+}
+
+/* ---------- Star button, 1H Vol & Favorite Pairs strip ---------- */
+
+.starBtn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.starBtn:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.starBtnOn {
+  color: var(--amber);
+}
+
+.favBar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink-deep) 94%, var(--glass-top));
+  font-size: 11.5px;
+  overflow: hidden;
+}
+
+.favTag {
+  flex: none;
+  color: var(--amber);
+  font-size: 11px;
+}
+
+.favScroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.favScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.favChip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.favChip:hover {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.favChipOn {
+  background: color-mix(in srgb, var(--action) 14%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--action) 42%, transparent);
+}
+
+.favName {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.favPrice {
+  color: var(--text-dim);
+}
+
+/* ---------- Theme Picker ---------- */
+
+.themeBtn {
+  position: relative;
+}
+
+.themeOrb {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.themeMenu {
+  width: 248px;
+}
+
+.themeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.themeItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  text-align: left;
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.themeItem:hover {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.themeItemOn {
+  color: var(--text);
+  background: color-mix(in srgb, var(--action) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--action) 42%, transparent);
+}
+
+.themePreview {
+  flex: none;
+  width: 30px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.themeBar {
+  display: block;
+  height: 5px;
+  border-radius: 1px;
+}
+
+.themeDots {
+  display: flex;
+  gap: 2px;
+}
+
+.themeDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+}
+
+.themeName {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.themeName small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+/* ---------- PRO Layout Menu extensions ---------- */
+
+.layoutMenuWide {
+  width: 296px;
+}
+
+.saveCardBtn {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 6px;
+  border: 1px dashed var(--edge);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.saveCardBtn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--action);
+  background: color-mix(in srgb, var(--action) 8%, transparent);
+}
+
+.saveForm {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.saveInput {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--well);
+  color: var(--text);
+  font-size: var(--type-caption);
+}
+
+.saveSubmit {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--action);
+  color: var(--ink-deep);
+  font-size: var(--type-caption);
+  font-weight: 800;
+}
+
+.customList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.customRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.customLoad {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customLoad:hover:not(:disabled) {
+  color: var(--action-top);
+}
+
+.customDel {
+  width: 26px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
+.customDel:hover {
+  color: var(--short);
+}
+
+.blockPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.blockPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.09);
+  color: var(--text-dim);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.blockPillOn {
+  color: var(--text);
+  background: color-mix(in srgb, var(--action) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--action) 46%, transparent);
+}
+
+.blockPillIcon {
+  display: grid;
+  width: 12px;
+  height: 12px;
+  color: var(--action);
+}
+
+.addChartBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.addChartBtn:hover:not(:disabled) {
+  border-color: var(--action);
+  color: var(--action-top);
+}
+
+.addChartBtn:disabled {
+  opacity: 0.4;
+}
+
+.addChartBtn small {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1360px) {
+  .statVol1h {
+    display: none;
+  }
+}
+

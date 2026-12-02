@@ -1,0 +1,131 @@
+/* Perpetuals · Spot: two tabs in one quiet pill, the same on rxn.gg/trade and rxn.gg/spot, and the small buttons beside
+   them — a window of its own, and in such a window the chain that says it follows. Tokens from app/globals.css. */
+
+.kind {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.tab[aria-current='page'] {
+  background: rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  a.tab:hover {
+    background: rgba(153, 69, 255, 0.16);
+    color: var(--text);
+  }
+}
+
+a.tab:focus-visible,
+.icon:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon[aria-pressed='true'] {
+  color: var(--long);
+}
+
+@media (hover: hover) {
+  .icon:hover {
+    background: rgba(238, 241, 255, 0.06);
+    color: var(--text);
+  }
+}
+
+/* A window of its own is a desk's: a phone has one window, and a narrow desk keeps the room for the market's figures. */
+@media (max-width: 1099px), (pointer: coarse) {
+  .out {
+    display: none;
+  }
+}
+
+/* On a phone the two stand as one whole row at the top of the terminal and of the spot's page alike: the same
+   switch at the same place, each half a thumb's size. */
+.wide {
+  display: flex;
+  width: 100%;
+}
+
+.wide .tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 40px;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.wide .tab {
+  justify-content: center;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 14px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.wide .tab[aria-current='page'] {
+  background: rgba(153, 69, 255, 0.24);
+}
+
+.wide .icon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

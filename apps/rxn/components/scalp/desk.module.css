@@ -1,0 +1,547 @@
+/* The scalper's desk of ladders (`RXN_DOM`), in the desk's tokens (`scalp.module.css`): a thin bar of what the desk is
+   set to, then one to four ladders in a row, each the whole height. Numbers in RXN Figures, words quiet; one button lit
+   at a time. */
+
+.domDesk {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  font-size: var(--ryntra-type-caption-size);
+  line-height: var(--ryntra-type-caption-line);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ryntra-space-1);
+  min-height: 30px;
+  padding: 2px var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  white-space: nowrap;
+}
+
+.barWord {
+  color: var(--ryntra-muted);
+}
+
+.barBtn,
+.switchBtn,
+.budget {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-text);
+  font: inherit;
+}
+
+.barBtn,
+.switchBtn {
+  cursor: pointer;
+}
+
+.barBtn:hover,
+.switchBtn:hover {
+  border-color: var(--ryntra-border-hover);
+}
+
+.barBtn[aria-pressed='true'],
+.barBtn[aria-expanded='true'] {
+  border-color: var(--ryntra-brand);
+  color: var(--ryntra-brand-text);
+}
+
+.barBtn:focus-visible,
+.switchBtn:focus-visible,
+.volume:focus-visible,
+.unit:focus-visible,
+.keyCap:focus-visible,
+.mouseCard:focus-visible,
+.primary:focus-visible,
+.sheetClose:focus-visible,
+.textBtn:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: var(--ryntra-focus-offset);
+}
+
+/* Clicks that trade: a switch, off until the person turns it on; on, it is the one lit thing in the bar. */
+.knob {
+  position: relative;
+  width: 22px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--ryntra-border);
+}
+
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ryntra-bg);
+  transition: transform 120ms ease;
+}
+
+.switchBtn[aria-checked='true'] {
+  border-color: var(--ryntra-up);
+  color: var(--ryntra-up-text);
+}
+
+.switchBtn[aria-checked='true'] .knob {
+  background: var(--ryntra-up);
+}
+
+.switchBtn[aria-checked='true'] .knob::after {
+  transform: translateX(10px);
+}
+
+.switchBtn[aria-checked='false'] {
+  color: var(--ryntra-muted);
+}
+
+/* The address's requests left: quiet while many, amber under the warning, red at the reserve. */
+.budget {
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget[data-tone='low'] {
+  border-color: var(--ryntra-warn);
+  color: var(--ryntra-warn-text);
+}
+
+.budget[data-tone='out'] {
+  border-color: var(--ryntra-down);
+  color: var(--ryntra-down-text);
+}
+
+/* Trading not on in this browser: the one way to it, the ticket's drawer, lit. */
+.turnOn {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ryntra-radius-button);
+  background: var(--ryntra-brand);
+  color: var(--ryntra-on-brand, #fff);
+  font: inherit;
+  font-weight: var(--ryntra-weight-semibold);
+  cursor: pointer;
+}
+
+.turnOn:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: var(--ryntra-focus-offset);
+}
+
+.barEnd {
+  display: inline-flex;
+  gap: var(--ryntra-space-1);
+  margin-inline-start: auto;
+}
+
+.said {
+  margin: 0;
+  padding: 2px var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  color: var(--ryntra-brand-text);
+}
+
+.said[hidden] {
+  display: none;
+}
+
+/* The ladders: a row of one to four, each the whole height. */
+.tiles {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(var(--count, 1), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--ryntra-border);
+  overflow: hidden;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ryntra-bg);
+  box-shadow: inset 0 2px 0 transparent;
+}
+
+.domDesk[data-count]:not([data-count='1']) .tile[data-active] {
+  box-shadow: inset 0 2px 0 var(--ryntra-brand);
+}
+
+/* A ladder alone in its window: it takes the window's whole height. */
+.domDesk > .tile {
+  flex: 1 1 auto;
+}
+
+.tile[data-state] {
+  opacity: 0.7;
+}
+
+.ladder {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The five working volumes: a chip each with its key, the one a click places lit; the unit at the end. */
+.volumes {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  padding: 3px var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  overflow: hidden;
+}
+
+.volume,
+.unit {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.volume:hover,
+.unit:hover {
+  border-color: var(--ryntra-border-hover);
+  color: var(--ryntra-text);
+}
+
+.volume[aria-checked='true'] {
+  border-color: var(--ryntra-brand);
+  background: color-mix(in srgb, var(--ryntra-brand) 16%, transparent);
+  color: var(--ryntra-text);
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.volumeKey {
+  color: var(--ryntra-muted);
+  font-size: 9px;
+}
+
+.unit {
+  flex: 0 0 auto;
+  min-width: 34px;
+  color: var(--ryntra-text);
+}
+
+.volumeField {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--ryntra-brand);
+  border-radius: var(--ryntra-radius-button);
+  background: var(--ryntra-bg);
+  color: var(--ryntra-text);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  text-align: center;
+}
+
+/* A sheet under the bar: the keys or the settings, one at a time. */
+.sheet {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: var(--ryntra-space-2);
+  z-index: 20;
+  width: min(420px, calc(100% - 16px));
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  padding: var(--ryntra-space-2) var(--ryntra-space-3);
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-card, 8px);
+  background: var(--ryntra-surface, var(--ryntra-bg));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  white-space: normal;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ryntra-space-2);
+}
+
+.sheetClose {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.keysBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryntra-space-2);
+}
+
+.keysList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keysList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ryntra-space-2);
+  min-height: 26px;
+}
+
+.keyCap {
+  min-width: 34px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ryntra-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ryntra-text);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  text-align: center;
+  cursor: pointer;
+}
+
+span.keyCap {
+  display: inline-block;
+  cursor: default;
+}
+
+.keyCap[aria-pressed='true'] {
+  border-color: var(--ryntra-brand);
+  color: var(--ryntra-brand-text);
+}
+
+.keysNote {
+  margin: 0;
+  color: var(--ryntra-warn-text);
+}
+
+.textBtn {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ryntra-brand-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryntra-space-2);
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field legend {
+  margin-bottom: 4px;
+  color: var(--ryntra-muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--ryntra-space-2);
+  cursor: pointer;
+}
+
+.dim {
+  margin: 0;
+  color: var(--ryntra-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--ryntra-space-2);
+}
+
+.row > span:first-child {
+  flex: 1 1 auto;
+}
+
+.row input {
+  width: 84px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: var(--ryntra-bg);
+  color: var(--ryntra-text);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+}
+
+/* The two schools of the mouse, a card each. */
+.mice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ryntra-space-2);
+}
+
+.mouseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--ryntra-space-2);
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mouseCard strong {
+  color: var(--ryntra-text);
+}
+
+.mouseCard[aria-checked='true'] {
+  border-color: var(--ryntra-brand);
+  background: color-mix(in srgb, var(--ryntra-brand) 12%, transparent);
+}
+
+/* The first visit: one card over the desk — its ladders are windows of their own now, so over the whole page — the desk
+   dimmed behind it. */
+.chooserBack {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--ryntra-space-3);
+  background: color-mix(in srgb, var(--ryntra-bg) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.chooser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryntra-space-3);
+  width: min(520px, 100%);
+  padding: var(--ryntra-space-4, 20px);
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-card, 10px);
+  background: var(--ryntra-surface, var(--ryntra-bg));
+  box-shadow: 0 20px 48px rgb(0 0 0 / 0.4);
+}
+
+.chooserTitle {
+  margin: 0;
+  font-size: var(--ryntra-type-ui-size, 15px);
+  line-height: var(--ryntra-type-ui-line, 22px);
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.primary {
+  align-self: flex-start;
+  height: 32px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--ryntra-radius-button);
+  background: var(--ryntra-brand);
+  color: var(--ryntra-on-brand, #fff);
+  font: inherit;
+  font-weight: var(--ryntra-weight-semibold);
+  cursor: pointer;
+}
+
+/* The bar in the desk's market row: no rule under it, as compact as the row; what a key did, beside it. */
+.headBar {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+  gap: 6px;
+  font-size: var(--ryntra-type-caption-size);
+  line-height: var(--ryntra-type-caption-line);
+}
+
+.headBar .barEnd {
+  margin-inline-start: 0;
+}
+
+.headBar .sheet {
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 80;
+  width: 420px;
+}
+
+.barSaid {
+  overflow: hidden;
+  max-width: 300px;
+  margin: 0;
+  color: var(--ryntra-brand-text);
+  text-overflow: ellipsis;
+}
+
+.barSaid:empty {
+  display: none;
+}
+
+/* The desk's speed meter and order priority in its bar: no rule of their own. */
+.headBar > :global([data-testid='desk-latency']),
+.headBar > :global([data-testid='desk-priority']) {
+  min-height: 0;
+  padding: 0 4px;
+  border-bottom: 0;
+}
+
+/* A laptop's market row: the speed meter's and the mouse's words step out (their hover says them), the figures stay. */
+@media (max-width: 1599px) {
+  .headBar > :global([data-testid='desk-latency']) > span:first-child,
+  .headBar > [data-testid='dom-mouse'] > .barWord {
+    display: none;
+  }
+}

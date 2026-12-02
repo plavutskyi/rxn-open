@@ -1,0 +1,115 @@
+{
+  "about": "Answers Hyperliquid's testnet gave RXN's own runs there, kept as they came: an immediate-or-cancel order that filled and one that found nothing at its limit, a stop that waits for its trigger, a cancel, an order's status, a fill with RXN's builder fee on it, and the address's request limit. The runs of RXN's own TWAP and trailing stop are replayed on these shapes. The ids — order ids, trade ids, the fill's hash and the orders' cloids — are replaced by made-up ones of the same shape: only the shapes are the venue's.",
+  "recorded": {
+    "orderFilled": "2026-11-02, ETH, immediate-or-cancel with builder f 20",
+    "orderNoMatch": "2026-11-01, immediate-or-cancel with no order within its limit",
+    "orderWaiting": "2026-11-02, ETH, a reduce-only stop at the market with builder f 20",
+    "cancelSuccess": "2026-11-02, cancel by cloid",
+    "orderStatus": "2026-11-14, SOL, orderStatus of an order of RXN's own",
+    "fill": "2026-11-01, a fill with its builder fee and its cloid",
+    "rateLimit": "the address's userRateLimit"
+  },
+  "orderFilled": {
+    "status": "ok",
+    "response": {
+      "type": "order",
+      "data": {
+        "statuses": [
+          {
+            "filled": {
+              "totalSz": "0.006",
+              "avgPx": "2294.74",
+              "oid": 900000000001,
+              "cloid": "0x0000000000000000000000000000a100"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "orderNoMatch": {
+    "status": "ok",
+    "response": {
+      "type": "order",
+      "data": {
+        "statuses": [
+          {
+            "error": "Order could not immediately match against any resting orders. asset=11137"
+          }
+        ]
+      }
+    }
+  },
+  "orderWaiting": {
+    "status": "ok",
+    "response": {
+      "type": "order",
+      "data": {
+        "statuses": [
+          "waitingForTrigger"
+        ]
+      }
+    }
+  },
+  "cancelSuccess": {
+    "status": "ok",
+    "response": {
+      "type": "cancel",
+      "data": {
+        "statuses": [
+          "success"
+        ]
+      }
+    }
+  },
+  "orderStatus": {
+    "status": "order",
+    "order": {
+      "order": {
+        "coin": "SOL",
+        "side": "A",
+        "limitPx": "64.99",
+        "sz": "0.18",
+        "oid": 900000000002,
+        "timestamp": 1794687008789,
+        "triggerCondition": "N/A",
+        "isTrigger": false,
+        "triggerPx": "0.0",
+        "children": [],
+        "isPositionTpsl": false,
+        "reduceOnly": true,
+        "orderType": "Limit",
+        "origSz": "0.18",
+        "tif": "Gtc",
+        "cloid": "0x72786e626f6f6b000000000000000100"
+      },
+      "status": "canceled",
+      "statusTimestamp": 1794687013035
+    }
+  },
+  "fill": {
+    "coin": "#258951",
+    "px": "0.88994",
+    "sz": "13.0",
+    "side": "B",
+    "time": 1793554801055,
+    "startPosition": "0.0",
+    "dir": "Buy",
+    "closedPnl": "0.0",
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "oid": 900000000003,
+    "crossed": true,
+    "fee": "0.00231384",
+    "builderFee": "0.00231384",
+    "tid": 900000000004,
+    "cloid": "0x0000000000000000000000000000b100",
+    "feeToken": "USDC",
+    "twapId": null
+  },
+  "rateLimit": {
+    "cumVlm": "1585.43",
+    "nRequestsUsed": 645,
+    "nRequestsCap": 11585,
+    "nRequestsSurplus": 0
+  }
+}

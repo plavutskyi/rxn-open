@@ -1,0 +1,201 @@
+/* The algorithm journal: a run's page beside the receipts' own card (`receipt.module.css`) — its state as a chip,
+   an interrupted run said in the short's colour, the check of its fills as one line with its sign, its orders in a quiet
+   table of tabular figures. Tokens from app/globals.css. */
+
+.page {
+  gap: 12px;
+}
+/* A run's figures wrap rather than cut: the page stands in a narrow ticket too (practice's «Algo»). */
+.page [role='row'] > [role='cell'] {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: var(--type-caption);
+}
+
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip_running,
+.chip_paused {
+  background: rgba(79, 209, 255, 0.12);
+  color: var(--practice);
+}
+.chip_done {
+  background: rgba(20, 241, 149, 0.12);
+  color: var(--long);
+}
+.chip_interrupted {
+  background: rgba(255, 75, 58, 0.12);
+  color: var(--short);
+}
+
+.verdict {
+  font-weight: 700;
+}
+
+.alarm {
+  display: block;
+  padding: 8px 10px;
+  border-left: 2px solid var(--short);
+  background: rgba(255, 75, 58, 0.06);
+  color: var(--text);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+}
+.check b {
+  font-weight: 700;
+}
+.checkMark {
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dim);
+}
+.checkOk .checkMark {
+  color: var(--long);
+}
+.checkOff .checkMark {
+  color: var(--short);
+}
+.checkOff {
+  background: rgba(255, 75, 58, 0.06);
+}
+
+.children {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.table {
+  display: grid;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.trow {
+  display: grid;
+  grid-template-columns: minmax(64px, 0.9fr) minmax(52px, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 10px;
+  padding: 3px 0;
+  border-top: 1px solid var(--line);
+}
+.trow > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trow > span:nth-child(n + 3) {
+  text-align: right;
+}
+.thead {
+  border-top: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.markBoth {
+  background: linear-gradient(var(--long) 50%, var(--short) 50%);
+}
+
+/* ---------- The runs' list ---------- */
+
+/* A run's verdict says more than a receipt's («94.6 bps cheaper than planned»): it wraps at the right, never over the time. */
+.runs button[aria-expanded] > span {
+  min-width: 0;
+}
+.runs button[aria-expanded] > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.runs button[aria-expanded] > span:last-child {
+  max-width: 12em;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+/* ---------- The Journal's two lists ---------- */
+
+.tabs {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.tabsFramed > .switch {
+  margin: 16px 20px 0;
+}
+.switch {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.05);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+.tab[aria-selected='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+  font-weight: 700;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.count {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.1);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .tabsFramed > .switch {
+    margin: 12px 14px 0;
+  }
+  .trow {
+    grid-template-columns: minmax(58px, 0.9fr) minmax(46px, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+    gap: 8px;
+    font-size: var(--type-caption);
+  }
+}

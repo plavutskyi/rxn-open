@@ -1,0 +1,770 @@
+/* «Mine»: what a person holds on Predictions — one list of both sources, its cash out, what ended. Its own
+   looks: the tab's shared sheet stays as it is. Buttons and cards as Earn and Rewards draw theirs. */
+
+.mine {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 10px 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+/* ---------- The sums: each source apart, worth now and the result, one line each ---------- */
+
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 44px;
+}
+
+/* The source a sum is of — and whether its figures are before or after the sale's fees — said once, quietly, above it. */
+.source {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  order: -1;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+  padding: 2px 2px 0;
+}
+
+.sum div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sum span {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.sum b {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-variation-settings: 'wdth' 108;
+  letter-spacing: -0.01em;
+}
+
+.sum small {
+  margin-left: 6px;
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+/* ---------- The list: a table on a desk, a row each on a phone ---------- */
+
+.table {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  overflow: hidden;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px 72px 92px 116px 132px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.head {
+  height: 36px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  border-bottom: 1px solid var(--line);
+}
+
+.head span:not(:first-child),
+.row > span {
+  text-align: right;
+}
+
+.row {
+  min-height: 60px;
+  font-size: var(--type-small);
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.what:disabled {
+  cursor: default;
+}
+
+.what b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.what:not(:disabled):hover b {
+  text-decoration: underline;
+  text-decoration-color: rgba(238, 241, 255, 0.3);
+  text-underline-offset: 3px;
+}
+
+.what small {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.result small {
+  font-size: var(--type-caption);
+  opacity: 0.85;
+}
+
+.act {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The one action of a row: quiet beside the figures, the sheet's own button is the bright one. */
+.cash {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms, box-shadow 160ms;
+}
+
+.cash:hover {
+  background: rgba(238, 241, 255, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.26);
+}
+
+.hold {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+
+/* A phone: one row a position — the title and its worth, the side and its result — the whole row opens the sheet. */
+.phoneRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.phoneRow + .phoneRow {
+  border-top: 1px solid var(--line);
+}
+
+.phoneRow b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phoneRow small {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phoneRow .end {
+  justify-self: end;
+  text-align: right;
+}
+
+/* The event and the side's line wrap to a second line on a narrow phone: never «no…» where the price now stands. */
+.phoneRow > b:not(.end),
+.phoneRow > small:not(.end) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+/* A position no sale takes now: said on a line of its own, under its figures. */
+.phoneRow .holdLine {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ---------- What ended: a quiet list under what is held ---------- */
+
+.settled {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.settled h3 {
+  margin: 0 2px 4px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ended {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.02);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.ended span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ended b {
+  overflow: hidden;
+  color: rgba(238, 241, 255, 0.82);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ended small {
+  font-size: var(--type-caption);
+}
+
+/* A settled side whose fills are out of reach: won or lost, its result not said. */
+.unknown {
+  display: inline-flex;
+  grid-column: 2 / -1;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+  font-size: var(--type-caption);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.more {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-caption);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Nothing held: an example, marked so, and one way on ---------- */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 0 40px;
+  text-align: center;
+}
+
+/* As wide as a real row on a desk, so its event's title is read whole; its mark above it, never over it. */
+.example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: min(100%, 1040px);
+  opacity: 0.62;
+  pointer-events: none;
+  user-select: none;
+}
+
+.example .table {
+  align-self: stretch;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1d1638;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--violet-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.empty p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+/* The page's one bright button: as Earn's «go». */
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.35), 0 10px 30px -12px rgba(255, 104, 28, 0.8);
+  color: #160a03;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 220ms ease-out;
+}
+
+.go:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 231, 194, 0.55), 0 14px 40px -10px rgba(255, 104, 28, 0.95);
+}
+
+.go:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.wait {
+  height: 64px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.03), rgba(238, 241, 255, 0.07), rgba(238, 241, 255, 0.03));
+  background-size: 200% 100%;
+  animation: sheen 1.4s ease-in-out infinite;
+}
+
+.note {
+  margin: 0;
+  padding: 24px 4px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait {
+    animation: none;
+  }
+}
+
+/* ---------- The cash out: a dialog on a desk, a sheet from the foot on a phone ---------- */
+
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(720px, calc(100dvh - 12vh - 24px));
+  /* Held from the top: a part picked grows the dialog downwards, it never jumps up the screen. */
+  margin: 12vh auto auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #171230, #0c0a16);
+  color: var(--text);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 40px 120px -30px rgba(0, 0, 0, 0.8);
+}
+
+.dialog::backdrop {
+  background: rgba(6, 5, 12, 0.6);
+}
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, #171230, #0a0912);
+  color: var(--text);
+  box-shadow:
+    0 -1px 0 var(--edge),
+    0 -24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.sheet::backdrop {
+  background: rgba(6, 5, 12, 0.6);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px 0 18px;
+}
+
+.top b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.x:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.x svg {
+  width: 18px;
+  height: 18px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 18px 20px;
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.event a,
+.event button {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.event button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.event small {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.parts {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.parts button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parts button[aria-pressed='true'] {
+  background: rgba(153, 69, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 255, 0.6);
+}
+
+/* The part picked that no longer sells: kept, pressed and struck through — never swapped for another. */
+.parts button.gone {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* The least a share sells at (or about what it fetches), under the button: one short line. */
+.floor {
+  margin: -8px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+
+/* AGG's made-up money: a quiet mark beside its figures, the same wherever it stands. */
+.paper,
+.sum .paper,
+.get .paper,
+.done .paper,
+.phoneRow .paper,
+.what .paper {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text-dim);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.source .paper {
+  margin-right: 0;
+}
+
+.get {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.get span {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.get b {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  font-stretch: 108%;
+  font-variation-settings: 'wdth' 108;
+  letter-spacing: -0.01em;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--type-small);
+}
+
+.rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rows dt {
+  color: var(--text-dim);
+}
+
+.rows dd {
+  margin: 0;
+  text-align: right;
+}
+
+.details summary {
+  /* Its marker kept; a thumb's 44 px from its padding. */
+  padding: 13px 0;
+  line-height: 18px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  cursor: pointer;
+}
+
+.details .rows {
+  margin-top: 6px;
+  font-size: var(--type-caption);
+}
+
+.details p {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.wide {
+  width: 100%;
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ghost:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+
+.say {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.bad {
+  margin: 0;
+  color: var(--short);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--long) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--long) 28%, transparent);
+}
+
+.done b {
+  font-size: 15px;
+}
+
+/* Only part of it sold, or what sold is not named yet: plain, not the colour of a sale done. */
+.done.part {
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.done span {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}

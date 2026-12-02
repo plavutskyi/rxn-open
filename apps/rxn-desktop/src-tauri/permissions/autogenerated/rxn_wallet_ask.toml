@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-wallet-ask"
+description = "Enables the rxn_wallet_ask command without any pre-configured scope."
+commands.allow = ["rxn_wallet_ask"]
+
+[[permission]]
+identifier = "deny-rxn-wallet-ask"
+description = "Denies the rxn_wallet_ask command without any pre-configured scope."
+commands.deny = ["rxn_wallet_ask"]

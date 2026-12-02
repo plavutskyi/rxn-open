@@ -1,0 +1,30 @@
+/* AGG's check: the mark, a line, Cloudflare's box, in the middle of a small window. */
+
+.page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--ink-deep);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(320px, calc(100vw - 48px));
+  text-align: center;
+}
+
+.line {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.box {
+  min-height: 66px;
+}

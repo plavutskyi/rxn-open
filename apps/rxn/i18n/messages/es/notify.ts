@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Notificaciones',
+  lead: 'Elige qué te llega y dónde.',
+  close: 'Cerrar',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Mientras RXN está abierto', push: 'Con RXN cerrado, en este dispositivo', telegram: 'En el bot de RXN, donde estés' },
+  kinds: {
+    price: 'Alertas de precio',
+    liquidation: 'Riesgo de liquidación',
+    fills: 'Órdenes ejecutadas',
+    funding: 'Financiación en tu contra',
+    news: 'Noticias de tus mercados',
+    bots: 'Bots y agentes',
+  },
+  hints: {
+    price: 'Niveles que pusiste con la campana',
+    liquidation: 'Cerca de la liquidación, Guard activado',
+    fills: 'Tus órdenes se ejecutaron',
+    funding: 'Tu posición paga una tasa alta',
+    news: 'Resultados, IPC, la Fed — en lo que tienes',
+    bots: 'Sus órdenes ejecutadas, un grid que se detuvo',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} no envía esto',
+  more: 'Todas las notificaciones',
+  less: 'Menos',
+  moreOn: 'Todas las notificaciones · más activas: {count}',
+  telegram: {
+    connect: 'Conectar Telegram',
+    busy: 'Confirma en tu billetera…',
+    open: 'Abrir Telegram',
+    waiting: 'Toca «Iniciar» en el chat para terminar.',
+    linked: 'Telegram conectado · {address}',
+    gets: 'Al chat: {list}',
+    getsNone: 'Al chat no llega nada.',
+    noAccount: 'Primero conecta una billetera: el chat sigue su cuenta.',
+    expired: 'El enlace caducó. Conecta de nuevo.',
+    signs: 'Con billetera: una firma, sin transacción ni comisión. Sin ella: solo alertas.',
+    unlink: 'Desvincular Telegram',
+    unlinkAsk: 'No llegará nada al chat. ¿Desvincular?',
+    unlinkYes: 'Desvincular',
+    unlinkNo: 'Mantener',
+    unlinked: 'Telegram desvinculado.',
+    unlinkStop: 'Vinculado sin billetera: solo el propio chat puede desvincularse; envía /stop allí. ¿Olvidarlo en esta página?',
+    forget: 'Olvidar aquí',
+    forgot: 'Olvidado en esta página. El chat sigue recibiendo notificaciones hasta que envíes /stop en él.',
+    readOnly: 'Vinculado sin billetera: cambia esto en el chat o vuelve a vincular con una billetera.',
+    withWallet: 'Vincular con billetera',
+    apply: 'En el chat: «Iniciar» y luego «Aplicar».',
+  },
+  bell: 'Notificaciones y Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

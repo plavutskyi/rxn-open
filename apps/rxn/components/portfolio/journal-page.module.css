@@ -1,0 +1,888 @@
+/* rxn.gg/journal: the account pages' calm look (`../account/page.module.css`) — glass cards with a violet
+   edge, tabular figures — with the trade's card at the terminal's own size: the chart first, then the money, the plan
+   against the fact and the person's notes. Demo wears the practice blue. A phone stacks every block, the chart full width.
+
+   A page of data: the window less its margins, its layout changing at 600, 840, 1200 and 1600 px — the figures in one
+   row from 1200, the curve and the calendar side by side and growing together, the list the whole width with more
+   columns from 1600, the card's blocks two in a row from 840 and four from 1600. Small things keep their own width, and
+   running text is never longer than `--text-most`. */
+
+/* The page's width from the shared site tokens (`app/globals.css`): 5 % margin (16–120 px),
+   2400 px ceiling, centred (`--field` is what the page's main reads). */
+.wide {
+  --field: var(--page-field);
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+.lead {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  max-width: 62ch;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.demoOn button[aria-selected='true'] {
+  color: var(--practice-top);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.45);
+}
+.note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  max-width: var(--text-most, 80ch);
+  margin: 0 0 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.note button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(153, 69, 255, 0.16);
+  color: var(--violet-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.note button:hover {
+  background: rgba(153, 69, 255, 0.26);
+}
+.hint {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.few {
+  width: fit-content;
+  max-width: var(--text-most, 80ch);
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 178, 63, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.22);
+  color: var(--warm);
+  font-size: 13px;
+}
+
+/* ---------- The five figures ---------- */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.fig {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.figLabel {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.figValue {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.figPair {
+  white-space: normal;
+  overflow: visible;
+}
+.figPair > span {
+  white-space: nowrap;
+}
+.figSub {
+  margin: 2px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- Curve and calendar ---------- */
+
+.twin {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 10px;
+}
+.block {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.blockHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.blockHead small {
+  color: var(--text-faint);
+  font-weight: 400;
+  font-size: 12px;
+}
+/* The curve's block stands as tall as the calendar beside it; the curve fills it, drawn in its own pixels. */
+.twin > .block:first-child {
+  display: flex;
+  flex-direction: column;
+}
+/* The curve fills the room the row gives it and never sets that room itself: drawn from its own measure, a picture that
+   kept its first proportions would hold the row twice as tall as the calendar. */
+.curveBox {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+}
+.curve {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.wd {
+  color: var(--text-faint);
+  font-size: 11px;
+  text-align: center;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-faint);
+  font-size: 11px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.day b {
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.dayUp {
+  background: rgba(20, 241, 149, 0.12);
+  color: var(--long);
+}
+.dayDown {
+  background: rgba(255, 75, 58, 0.13);
+  color: var(--short);
+}
+.daySet {
+  box-shadow: inset 0 0 0 1px var(--text-dim);
+}
+button.day:hover {
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* ---------- The list ---------- */
+
+.list {
+  margin-top: 10px;
+  padding: 4px 0;
+}
+.dayHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+.dayHead:first-child {
+  border-top: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1.5fr 1fr 0.6fr 1.3fr 0.8fr 1.4fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.row:hover {
+  background: rgba(153, 69, 255, 0.07);
+}
+.row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A wide screen's own columns (from 1600 px): the two fees and the funding apart, and the reasons; none below it. */
+.row > .wideCell {
+  display: none;
+}
+/* The exit and its marks: they wrap to a second line rather than be cut — a mark hidden behind «…» is not said. */
+.row > .exitCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  overflow: visible;
+  white-space: normal;
+}
+.row > .exitCell .badge {
+  margin-left: 0;
+}
+.colHead {
+  composes: row;
+  cursor: default;
+  color: var(--text-faint);
+  font-size: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.colHead:hover {
+  background: transparent;
+}
+/* A heading wraps rather than lose its last word. */
+.colHead > span {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+}
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-dim);
+}
+.badgeWarn {
+  background: rgba(255, 178, 63, 0.13);
+  color: var(--amber);
+}
+.badgeBad {
+  background: rgba(255, 75, 58, 0.14);
+  color: var(--short);
+}
+.more {
+  display: block;
+  margin: 8px auto 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-size: 13px;
+}
+.foot {
+  max-width: var(--text-most, 80ch);
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- States ---------- */
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+.state h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.state p {
+  margin: 0;
+  color: var(--text-dim);
+  max-width: 52ch;
+}
+.state a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--action);
+  color: #10070a !important;
+  font-weight: 700;
+}
+
+/* ---------- The trade's card ---------- */
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.cardTop button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-size: 13px;
+}
+.cardTop button:disabled {
+  opacity: 0.35;
+}
+.cardTop button:hover:not(:disabled) {
+  background: rgba(238, 241, 255, 0.11);
+}
+.steps {
+  display: flex;
+  gap: 6px;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.cardTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.cardSub {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.cardNet {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cardNetSub {
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: right;
+}
+.frames {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin-right: 5px;
+  vertical-align: 3px;
+  border-top: 2px dashed currentColor;
+}
+.lgBuy {
+  color: var(--long);
+}
+.lgSell {
+  color: var(--short);
+}
+.lgStop i {
+  color: var(--short);
+}
+.lgTarget i {
+  color: var(--long);
+}
+.lgFunding {
+  color: #b48cff;
+}
+.lgDrawn i {
+  border-top-style: solid;
+  color: var(--amber);
+}
+.chartBox {
+  overflow: hidden;
+}
+.chart {
+  height: clamp(420px, 58vh, 640px);
+}
+/* The bar's readout keeps its colours: the up and down text colours are taken off the chart only to hide the last
+   price's mark (`JournalChart.tsx`). */
+.chartRoot :global(.ryntra-chart__value--up) {
+  color: var(--long);
+}
+.chartRoot :global(.ryntra-chart__value--down) {
+  color: var(--short);
+}
+.chartNote {
+  margin: 0;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.wait {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.wait > span {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  padding: 0 16px;
+}
+.wait small {
+  font-size: 12px;
+}
+.run {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+.runHead {
+  margin: 0;
+  padding: 8px 14px 0;
+  color: var(--text-dim);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.pane {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.paneTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.kv > span:first-child {
+  color: var(--text-dim);
+}
+.kvTotal {
+  composes: kv;
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.kvTotal > span:first-child {
+  color: var(--text);
+}
+.fine {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.fact {
+  display: flex;
+  gap: 7px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.fact b {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.factGood {
+  color: var(--long);
+}
+.factWarn {
+  color: var(--amber);
+}
+.factBad {
+  color: var(--short);
+}
+.fillsBox {
+  margin-top: 10px;
+  padding: 10px 14px;
+}
+.fillsBox summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fillsTable {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.fillsTable th {
+  padding: 5px 6px;
+  color: var(--text-faint);
+  font-weight: 400;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.fillsTable td {
+  padding: 5px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.fillsTable th:first-child,
+.fillsTable td:first-child,
+.fillsTable th:nth-child(2),
+.fillsTable td:nth-child(2) {
+  text-align: left;
+}
+@media (max-width: 839px) {
+  .fillsTable th:nth-child(5),
+  .fillsTable td:nth-child(5) {
+    display: none;
+  }
+}
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 520px);
+  justify-content: start;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 14px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+.tag[aria-pressed='true'] {
+  background: rgba(153, 69, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.55);
+  color: var(--text);
+}
+.tagAdd {
+  width: 130px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.field {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.field:focus {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+  outline: none;
+}
+.sub {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.star {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-faint);
+  font-size: 18px;
+  line-height: 1;
+}
+.star[aria-pressed='true'] {
+  color: var(--amber);
+  background: rgba(255, 178, 63, 0.12);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.save {
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--action);
+  color: #10070a;
+  font-weight: 700;
+  font-size: 14px;
+}
+.save:disabled {
+  opacity: 0.5;
+}
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text) !important;
+  font-size: 13px;
+}
+
+/* ---------- A phone: one column, the chart full width ---------- */
+
+@media (max-width: 839px) {
+  .twin,
+  .panels,
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'trade result' 'when r' 'inout costs';
+    row-gap: 2px;
+  }
+  .row > :nth-child(1) {
+    grid-area: trade;
+  }
+  .row > :nth-child(2) {
+    grid-area: when;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+  .row > :nth-child(3) {
+    grid-area: inout;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+  .row > :nth-child(4) {
+    grid-area: result;
+    text-align: right;
+    font-weight: 700;
+  }
+  .row > :nth-child(5) {
+    grid-area: r;
+    text-align: right;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+  .row > :nth-child(6),
+  .row > :nth-child(7) {
+    display: none;
+  }
+  .row > :nth-child(8) {
+    grid-area: costs;
+    text-align: right;
+    font-size: 12px;
+  }
+  .row > .exitCell {
+    justify-content: flex-end;
+  }
+  .colHead {
+    display: none;
+  }
+  .chart {
+    height: 380px;
+  }
+  .frames > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .cardNet,
+  .cardNetSub {
+    text-align: left;
+  }
+  .day {
+    min-height: 34px;
+    padding: 2px 3px;
+  }
+  .day b {
+    font-size: 11px;
+  }
+}
+
+/* A finger needs 44 px: on a phone the journal's buttons, links and fields are at least that tall — the card's arrows
+   and the stars that wide too. */
+@media (max-width: 899px) {
+  .note button,
+  .more,
+  .cardTop button,
+  .frames button,
+  .tag,
+  .tagAdd,
+  .field,
+  .save,
+  .ghost,
+  .state a {
+    height: auto;
+    min-height: 44px;
+  }
+  .bar button[type='button'],
+  .frames button[type='button'],
+  .fillsBox summary {
+    min-height: 44px;
+  }
+  .fillsBox summary {
+    display: flex;
+    align-items: center;
+  }
+  .cardTop button,
+  .bar button[type='button'],
+  .frames button[type='button'] {
+    min-width: 44px;
+  }
+  .day {
+    min-height: 46px;
+  }
+  .star {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---------- The layout by the window's width (600, 840, 1200, 1600) ---------- */
+
+/* Under 1200: the figures three in a row; the list without the way in profit and in loss. */
+@media (max-width: 1199px) {
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 840px) and (max-width: 1199px) {
+  .row {
+    grid-template-columns: 1.2fr 1.3fr 1.5fr 1fr 0.6fr 0.8fr 1.5fr;
+  }
+  .row > :nth-child(6) {
+    display: none;
+  }
+}
+/* Under 600: two in a row, the result across both. */
+@media (max-width: 599px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+  }
+  .figures > :first-child {
+    grid-column: 1 / 3;
+  }
+}
+/* From 1600: the list's own columns for the fees and the funding apart and the reasons, the exit last; the card's four
+   blocks in one row; the chart and the calendar taller. */
+@media (min-width: 1600px) {
+  .row {
+    grid-template-columns: 1.2fr 1.3fr 1.5fr 1fr 0.6fr 1.4fr 0.9fr 0.8fr 0.9fr 1.6fr 1.5fr;
+  }
+  .row > .costsCell {
+    display: none;
+  }
+  .row > .wideCell {
+    display: block;
+  }
+  .row > .exitCell,
+  .row > .exitHead {
+    order: 1;
+  }
+  .panels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .chart {
+    height: clamp(480px, 64vh, 860px);
+  }
+  .day {
+    min-height: 52px;
+  }
+}

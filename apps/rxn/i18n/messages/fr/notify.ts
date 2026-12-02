@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Notifications',
+  lead: 'Choisissez ce qui vous parvient, et où.',
+  close: 'Fermer',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Tant que RXN est ouvert', push: 'RXN fermé, sur cet appareil', telegram: 'Dans le bot RXN, où que vous soyez' },
+  kinds: {
+    price: 'Alertes de prix',
+    liquidation: 'Risque de liquidation',
+    fills: 'Ordres exécutés',
+    funding: 'Financement contre vous',
+    news: 'Actualités de vos marchés',
+    bots: 'Bots et agents',
+  },
+  hints: {
+    price: 'Les niveaux posés avec la cloche',
+    liquidation: 'Proche de la liquidation, Guard déclenché',
+    fills: 'Vos ordres exécutés',
+    funding: 'Votre position paie un taux élevé',
+    news: 'Résultats, CPI, la Fed — sur ce que vous détenez',
+    bots: 'Leurs ordres exécutés, une grille arrêtée',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} n’envoie pas ceci',
+  more: 'Toutes les notifications',
+  less: 'Moins',
+  moreOn: 'Toutes les notifications · autres activées : {count}',
+  telegram: {
+    connect: 'Connecter Telegram',
+    busy: 'Confirmez dans votre portefeuille…',
+    open: 'Ouvrir Telegram',
+    waiting: 'Appuyez sur « Démarrer » dans le chat pour terminer.',
+    linked: 'Telegram connecté · {address}',
+    gets: 'Dans le chat : {list}',
+    getsNone: 'Rien n’arrive dans le chat.',
+    noAccount: 'Connectez d’abord un portefeuille : le chat suit son compte.',
+    expired: 'Le lien a expiré. Connectez-vous à nouveau.',
+    signs: 'Avec un portefeuille : une signature, sans transaction ni frais. Sans : alertes seulement.',
+    unlink: 'Déconnecter Telegram',
+    unlinkAsk: 'Plus rien n’arrivera dans le chat. Déconnecter ?',
+    unlinkYes: 'Déconnecter',
+    unlinkNo: 'Garder',
+    unlinked: 'Telegram déconnecté.',
+    unlinkStop: 'Lié sans portefeuille : seul le chat peut se déconnecter, envoyez-y /stop. L’oublier sur cette page ?',
+    forget: 'Oublier ici',
+    forgot: 'Oublié sur cette page. Le chat reçoit ses notifications jusqu’à ce que vous y envoyiez /stop.',
+    readOnly: 'Lié sans portefeuille : changez ceci dans le chat, ou reliez à nouveau avec un portefeuille.',
+    withWallet: 'Relier avec un portefeuille',
+    apply: 'Dans le chat : « Démarrer », puis « Appliquer ».',
+  },
+  bell: 'Notifications et Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

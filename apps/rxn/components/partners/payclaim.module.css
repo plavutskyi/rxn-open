@@ -1,0 +1,24 @@
+/* «Claim» on the referrals: the button alone under the figures, no frame of its own; the line after a claim as quiet text. */
+
+.claim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  /* Under the desk's figures it is the card's last line: room below it, as above — padding, as a margin would fall out of a card with no bottom edge. */
+  margin-top: 16px;
+  padding-bottom: 20px;
+}
+
+.asked {
+  margin: 16px 0 0;
+  padding-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 520px) {
+  .claim button {
+    width: 100%;
+  }
+}

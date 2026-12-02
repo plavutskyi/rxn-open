@@ -1,0 +1,72 @@
+{
+  "captured": "2026-11-01, live api.hyperunit.xyz and api.hyperunit-testnet.xyz, destination 0x4b118f6e1d1b19437d8f07074684a3cb2b2b0ea7 (testnet QA account)",
+  "destination": "0x4b118f6e1d1b19437d8f07074684a3cb2b2b0ea7",
+  "mainnet": {
+    "bitcoin": {
+      "address": "bc1pywvy4hsd6dw7736tel04zpv04y0ha635m8ujryvyzlse9yapz0dsy98wg2",
+      "signatures": {
+        "field-node": "SgwXcA8ciGgtKxCbIpaNNGVPVMERP299w14cIR0lAXAYmLl5Y4V4femUaFjZ8ayJ73Y3+Q61+AbIKhvtP1UqAQ==",
+        "hl-node": "gkXaiZwgR1gVJNgveiFd+OUZCmWMZGTauUiVfrIIfYVzCiJQDcgAJlmEXAD4b2Yk2pMSYyOYigz/Jz/AF/3qxw==",
+        "unit-node": "0KmxLKbH1N1SdWq2BXIK7mw3uwIU07arVrSRedYmSsMRS0pgBZLkzLsQZ7StEEZ0JNVbcEiO5qwNur4PQWLjUg=="
+      }
+    },
+    "ethereum": {
+      "address": "0x3DdC48fd4FD6Bd527552c6Dbb2F4fd02B20d8dE7",
+      "signatures": {
+        "field-node": "4jqUJXAuteJCFgluYVzemwUHmXI8mtj8kaS8Dym+/KzFomr6isTThC+1TCPmunyjbtpAQypdlbQkbTlN4P5COQ==",
+        "hl-node": "anUVmEKJAnCxbHOXbV/zrpGdxfaK1Skv8NaxX+7r4b0dAQM21xJae0kJPKbuJ9QeVL6TnlhAG7yv0zQJYoZ7Og==",
+        "unit-node": "6ireoWd4NmdIQq+vpE01Z3/xBLjTznWjL7QlGkIdqv1ty9rOqGYTxG3cWWbc0FwGaWwOqf/gtXCA6i9et1jptw=="
+      }
+    },
+    "solana": {
+      "address": "DHH1Ty2DQm1vHiYAQeuxdviC3BwK6aqPgRTBi1TUPSWx",
+      "signatures": {
+        "field-node": "mB6dAFXXnTcr1f30KpScqzesxesZxv39QuAWH1EepGU4Pknh22RMPOEa+po81bd7QI9oRYJ3voJhb0jC2fn4WQ==",
+        "hl-node": "HF+oKltGF/SyyFNbT+hsLdOZuI3Eqxo+iqpCvDf2L/f/e2cYVecR/tp5GzEPjgiTqB4z/aUY/+L+1u60/AlqEg==",
+        "unit-node": "KCK7XDpe2rmwewlZnkTH1w+Cpl2Fvz/gKCKg9B1zqAkpt3Un9kUpMhfIXrGixoUZGL0G+2NWzNnSzCs7LAGyPA=="
+      }
+    },
+    "zcash": {
+      "address": "tex1n62kcq2lw9cr0apytrp552wah6el9nn6nm7ycz",
+      "signatures": {
+        "field-node": "I9mw6guKd4OFxaoZvB1SqlxO1CqT8kNSQMg1yB+obDK6FkXqmkz62fZzMKbRMJdwP9lV+4InOLLrQlQscFY+hg==",
+        "hl-node": "KmHncAPOTjUorq2unVemOqPE0e/4+Dhlpm4wL8Y8ebskSnCOP3MaAiyWJzRBrdAgj46x81BWqg0J6QSNo2Lkdw==",
+        "unit-node": "J1ZVlKoScZh04UfjTaxbA81rqvtVGfhHXb1oRDOFl7QNIFYct8e7c/PXvVfHcxi7MyPu8e8N1sRzHNWuB94mtA=="
+      }
+    }
+  },
+  "testnet": {
+    "bitcoin": {
+      "address": "tb1pyn4rcddqpgq0aw767zv9udgh9z0ydp7xujcr6zjjgwm4gyzfgfjs3tr6d5",
+      "signatures": {
+        "field-node": "M6P73LHFh44trGwQ8FW180DfLjkkQVYKn6HZ8xVOOqQnNxFBD+qm6U+kZqD1iJFdnXdRP4WHGZuAXj4G8sQVqA==",
+        "hl-node-testnet": "DpqaYQRYWyIJuigbJydsJv6IOWSSOD9JviCWXYIFYaBoA0YobM5fK0NKUoKALHwSuWiBA7/6YbXH7e3QVXNRlg==",
+        "node-1": "KUzCpvg+YTv4GoJyzMjAKJTOcFVewXtZewjJhupha6/cOZ4aN2eXfiBUxaYya9N+DFE8kgo+XdzfJ89XWii8FQ=="
+      }
+    },
+    "ethereum": {
+      "address": "0x7Bcd61eC79AEd5131c647984d3096063a932C535",
+      "signatures": {
+        "field-node": "pTdCJ/D0Oc0mG6G9QEzIGU3B00cmdbHNd4nMUf59VE63M8rUrkq2JCh1qB2Tim4qiYdIk8Kh+hE7n00ZgEMxgg==",
+        "hl-node-testnet": "TJv5VhehyjuePkI+SKlQhxkBhkXo8aswYB37nxjEQ33kFl2l0SSUUgbFPQnst4Jb3mUcFC8XmElDEj86PobZKg==",
+        "node-1": "FXzq/bsBV423448YdnpA4dI+xyrG7NtkdAXdnjIo0xXUsI/OfJQuXgoh0pUgH5DOL3Epy6ZoXiNjGchwDlUAgg=="
+      }
+    },
+    "solana": {
+      "address": "9JKJC3opWndePqBe3PEXGbNYUfNUwUpQCNEQt62cEP6Z",
+      "signatures": {
+        "field-node": "Wep2IXspQ+JkZJx6XWYEQ2NpGMMf9xM2FHd6vZ9JpreuRoKVFLDf7hKcoMb5HpwBbIZXIxikSCFwQSIV+84X7A==",
+        "hl-node-testnet": "FalPXfTpBg776aDpWuogJo6215l7IjJ7dEjA/ys5cNr9lyxRlx2voN/ztw5drO3cgsHhUnfiAiC4Rxyu0qT1jQ==",
+        "node-1": "OOeoe+4EMC3fXmD3cMxMkds0f4A2ohvm4DsV+Yx+YOPYXA4r1IXWdYbFY78rFgN8MqEq06bFOTWJYHjtfzBrGQ=="
+      }
+    },
+    "zcash": {
+      "address": "tmJWAECpU3UFFA6TMEq5Vh3cFxRnVy4mxKw",
+      "signatures": {
+        "field-node": "h8M+9/OO0Jrlvz9ZboK+PizIRRrLGRok8vPnE37eoz8Aszq2YMdf8MwkFSyzgObVXUR3iTN6ZiYP15lvEZ92AQ==",
+        "hl-node-testnet": "US35QaXn5R0EqacPQjRFCiEtjrfcY6h+XZ1YUGRLV4PdhDKXpVpH8iL2NkZOoMtWZG5t+rJx4ajNMDYD8PAdRw==",
+        "node-1": "zi1+cb2hMOJzCgBFnLp0TSqBjlhnv90v/Z6EMDCjmnw30UX1lKMcF7MUNr+2e1A5UQ3PixzKKqAieJEVBYRpQg=="
+      }
+    }
+  }
+}

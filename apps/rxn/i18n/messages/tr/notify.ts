@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Bildirimler',
+  lead: 'Size ne geleceğini ve nereye geleceğini seçin.',
+  close: 'Kapat',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'RXN açıkken', push: 'RXN kapalıyken, bu cihazda', telegram: 'RXN botunda, her yerde' },
+  kinds: {
+    price: 'Fiyat alarmları',
+    liquidation: 'Likidasyon riski',
+    fills: 'Gerçekleşen emirler',
+    funding: 'Aleyhinize fonlama',
+    news: 'Piyasalarınızın haberleri',
+    bots: 'Botlar ve ajanlar',
+  },
+  hints: {
+    price: 'Zil ile kurduğunuz seviyeler',
+    liquidation: 'Likidasyona yakın, Guard devreye girdi',
+    fills: 'Emirleriniz gerçekleşti',
+    funding: 'Pozisyonunuz yüksek oran ödüyor',
+    news: 'Bilançolar, TÜFE, Fed — elinizdekilerde',
+    bots: 'Gerçekleşen emirleri, duran bir grid',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} bunu göndermez',
+  more: 'Tüm bildirimler',
+  less: 'Daha az',
+  moreOn: 'Tüm bildirimler · açık olan diğerleri: {count}',
+  telegram: {
+    connect: 'Telegram’ı bağla',
+    busy: 'Cüzdanınızda onaylayın…',
+    open: 'Telegram’ı aç',
+    waiting: 'Bitirmek için sohbette «Başlat»a dokunun.',
+    linked: 'Telegram bağlandı · {address}',
+    gets: 'Sohbete: {list}',
+    getsNone: 'Sohbete hiçbir şey gelmiyor.',
+    noAccount: 'Önce bir cüzdan bağlayın: sohbet onun hesabını izler.',
+    expired: 'Bağlantının süresi doldu. Yeniden bağlayın.',
+    signs: 'Cüzdanla: tek imza, işlem ve ücret yok. Cüzdansız: yalnızca uyarılar.',
+    unlink: 'Telegram bağlantısını kes',
+    unlinkAsk: 'Sohbete artık hiçbir şey gelmeyecek. Bağlantı kesilsin mi?',
+    unlinkYes: 'Bağlantıyı kes',
+    unlinkNo: 'Kalsın',
+    unlinked: 'Telegram bağlantısı kesildi.',
+    unlinkStop: 'Cüzdansız bağlandı; bağlantıyı yalnızca sohbetin kendisi kesebilir: oraya /stop gönderin. Bu sayfada unutulsun mu?',
+    forget: 'Burada unut',
+    forgot: 'Bu sayfada unutuldu. Sohbete /stop gönderene kadar bildirimler gelmeye devam eder.',
+    readOnly: 'Cüzdansız bağlandı: bunları sohbette değiştirin veya cüzdanla yeniden bağlayın.',
+    withWallet: 'Cüzdanla yeniden bağla',
+    apply: 'Sohbette: «Başlat», ardından «Uygula».',
+  },
+  bell: 'Bildirimler ve Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

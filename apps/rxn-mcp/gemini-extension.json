@@ -1,0 +1,14 @@
+{
+  "name": "rxn",
+  "version": "0.1.0",
+  "description": "Hyperliquid perps for your AI through RXN: markets, screener, funding, any public account, size for a risk. Read only; trading only under limits you sign.",
+  "mcpServers": {
+    "rxn": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}dist${/}rxn-mcp.js",
+        "--read-only"
+      ]
+    }
+  }
+}

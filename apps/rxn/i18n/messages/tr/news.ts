@@ -1,0 +1,141 @@
+/**
+ * Words of rxn.gg/news, in Turkish: the list, the sections, an article's frame, the author, how the desk works
+ * and its method, written whole by the server (lib/news/pages.ts). An article's own words are its file's (content/news),
+ * and its translations' (content/news/<lang>/). The titles and descriptions for search are `meta`.
+ */
+const news = {
+  skip: 'İçeriğe geç',
+  blog: 'Blog',
+  sub: 'Dersler, piyasalar ve inşa ettiklerimiz. Her rakam veriden okunur.',
+  howWeWork: 'Nasıl çalışıyoruz',
+  methodology: 'Metodoloji',
+  rss: 'RSS akışı',
+  sections: 'Bölümler',
+  all: 'Tümü',
+  empty: {
+    title: 'İlk yazılar yolda.',
+    text: 'Piyasa verisi, yayına girmeden önce kontrol edilir ve onaylanır.',
+  },
+  // The blog's sections (lib/news/article.ts CATEGORIES): a name, and a line under it on its page.
+  category: {
+    news: { name: 'Haberler', line: 'Hyperliquid piyasalarında az önce olanlar, rakamlarla.' },
+    learn: { name: 'Öğren', line: 'RXN ve vadeli işlemler nasıl çalışır: ücretler, emirler, risk ve terminal, sade bir dille.' },
+    'stocks-indices': { name: 'Hisseler ve endeksler', line: 'Hyperliquid’de hisse ve endeks vadeli işlemleri: bilançolar, şirket bildirimleri ve borsalar kapalıyken işlem.' },
+    crypto: { name: 'Kripto', line: 'Hyperliquid’de Bitcoin, Ether ve kriptonun geri kalanı, rakamlarla.' },
+    'commodities-fx': { name: 'Altın, petrol ve döviz', line: 'Hyperliquid’de vadeli işlem olarak altın, gümüş, petrol ve dövizler, rakamlarla.' },
+    predictions: { name: 'Tahminler', line: 'RXN ve Hyperliquid’de tahmin piyasaları: nedir, nasıl sonuçlanır, neler işlem gördü.' },
+    'rxn-updates': { name: 'RXN güncellemeleri', line: 'RXN terminalinde neler yeni ve nasıl çalışıyor.' },
+  },
+  categoryEmpty: {
+    title: 'Bu bölümde henüz yazı yok.',
+    text: 'Her biri yayına girmeden önce bir kişi tarafından onaylanır.',
+  },
+  chip: {
+    draft: 'Taslak · onaylanmadı',
+    sample: 'Örnek · rxn.gg’de değil',
+    corrected: 'Düzeltildi',
+    english: 'İngilizce',
+  },
+  // {when}: a day and a time, «2 Kas 2026, 10:00 UTC».
+  published: 'Yayımlandı: {when}',
+  notPublished: 'Yayımlanmadı',
+  updated: 'Güncellendi: {when}',
+  seeCorrections: 'Düzeltmeleri gör',
+  corrections: 'Düzeltmeler',
+  // {ticker}: the market's ticker without the «$», «NVDA».
+  trade: 'RXN’de işlem yap: {ticker}',
+  tradeAny: 'RXN’de işlem yap',
+  made: {
+    guide: 'Her rakam rxn.gg/docs sayfasında belirtilen rakamdır ve kodla kontrol edilir.',
+    data: 'Veriden hazırlandı. Her rakam kodla kontrol edildi.',
+    approved: 'Yayından önce bir kişi tarafından onaylandı.',
+    notApproved: 'Henüz bir kişi tarafından onaylanmadı.',
+  },
+  sources: 'Kaynaklar',
+  // {n}: whole minutes. The contents of a long article; the lessons at the top of the blog.
+  minRead: '{n} dk okuma',
+  onThisPage: 'Bu sayfada',
+  keepLearning: 'Öğrenmeye devam et',
+  startHere: 'Buradan başla',
+  startHereLine: 'Adım adım, terminalin gerçek ekranlarıyla.',
+  latest: 'Son yazılar',
+  // An article read in another language: one translated, and one not yet translated (shown in English).
+  // {language}: the language's own name, «Українська».
+  translated: 'İngilizceden çevrildi. Her rakam orijinaldekiyle aynıdır ve kodla kontrol edilir.',
+  readEnglish: 'İngilizcesini oku',
+  untranslated: 'Bu yazının henüz {language} çevirisi yok. Aşağıda İngilizcesi yer alıyor.',
+  breadcrumb: 'Gezinti yolu',
+  author: {
+    line: 'Rakamlarla Hyperliquid piyasaları. Taslağı bir model yazar, her rakamı kod kontrol eder, her yazıyı bir kişi onaylar.',
+    articles: 'Yazılar',
+    none: 'Henüz yazı yok.',
+    noneText: 'Her biri yayına girmeden önce bir kişi tarafından onaylanır.',
+  },
+  steps: {
+    title: 'Nasıl işler',
+    read: 'Okuma',
+    readText: 'Kod, Hyperliquid’in açık verisini okur. Hiçbir model rakam uydurmaz.',
+    draft: 'Taslak',
+    draftText: 'Bir model metni bu rakamlardan İngilizce yazar ve sitenin dillerine çevirir.',
+    check: 'Kontrol',
+    checkText: 'Kod, metindeki ve her çevirideki her rakamı veriyle, kelimeleri de kurallarımızla karşılaştırır.',
+    approve: 'Onay',
+    approveText: 'Bir kişi İngilizce yazıyı okur ve onaylar. Bu onay olmadan hiçbir şey yayına girmez.',
+  },
+  how: {
+    sub: 'Bir model taslağı yazar. Kod her rakamı kontrol eder. Bir kişi her yazıyı onaylar.',
+    rules: 'Kurallarımız',
+    rule1: 'Olgular ve rakamlar; kaynağı ve UTC saatiyle birlikte.',
+    rule2: 'Öngörü yok, tavsiye yok, getiri vaadi yok.',
+    rule3: 'Başka yayın kuruluşlarının haberleri yeniden yayımlanmaz: bir olgu, bir rakam ve ilk kaynağa bir bağlantı.',
+    rule4: 'Düzeltmeler, tarihiyle birlikte yazının başında ve sonunda yer alır.',
+    model: 'Modelin yaptığı ve yapmadığı',
+    model1: 'Model, kodun önceden okuduğu rakamların etrafına cümle kurar. Bir rakamın ne olduğuna o karar vermez: metinde yazının verisinde olmayan bir rakam varsa, yazı bir kişinin önüne gelmeden durdurulur.',
+    model2: 'Bir kişi her yazıyı yayına girmeden önce okur; değiştirebilir ya da hiç yayımlamayabilir. Hiçbir şey otomatik olarak yayımlanmaz.',
+    languages: 'Diğer diller',
+    languages1: 'Her yazı İngilizce yazılır ve bir kişi onayladıktan sonra sitenin diğer dillerine çevrilir. Kod, bir çevirideki her rakamın, ticker’ın ve bağlantının orijinaldekiyle aynı olduğunu kontrol eder; kontrolden geçemeyen çeviri gösterilmez ve sayfa onun yerine İngilizce metni verir.',
+    mistakes: 'Hatalar',
+    mistakes1: 'Bir hata yaparsak düzeltir ve bunu yazıda belirtiriz: neyin, ne zaman değiştiğini. Değişikliğin tarihi, yayın tarihinin yanında görünür.',
+  },
+  method: {
+    sub: 'Rakamlarımız nereden gelir ve onları nasıl yuvarlarız.',
+    data: 'Veri',
+    source: 'Kaynak.',
+    sourceText: 'Hyperliquid’in açık API’si: piyasalar, fiyatlar, mumlar, fonlama ve açık pozisyon.',
+    time: 'Zaman.',
+    timeText: 'UTC. Bir gün UTC 00:00 ile 24:00 arasıdır; hafta sonu, UTC’ye göre cumartesi ve pazardır.',
+    volume: 'Hacim.',
+    volumeText: 'Nominal, ABD doları cinsinden. Hacmi mumlardan tahmin ettiğimiz yerde yazı bunu belirtir.',
+    rounding: 'Yuvarlama.',
+    roundingText: 'İki veya üç anlamlı basamak. Bir yazının her rakamı, verisinde kaynağıyla birlikte saklanır ve kod metni buna göre kontrol eder.',
+    weekend: 'Hafta sonu ve tatil fiyatları',
+    weekendText: 'HIP-3 piyasaları, dayanak varlıklarını listeleyen borsalar kapalıyken de günün her saati işlem görür. Hafta sonu fiyatları açılışa kadar emir defterinden gelir; bu yüzden dayanak varlığın açıldığı fiyattan uzaklaşabilir.',
+    dont: 'Yapmadıklarımız',
+    dontText: 'Fiyat öngörmeyiz ve kimseye neyle işlem yapacağını söylemeyiz. rxn.gg/news sayfasındaki bir rakam, Hyperliquid’de belirttiği saatte olanı anlatır.',
+  },
+  lost: {
+    title: 'Burada değil',
+    text: 'Bu yazı rxn.gg’de yok.',
+    all: 'Tüm yazılar',
+  },
+  unavailable: {
+    title: 'Birazdan döneceğiz',
+    text: 'Blog şu an kullanılamıyor.',
+    open: 'Terminali aç',
+  },
+  // A search result's words for each page; {name}: a section's name.
+  meta: {
+    list: { title: 'RXN Blog | Rakamlarla Hyperliquid piyasaları', description: 'Hyperliquid piyasaları üzerine veri haberleri: HIP-3 hisseleri, endeksler ve emtialar, fonlama, listelemeler ve hafta sonları. Her rakam veriden okunur.' },
+    howWeWork: { title: 'Nasıl çalışıyoruz | RXN Blog', description: 'RXN Blog nasıl hazırlanır: bir model Hyperliquid verisinden taslak yazar, kod her rakamı kontrol eder, bir kişi her yazıyı onaylar.' },
+    methodology: { title: 'Metodoloji | RXN Blog', description: 'RXN Blog’daki rakamlar nereden gelir: Hyperliquid’in açık API’si, UTC günleri, nominal hacim, yuvarlama ve hafta sonu fiyatları.' },
+    author: { title: 'RXN Data Desk | RXN Blog', description: 'RXN Data Desk, Hyperliquid piyasalarını rakamlarla yazar: taslağı bir model hazırlar, her rakamı kod kontrol eder, bir kişi onaylar.' },
+    category: '{name} | RXN Blog',
+    article: '{title} | RXN Blog',
+    lost: 'Bulunamadı | RXN Blog',
+    lostText: 'Bu sayfa rxn.gg’de yok.',
+    unavailable: 'Erişilemiyor | RXN Blog',
+    previewAlt: 'RXN — Tüm piyasalar. Tek terminal. Kripto, hisseler, endeksler, halka arz öncesi, altın, petrol ve döviz. 7/24 vadeli işlemler, Hyperliquid üzerine kurulu.',
+  },
+};
+
+export default news;

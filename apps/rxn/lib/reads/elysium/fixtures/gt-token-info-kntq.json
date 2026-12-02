@@ -1,0 +1,33 @@
+{
+  "data": {
+    "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+    "type": "token_info",
+    "attributes": {
+      "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "name": "Kinetiq Governance Token",
+      "symbol": "KNTQ",
+      "decimals": 18,
+      "image_url": "missing.png",
+      "coingecko_coin_id": "kinetiq",
+      "websites": [
+        "https://kinetiq.xyz"
+      ],
+      "description": "",
+      "gt_score": 72.5,
+      "discord_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "kinetiq_xyz",
+      "categories": [],
+      "holders": {
+        "count": 5321,
+        "distribution_percentage": {
+          "top_10": "61.42",
+          "11_30": "14.1",
+          "31_50": "5.2",
+          "rest": "19.28"
+        },
+        "last_updated": "2026-11-10T11:20:00Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,329 @@
+/* RXN's bots on RXN's server: the steps of a start and of the way out, the key's line under the board, and the
+   24/7 panel of the new grid. The dialogs' frame is the bots page's own (`page.module.css` `.dialog`). */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 4px;
+}
+.mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(238, 241, 255, 0.22);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mark svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.step[data-state='doing'] .mark {
+  box-shadow: inset 0 0 0 1.5px var(--action);
+  color: var(--action);
+}
+.step[data-state='doing'] .mark::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step[data-state='doing'] .mark::before {
+    animation: none;
+  }
+}
+.step[data-state='done'] .mark,
+.step[data-state='skip'] .mark {
+  background: rgba(20, 241, 149, 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(20, 241, 149, 0.55);
+  color: var(--long);
+}
+.step[data-state='failed'] .mark {
+  background: rgba(255, 178, 63, 0.12);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 178, 63, 0.6);
+  color: var(--amber);
+}
+.stepWords {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+}
+.stepWords b {
+  font-size: 14px;
+  font-weight: 650;
+}
+.step[data-state='skip'] .stepWords b {
+  color: var(--text-dim);
+}
+.stepWords small {
+  color: var(--text-dim);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.step[data-state='doing'] .stepWords small {
+  color: var(--warm);
+}
+
+/* The one orange action of a dialog: sign and start, or turn off. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--action-top, #ff8a3d), var(--action));
+  color: #1a0b02;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.go:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.go:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.done {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(20, 241, 149, 0.35);
+  background: rgba(20, 241, 149, 0.07);
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* ---------- The board: the key's line and the way out ---------- */
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.keyName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 600;
+}
+.keyName i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+  box-shadow: 0 0 0 3px rgba(153, 69, 255, 0.22);
+}
+.keyOff {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 178, 63, 0.4);
+  background: rgba(255, 178, 63, 0.08);
+  color: var(--warm);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.keyOff:hover {
+  border-color: rgba(255, 178, 63, 0.65);
+}
+.noteP {
+  display: block;
+  margin: 0 0 8px;
+}
+.noteP a {
+  color: var(--violet-soft) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+.said {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 178, 63, 0.35);
+  background: rgba(255, 178, 63, 0.07);
+  color: var(--warm);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ---------- The new grid: where it runs, and 24/7's line ---------- */
+
+.runs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--well);
+}
+.runs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.runs button:hover:not(:disabled) {
+  color: var(--text);
+}
+.runs button[aria-checked='true'] {
+  color: var(--text);
+  background: rgba(153, 69, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.55);
+}
+.runs button:disabled {
+  cursor: default;
+}
+.runs svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(153, 69, 255, 0.35);
+  background: rgba(153, 69, 255, 0.07);
+}
+.honest {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.panelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+.days {
+  display: inline-flex;
+  gap: 4px;
+}
+.days button {
+  min-width: 64px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.days button[aria-checked='true'] {
+  color: var(--text);
+  border-color: rgba(153, 69, 255, 0.7);
+  background: rgba(153, 69, 255, 0.16);
+}
+.worst {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.worst b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.worst b[data-over] {
+  color: var(--amber);
+}
+.limits {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.problem {
+  margin: 0;
+  color: var(--warm);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.markets button {
+  min-width: 58px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.markets button:hover {
+  border-color: rgba(153, 69, 255, 0.6);
+}

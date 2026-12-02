@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: '通知',
+  lead: '选择接收什么，以及在哪里接收。',
+  close: '关闭',
+  channels: { terminal: '终端', push: '推送', telegram: 'Telegram' },
+  when: { terminal: 'RXN 打开时', push: 'RXN 关闭时，在此设备上', telegram: '在 RXN 机器人中，随时随地' },
+  kinds: {
+    price: '价格提醒',
+    liquidation: '强平风险',
+    fills: '成交',
+    funding: '对你不利的资金费用',
+    news: '持仓市场新闻',
+    bots: '机器人和 AI 智能体',
+  },
+  hints: {
+    price: '你用铃铛设置的价位',
+    liquidation: '接近强平，Guard 已触发',
+    fills: '你的订单已成交',
+    funding: '你的仓位在支付高费率',
+    news: '财报、CPI、美联储 — 关于你持有的资产',
+    bots: '它们的成交、停止运行的网格',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel}不发送此类通知',
+  more: '全部通知',
+  less: '收起',
+  moreOn: '全部通知 · 另有 {count} 项已开启',
+  telegram: {
+    connect: '连接 Telegram',
+    busy: '请在钱包中确认…',
+    open: '打开 Telegram',
+    waiting: '在聊天中点击「开始」完成连接。',
+    linked: 'Telegram 已连接 · {address}',
+    gets: '发到聊天：{list}',
+    getsNone: '聊天不会收到任何通知。',
+    noAccount: '请先连接钱包：聊天跟随其账户。',
+    expired: '链接已过期，请重新连接。',
+    signs: '使用钱包：一次签名，无交易、无手续费。不用钱包：仅接收提醒。',
+    unlink: '解除 Telegram 绑定',
+    unlinkAsk: '聊天将不再收到任何通知。确定解除？',
+    unlinkYes: '解除绑定',
+    unlinkNo: '保留',
+    unlinked: '已解除 Telegram 绑定。',
+    unlinkStop: '此聊天未用钱包连接，只能在聊天里解除：在其中发送 /stop。要在此页面忘记它吗？',
+    forget: '在此忘记',
+    forgot: '已在此页面忘记。在你于聊天中发送 /stop 之前，聊天仍会收到通知。',
+    readOnly: '未用钱包绑定：请在聊天中更改，或用钱包重新绑定。',
+    withWallet: '用钱包重新绑定',
+    apply: '在聊天中：点「开始」，再点「应用」。',
+  },
+  bell: '通知和 Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

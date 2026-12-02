@@ -1,0 +1,54 @@
+/* The ticket's shape while it comes: its rows as quiet plates, a slow light across them. */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.skRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skRow:nth-child(4) {
+  justify-content: flex-start;
+}
+
+.skPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sk {
+  display: block;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.05) 0%, rgba(238, 241, 255, 0.1) 50%, rgba(238, 241, 255, 0.05) 100%) 0 0 / 200% 100%;
+  animation: skLight 1.4s ease-in-out infinite;
+}
+
+.skLong {
+  background-color: rgba(20, 241, 149, 0.08);
+}
+
+.skShort {
+  background-color: rgba(255, 75, 58, 0.08);
+}
+
+@keyframes skLight {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}

@@ -1,0 +1,329 @@
+/*
+ * The Predictions showcase: the cards' body right under their head and the foot at their bottom, a question
+ * with one row drawn as a lone outcome, the quiet «View only», the phone's first row of fast questions and the «Embed»
+ * action. Over the tab's own sheet (`predictions.module.css`) by a doubled class, so the order the two load in never
+ * decides.
+ */
+
+/* ---------- A card: no empty strip under its head, whatever its rows ---------- */
+
+.body.body {
+  margin-top: 0;
+}
+
+.foot.foot {
+  margin-top: auto;
+}
+
+/* A question whose card holds one row (AGG's list carries the lead market only): its name and chance large, the two sides under them. */
+.loneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.loneName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--type-base);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lonePct {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lonePct small {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+/* ---------- View only: an event RXN cannot buy on any of its venues ---------- */
+
+.viewOnly {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px dashed rgba(238, 241, 255, 0.14);
+  border-radius: 8px;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.viewOnly svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Rows of a question no one here can buy: the name and the chance, nothing beside them. */
+.rowView.rowView {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* The phone's event bar on a view only event: the same quiet line as the card. */
+.barViewOnly {
+  grid-column: 1 / -1;
+}
+
+/* ---------- The phone's first row: fast questions, a result within a day ---------- */
+
+.fastRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fastHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -6px 0 -10px;
+}
+
+.fastHead b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+
+.fastHead b svg {
+  width: 14px;
+  height: 14px;
+  color: var(--amber);
+}
+
+/* «All» at the row's far end: the name and the bolt say what the row is, no line under them. */
+.fastHead .fastAll {
+  margin-left: auto;
+}
+
+.fastAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -6px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--violet-soft);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.fastAll svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* A compact card: the next one shows a third of its width, so a thumb knows to swipe. */
+.compact.compact {
+  width: calc(100% - 36px);
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.compact.compact:only-child {
+  width: 100%;
+}
+
+.compact.compact .compactClock.compactClock {
+  font-size: 22px;
+}
+
+.compact .compactSides {
+  gap: 6px;
+}
+
+.compact .compactSides > button {
+  min-height: 62px;
+  padding: 8px 10px;
+}
+
+/* Up and Down whole beside their price on a card a third narrower: «Down 48.9¢», never «D… 48.9¢». */
+.compact .compactSides > button > span:first-child b {
+  font-size: 15px;
+}
+
+.compact .compactSides > button > span:first-child span {
+  font-size: 19px;
+}
+
+/* The facts' names whole: «Price to beat», not «Price to be…». */
+.compact.compact dl dt {
+  letter-spacing: 0;
+}
+
+/* ---------- The «Embed» action of an event's page ---------- */
+
+.embedButton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -4px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.embedButton:hover,
+.embedButton:focus-visible {
+  color: var(--text);
+}
+
+.embedButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.embedDialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #171230, #0a0912);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  color: var(--text);
+}
+
+.embedDialog::backdrop {
+  background: rgba(5, 4, 10, 0.6);
+}
+
+.embedInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.embedTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.embedTop b {
+  font-size: var(--type-base);
+}
+
+.embedLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.embedCode {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text);
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: none;
+  word-break: break-all;
+}
+
+.embedField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.embedField input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+}
+
+.embedCopy {
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ff8a47, #ff681c);
+  color: #160a03;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.embedClose {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.embedClose svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- «+N more» of a one-row card: under the outcome's name, never a second line in the foot ---------- */
+
+/* The name, and «+N more» after it on the same line where it fits; under it where it does not. */
+.loneWords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.loneWords > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.loneMore {
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.card:has(.loneMore) .footMore {
+  display: none;
+}

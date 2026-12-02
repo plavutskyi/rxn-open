@@ -1,0 +1,247 @@
+/*
+ * The Seeker's sign-in: the sheet of three steps over the wallets' window, the text shown before it is signed,
+ * and the account key's export. The window itself is the wallets' own (`../connect.module.css`); these are its parts.
+ */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.06);
+  color: var(--text-faint);
+  font: 600 12px/1.3 var(--font-ui), system-ui, sans-serif;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+  font: 800 12px var(--font-ui), system-ui, sans-serif;
+}
+
+.step[data-state='now'] {
+  color: var(--text);
+  background: rgba(153, 69, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.55);
+}
+
+.step[data-state='now']::before {
+  background: var(--violet-soft, #b98cff);
+  color: #120c22;
+}
+
+.step[data-state='done'] {
+  color: var(--text-dim);
+}
+
+.step[data-state='done']::before {
+  content: '✓';
+  background: rgba(46, 204, 138, 0.18);
+  color: var(--long);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-dim);
+  font: 400 14px/1.45 var(--font-ui), system-ui, sans-serif;
+}
+
+.warn {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 92, 92, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 92, 0.35);
+  color: var(--text);
+  font: 600 13px/1.4 var(--font-ui), system-ui, sans-serif;
+}
+
+.warn > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--short);
+}
+
+.textBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.textBox > figcaption {
+  color: var(--text-faint);
+  font: 600 11px var(--font-ui), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+  font: 400 12px/1.5 var(--font-mono, ui-monospace), ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.go {
+  min-height: 48px;
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiet {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-dim);
+  font: 600 14px var(--font-ui), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.quiet:hover,
+.quiet:focus-visible {
+  color: var(--text);
+}
+
+.ready {
+  margin: 0;
+  color: var(--long);
+  font: 600 14px/1.4 var(--font-ui), system-ui, sans-serif;
+}
+
+/* The window's one line of what it says now: it stays from the window's opening, so a screen reader hears every new
+   word; with nothing to say it takes no room — out of the column's gap, still in the page. */
+.said {
+  margin: 0;
+}
+
+.said:empty {
+  position: absolute;
+}
+
+.key {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 92, 0.35);
+  color: var(--text);
+  font: 500 13px/1.5 var(--font-mono, ui-monospace), ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* SOL in one signature, under Unit's address. */
+.send {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(153, 69, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.3);
+}
+
+/* The amount above the button — on a phone and at a desk alike, so the field always keeps room for a figure. Side by
+   side, a wallet's own name in the button («Send from Coinbase Wallet») squeezed the field to a sliver at a desk, as
+   the button's words squeezed it to its first letters on a phone; one column does not change with the words. */
+.sendRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sendRow input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text);
+  font: 600 15px var(--font-ui), system-ui, sans-serif;
+}
+
+.sendRow button {
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+.sendNote {
+  margin: 0;
+  color: var(--text-dim);
+  font: 500 13px/1.4 var(--font-ui), system-ui, sans-serif;
+}
+
+.sendNote[data-bad] {
+  color: var(--short);
+}
+
+/* Confirmed on Solana. */
+.sendNote[data-good] {
+  color: var(--long);
+}
+
+/* «Max» beside the wallet's balance: a word in the line, a finger's height on a phone. */
+.sendNote button {
+  min-height: 32px;
+  vertical-align: baseline;
+}
+
+@media (pointer: coarse) {
+  .sendNote button {
+    min-height: 44px;
+  }
+}
+
+.sendNote a {
+  color: var(--action-top);
+}

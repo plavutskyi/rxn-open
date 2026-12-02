@@ -1,0 +1,265 @@
+{
+ "$comment": "Hyperliquid testnet, 2026-11-14: every answer to an immediate BTC order of about $15 sent with grouping {\"p\": 80000} on an account whose staking balance was under 10 HYPE, as Hyperliquid wrote it (HTTP 200). The mode is userAbstraction's word; the staking balance is delegatorSummary's, in HYPE wei (1e-8). The same order with grouping \"na\" on the same accounts filled.",
+ "refusals": [
+  {
+   "mode": "default",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 263,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 268,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 265,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "default",
+   "delegatedWei": 0,
+   "undelegatedWei": 100,
+   "ms": 262,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 325,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 267,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "default",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 497,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 267,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 262,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 310,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 261,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 263,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "default",
+   "delegatedWei": 1000000,
+   "undelegatedWei": 1000100,
+   "ms": 262,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 261,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 260,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 262,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 0,
+   "ms": 282,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 100,
+   "ms": 261,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 100,
+   "ms": 262,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 263,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 275,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 764,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 276,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 0,
+   "undelegatedWei": 2000100,
+   "ms": 516,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "disabled",
+   "delegatedWei": 1000000,
+   "undelegatedWei": 1000100,
+   "ms": 275,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  },
+  {
+   "mode": "unifiedAccount",
+   "delegatedWei": 1000000,
+   "undelegatedWei": 1000100,
+   "ms": 275,
+   "answer": {
+    "status": "err",
+    "response": "Insufficient delegatable balance for priority order"
+   }
+  }
+ ]
+}

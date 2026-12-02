@@ -1,0 +1,93 @@
+/* The live grid's start window: the grid in a few rows, the one step it still needs, its start. */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+.rows > div + div {
+  border-top: 1px solid var(--line);
+}
+.rows dt {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.rows dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rows dd small {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 500;
+}
+.long {
+  color: var(--long) !important;
+}
+.short {
+  color: var(--short) !important;
+}
+.liq {
+  color: var(--amber) !important;
+}
+.safe {
+  color: var(--long) !important;
+}
+
+/* The step still needed: one line of what and why; its act is the window's one orange button. */
+.note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.runs {
+  margin: 0;
+  color: var(--text-faint, var(--text-dim));
+  font-size: 12px;
+  line-height: 1.45;
+}
+.danger {
+  background: linear-gradient(180deg, #ff6152, var(--short)) !important;
+  color: #fff !important;
+}
+
+/* The orders a cancel takes off, listed under its question. */
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  list-style: none;
+  color: var(--text);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The site's one wallet button, in the window's place for its orange act: the same height. */
+.wallet.wallet {
+  height: 46px;
+  border-radius: 12px;
+}

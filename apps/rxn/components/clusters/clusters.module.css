@@ -1,0 +1,42 @@
+/* The footprint's own pieces over its canvas: the line about the candle under the pointer, and the way back to now. */
+
+.info {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  max-width: calc(100% - 160px);
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(11, 10, 20, 0.88);
+  color: var(--text-dim);
+  font-family: var(--font-figures), var(--font-ui), sans-serif;
+  font-size: var(--type-micro);
+  pointer-events: none;
+}
+
+.since {
+  top: auto;
+  bottom: 54px;
+  background: rgba(11, 10, 20, 0.7);
+}
+
+.info b {
+  font-weight: 700;
+}
+
+.note {
+  color: var(--text-faint);
+  font-family: var(--font-ui), sans-serif;
+}
+
+.live {
+  position: absolute;
+  right: 150px;
+  bottom: 56px;
+  z-index: 2;
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-net-exchange"
+description = "Enables the rxn_net_exchange command without any pre-configured scope."
+commands.allow = ["rxn_net_exchange"]
+
+[[permission]]
+identifier = "deny-rxn-net-exchange"
+description = "Denies the rxn_net_exchange command without any pre-configured scope."
+commands.deny = ["rxn_net_exchange"]

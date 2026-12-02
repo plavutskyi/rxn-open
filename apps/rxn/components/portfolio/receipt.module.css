@@ -1,0 +1,279 @@
+/* The trade receipt: the ticket's column beside what filled, in tabular figures; the all-in row strong; where
+   the difference came from in plain lines under it. One quiet card in the terminal's blocks, behind an «i» and on
+   rxn.gg/portfolio. Tokens from app/globals.css. */
+
+.card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  font-size: var(--type-small);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  gap: 2px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.row > span:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row > span:first-child {
+  color: var(--text-dim);
+}
+.head {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  letter-spacing: 0.02em;
+}
+.strong {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.strong > span:first-child {
+  color: var(--text);
+}
+
+.line {
+  display: block;
+  color: var(--text-dim);
+}
+
+.why {
+  display: grid;
+  gap: 4px;
+}
+.whyHead {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+.cause {
+  position: relative;
+  padding-left: 12px;
+}
+.cause::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.up {
+  color: var(--long);
+}
+.down {
+  color: var(--short);
+}
+.dim {
+  color: var(--text-dim);
+}
+
+/* ---------- Beside a line of the history ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+
+/* ---------- The Journal ---------- */
+
+.list {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+/* On rxn.gg/portfolio the list stands in the panel's card: the card's own gutter around it. */
+.framed {
+  padding: 16px 20px 20px;
+}
+.lead {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+}
+.practice {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(79, 209, 255, 0.12);
+  color: var(--practice);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+.items {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  border-top: 1px solid var(--line);
+}
+.item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.item > .card {
+  max-width: 620px;
+  padding: 4px 4px 14px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+.summary:hover {
+  background: rgba(238, 241, 255, 0.03);
+}
+.summary:focus-visible,
+.more:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.market {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.market .dim {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mark {
+  flex: none;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--long);
+}
+.markShort {
+  background: var(--short);
+}
+.when {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+.verdict {
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+/* An algorithm's order: the way to its run in the algorithm journal. */
+.toRun {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--action-top);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.toRun:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.more {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+.empty {
+  margin: 0;
+  padding: 28px 8px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* A narrow block (the terminal's Journal, a phone): the time under the market, the verdict at the right. */
+.compact .summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+.compact .when {
+  grid-row: 2;
+  grid-column: 1;
+}
+.compact .verdict {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+@media (max-width: 560px) {
+  .framed {
+    padding: 12px 14px 16px;
+  }
+  .summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .when {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .verdict {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+  .row {
+    grid-template-columns: minmax(70px, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+    gap: 8px;
+  }
+}

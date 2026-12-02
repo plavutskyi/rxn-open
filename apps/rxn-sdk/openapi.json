@@ -1,0 +1,4991 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RXN public API",
+    "version": "1.1.0",
+    "summary": "Read-only Hyperliquid perps data, worked out with RXN’s own functions.",
+    "description": "Markets, the screener, one market, its order book, trades, candles, funding, spot and basis, a position size for a risk and the event calendar — the same reads as RXN’s MCP server, with the same answers — and webhooks for market events. Read only: there is no route that signs, sends an order, takes a key or reads an account. Free, with no key: 60 requests a minute per address, said in the `RateLimit-*` headers, and a share of Hyperliquid’s request weight per address for answers not kept on the server; past either, 429 with `Retry-After`. Read only: any method but GET and HEAD answers 405; an address that is no route, 404. Answers are kept a few seconds on the server, and every read shares one budget of Hyperliquid’s request weight. Prices are Hyperliquid’s own; this is information, not financial advice. When you show these numbers, please name RXN (rxn.gg) as the source.",
+    "contact": {
+      "name": "RXN",
+      "url": "https://rxn.gg/docs/developers#rest"
+    }
+  },
+  "externalDocs": {
+    "description": "RXN for developers",
+    "url": "https://rxn.gg/docs/developers#rest"
+  },
+  "servers": [
+    {
+      "url": "https://rxn.gg/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Markets",
+      "description": "Hyperliquid perps — Hyperliquid’s own and every HIP-3 dex."
+    },
+    {
+      "name": "About",
+      "description": "The API itself."
+    },
+    {
+      "name": "Webhooks",
+      "description": "Market events sent to your address, signed: new listings, funding records, price levels."
+    }
+  ],
+  "paths": {
+    "/markets": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "listMarkets",
+        "summary": "List markets",
+        "description": "Every perpetual market on Hyperliquid that RXN trades — crypto, stocks, indices, commodities, FX, pre-IPO and rates (HIP-3 markets such as `xyz:TSLA` included) — with price, 24h change, volume, open interest, funding, leverage and RXN’s fee. Filter by class, dex or a search word; the busiest first, with a count of markets per class.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "class",
+            "in": "query",
+            "required": false,
+            "description": "Only markets of this class.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "crypto",
+                "stocks",
+                "indices",
+                "preipo",
+                "commodities",
+                "fx",
+                "rates"
+              ]
+            }
+          },
+          {
+            "name": "dex",
+            "in": "query",
+            "required": false,
+            "description": "Only markets of this HIP-3 dex (e.g. \"xyz\"); \"hyperliquid\" for Hyperliquid’s own perps.",
+            "schema": {
+              "type": "string",
+              "maxLength": 16
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "A word to find markets by: a symbol, a name or a keyword (\"tesla\", \"gold\", \"oil\").",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many to return (default 50, at most 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `list_markets` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getMarket",
+        "summary": "One market now",
+        "description": "One market now: price (mid, mark, oracle), 24h change and volume, open interest, funding per hour and per year with the next payment, leverage limits (Hyperliquid’s and RXN’s), the best bid and ask with the spread, and the fees an order pays — Hyperliquid’s and RXN’s.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_market` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Market"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/book": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getOrderBook",
+        "summary": "Order book",
+        "description": "The live order book: the best bids and asks with size and orders, the spread, and the dollars resting within 0.5%, 1% and 2% of the middle on each side. Hyperliquid sends 20 levels a side.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "levels",
+            "in": "query",
+            "required": false,
+            "description": "Levels a side (default 10, at most 20).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_order_book` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderBook"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/candles": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getCandles",
+        "summary": "Candles",
+        "description": "Price candles of an interval — open, high, low, close and volume — newest last, up to 500 a call.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": true,
+            "description": "Candle interval.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1m",
+                "3m",
+                "5m",
+                "15m",
+                "30m",
+                "1h",
+                "2h",
+                "4h",
+                "8h",
+                "12h",
+                "1d",
+                "3d",
+                "1w",
+                "1M"
+              ]
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "How many candles (default 100, at most 500).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_candles` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/funding": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getFunding",
+        "summary": "Funding and open interest",
+        "description": "Funding now — per hour, per 8 hours, per year; positive means longs pay shorts — the next payment, the predicted rate on Hyperliquid, Binance and Bybit with the widest gap, the settled history (up to 7 days) with its average and range, and open interest. A gap between venues is not profit.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "required": false,
+            "description": "Hours of history (default 24, at most 168).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_funding` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Funding"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/size": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "sizeForRisk",
+        "summary": "Size for a risk",
+        "description": "«I can lose $X if my stop is hit» as a position size: the size in coins, its value, the margin it needs at the leverage, and the loss at the stop with Hyperliquid’s and RXN’s fees on the way in and out — RXN’s own ticket arithmetic. Places nothing.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "required": true,
+            "description": "\"long\" (buy) or \"short\" (sell).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "long",
+                "short"
+              ]
+            }
+          },
+          {
+            "name": "stop",
+            "in": "query",
+            "required": true,
+            "description": "The stop-loss price.",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          {
+            "name": "riskUsd",
+            "in": "query",
+            "required": true,
+            "description": "Dollars you accept to lose if the stop is hit, fees included.",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          {
+            "name": "entry",
+            "in": "query",
+            "required": false,
+            "description": "The entry price; the price now when not said.",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          {
+            "name": "leverage",
+            "in": "query",
+            "required": false,
+            "description": "Leverage; RXN’s default for the market when not said.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "margin",
+            "in": "query",
+            "required": false,
+            "description": "Margin mode (default \"isolated\").",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "isolated",
+                "cross"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `size_for_risk` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Size"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/trades": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getRecentTrades",
+        "summary": "Recent trades",
+        "description": "The latest trades — price, size, side (`buy`: a taker bought) and time — with the buy and sell volume among them.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many trades (default 30, at most 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_recent_trades` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trades"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets/{coin}/basis": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getSpotBasis",
+        "summary": "Spot and basis",
+        "description": "Spot beside the perp: the spot pair on Hyperliquid (BTC → UBTC/USDC), its price, the basis (perp minus spot) in bps, the day’s usual basis (median of 5-minute closes) and whether it stands 15+ bps away from it now. HIP-3 markets and coins without a liquid spot pair have none (`spot: null`).",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "description": "The market, as Hyperliquid names it: \"BTC\", \"ETH\", \"xyz:TSLA\" (HIP-3 markets carry their dex before a colon).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_spot_basis` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Basis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getEvents",
+        "summary": "Event calendar",
+        "description": "What moves stock, index, commodity and FX markets on Hyperliquid (HIP-3): company earnings, US CPI and jobs reports, Fed decisions and US market closures for the coming days, with RXN’s suggested leverage through each and whether the US market is open now. Give `coin` for one market’s own events; crypto has no calendar here.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "query",
+            "required": false,
+            "description": "A HIP-3 market (\"xyz:TSLA\", \"xyz:SP500\") for its own events; US macro events when not said.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Days ahead (default 7).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "leverage",
+            "in": "query",
+            "required": false,
+            "description": "Your leverage, to say whether it is above RXN’s advice.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `get_events` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Events"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such market on Hyperliquid; `/markets` lists every name.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/screener": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "screenMarkets",
+        "summary": "Screener",
+        "description": "The RXN screener: every market ranked by a view — `volume` (busiest), `movers` (largest 24h move among markets trading $1M+ a day), `funding` (largest funding either way among markets with $1M+ open interest) or `equities` (stocks and indices) — with floors on volume, open interest and leverage.",
+        "tags": [
+          "Markets"
+        ],
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "description": "How to rank (default \"volume\").",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "volume",
+                "movers",
+                "funding",
+                "equities"
+              ]
+            }
+          },
+          {
+            "name": "class",
+            "in": "query",
+            "required": false,
+            "description": "Only markets of this class.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "crypto",
+                "stocks",
+                "indices",
+                "preipo",
+                "commodities",
+                "fx",
+                "rates"
+              ]
+            }
+          },
+          {
+            "name": "minVolumeUsd",
+            "in": "query",
+            "required": false,
+            "description": "Only markets trading at least this much in 24h.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000000000
+            }
+          },
+          {
+            "name": "minOpenInterestUsd",
+            "in": "query",
+            "required": false,
+            "description": "Only markets with at least this much open interest.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000000000
+            }
+          },
+          {
+            "name": "minLeverage",
+            "in": "query",
+            "required": false,
+            "description": "Only markets allowing at least this leverage on Hyperliquid.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "description": "For \"movers\" and \"funding\": \"up\" — largest positive first, \"down\" — most negative first; both ways when not said.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many rows (default 20, at most 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer — the same as the MCP tool `screen_markets` gives.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Screener"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter the route does not take, or a value it cannot read; `error` says which.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This address asked more than 60 times this minute, or its misses cost Hyperliquid more than its share (100 of weight a minute); `Retry-After` and `retryInSeconds` say when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until one more request fits.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Hyperliquid did not answer as it should; ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The server’s share of Hyperliquid’s request weight is spent for now; `Retry-After` says when to ask again.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests an address may make a minute (60).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the oldest request of the minute stops counting.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The limit and its window: `60;w=60`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the weight frees.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getIndex",
+        "summary": "The API at a glance",
+        "description": "Its name, version, routes and limit, and where this document is. Not counted against the limit.",
+        "tags": [
+          "About"
+        ],
+        "responses": {
+          "200": {
+            "description": "The index.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "description": "Read only: `GET` and `HEAD` (and `OPTIONS` for a browser); any other method answers 405 with `Allow: GET, HEAD, OPTIONS`. An address under `/v1` that is not a route answers 404.",
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "This document",
+        "description": "OpenAPI 3.1. Not counted against the limit.",
+        "tags": [
+          "About"
+        ],
+        "responses": {
+          "200": {
+            "description": "The document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "operationId": "createWebhook",
+        "summary": "Subscribe to market events",
+        "description": "Make a subscription: RXN sends each event to `url` as a signed POST — a listing or a price within about three minutes of it (a market on a new dex, within about a quarter of an hour), a funding record within the hour it is set. No key; server to server — no CORS. It starts `pending`: the address gets a `verify` delivery and switches it on by answering 2xx with its challenge in the body. At most 5 subscriptions per address (IPv4 by its /24, IPv6 by its /48) and 10 made an hour, 10 events each; it lasts 30 days unless renewed. The answer carries the secret once.",
+        "tags": [
+          "Webhooks"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Made. Keep `secret`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedSubscription"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A field it does not take, an address that is not a public HTTPS one, an event it cannot read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Larger than 4096 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Not JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests, too many made in the last hour, or this address already has its subscriptions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Webhooks are not available on this deployment, or RXN takes no more subscriptions for now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/{id}": {
+      "get": {
+        "operationId": "getWebhook",
+        "summary": "A subscription and its last delivery",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "webhookSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^wh_[0-9a-f]{20}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The subscription.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such subscription for this secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWebhook",
+        "summary": "Delete a subscription",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "webhookSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^wh_[0-9a-f]{20}$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted, with the deliveries it was waiting for."
+          },
+          "404": {
+            "description": "No such subscription for this secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/{id}/ping": {
+      "post": {
+        "operationId": "pingWebhook",
+        "summary": "Send a test delivery",
+        "description": "Queues a `ping` event, sent within a minute and signed as every delivery is. One waits at a time, a few an hour.",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "webhookSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^wh_[0-9a-f]{20}$"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Queued.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Queued"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such subscription for this secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not verified yet, paused, or a ping already waiting.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests or pings this hour.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/{id}/renew": {
+      "post": {
+        "operationId": "renewWebhook",
+        "summary": "Keep a subscription another 30 days",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "webhookSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^wh_[0-9a-f]{20}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Renewed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such subscription for this secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The subscription is paused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "marketEvent": {
+      "post": {
+        "summary": "A market event, signed",
+        "description": "RXN POSTs each event to the subscription’s address: a listing or a price within about three minutes of it (the markets are read once a minute from a shared copy up to two minutes old; the list of dexes, up to ten minutes old), a funding record within the hour it is set (each coin is checked once an hour). Check it: compute HMAC-SHA256 of `<RXN-Webhook-Timestamp>.<raw body>` with the secret, hex, and compare it in constant time with `RXN-Webhook-Signature` (`v1=<hex>`); refuse a timestamp more than 300 seconds from your clock. Answer 2xx within 5 seconds; anything else is tried again after 1, 2, 5, 15 and 30 minutes, then 1 and 2 hours, under the same id — drop an id you already handled. Three events given up in a row pause the subscription.",
+        "parameters": [
+          {
+            "name": "RXN-Webhook-Id",
+            "in": "header",
+            "required": true,
+            "description": "The event’s id, the same on every try.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "RXN-Webhook-Timestamp",
+            "in": "header",
+            "required": true,
+            "description": "When this try was signed, in seconds.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            }
+          },
+          {
+            "name": "RXN-Webhook-Signature",
+            "in": "header",
+            "required": true,
+            "description": "`v1=` and the hex HMAC-SHA256.",
+            "schema": {
+              "type": "string",
+              "pattern": "^v1=[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookDelivery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MarketSummary": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "description": "The market as Hyperliquid names it: `BTC`, `xyz:TSLA`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "dex": {
+            "type": "string",
+            "description": "`hyperliquid` for Hyperliquid’s own perps, else the HIP-3 dex."
+          },
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "crypto",
+              "stocks",
+              "indices",
+              "preipo",
+              "commodities",
+              "fx",
+              "rates",
+              null
+            ]
+          },
+          "className": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mark": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "oracle": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "change24hPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume24hUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openInterestUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fundingHourlyPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fundingAnnualPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxLeverage": {
+            "type": "number"
+          },
+          "rxnMaxLeverage": {
+            "type": "number"
+          },
+          "isolatedOnly": {
+            "type": "boolean"
+          },
+          "growthMode": {
+            "type": "boolean"
+          },
+          "rxnFeeBps": {
+            "type": "object",
+            "properties": {
+              "taker": {
+                "type": "number"
+              },
+              "postOnly": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "taker",
+              "postOnly"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "coin",
+          "name",
+          "dex",
+          "class",
+          "className",
+          "price",
+          "mark",
+          "oracle",
+          "change24hPct",
+          "volume24hUsd",
+          "openInterestUsd",
+          "fundingHourlyPct",
+          "fundingAnnualPct",
+          "maxLeverage",
+          "rxnMaxLeverage",
+          "isolatedOnly",
+          "growthMode",
+          "rxnFeeBps"
+        ],
+        "additionalProperties": false
+      },
+      "MarketList": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "mainnet",
+              "testnet"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketSummary"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "classes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "markets": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "markets"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "allMarkets": {
+            "type": "object",
+            "properties": {
+              "markets": {
+                "type": "integer"
+              },
+              "volume24hUsd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "openInterestUsd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "markets",
+              "volume24hUsd",
+              "openInterestUsd"
+            ],
+            "additionalProperties": false
+          },
+          "unanswered": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "HIP-3 dexes that did not answer: their markets are left out, never guessed."
+          }
+        },
+        "required": [
+          "network",
+          "asOf",
+          "markets",
+          "total",
+          "classes",
+          "allMarkets"
+        ],
+        "additionalProperties": false
+      },
+      "Screener": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "mainnet",
+              "testnet"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "volume",
+              "movers",
+              "funding",
+              "equities"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketSummary"
+            }
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "network",
+          "asOf",
+          "view",
+          "rows",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "Market": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "description": "The market as Hyperliquid names it: `BTC`, `xyz:TSLA`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "dex": {
+            "type": "string",
+            "description": "`hyperliquid` for Hyperliquid’s own perps, else the HIP-3 dex."
+          },
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "crypto",
+              "stocks",
+              "indices",
+              "preipo",
+              "commodities",
+              "fx",
+              "rates",
+              null
+            ]
+          },
+          "className": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mark": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "oracle": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "change24hPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume24hUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openInterestUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fundingHourlyPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fundingAnnualPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxLeverage": {
+            "type": "number"
+          },
+          "rxnMaxLeverage": {
+            "type": "number"
+          },
+          "isolatedOnly": {
+            "type": "boolean"
+          },
+          "growthMode": {
+            "type": "boolean"
+          },
+          "rxnFeeBps": {
+            "type": "object",
+            "properties": {
+              "taker": {
+                "type": "number"
+              },
+              "postOnly": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "taker",
+              "postOnly"
+            ],
+            "additionalProperties": false
+          },
+          "bestBid": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bestAsk": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "spreadBps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "nextFunding": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fees": {
+            "type": "object",
+            "properties": {
+              "hyperliquidTakerPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hyperliquidMakerPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rxnTakerPct": {
+                "type": "number"
+              },
+              "rxnPostOnlyPct": {
+                "type": "number"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "hyperliquidTakerPct",
+              "hyperliquidMakerPct",
+              "rxnTakerPct",
+              "rxnPostOnlyPct",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "minOrderUsd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "coin",
+          "name",
+          "dex",
+          "class",
+          "className",
+          "price",
+          "mark",
+          "oracle",
+          "change24hPct",
+          "volume24hUsd",
+          "openInterestUsd",
+          "fundingHourlyPct",
+          "fundingAnnualPct",
+          "maxLeverage",
+          "rxnMaxLeverage",
+          "isolatedOnly",
+          "growthMode",
+          "rxnFeeBps",
+          "bestBid",
+          "bestAsk",
+          "spreadBps",
+          "nextFunding",
+          "fees",
+          "minOrderUsd"
+        ],
+        "additionalProperties": false
+      },
+      "OrderBook": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "mid": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "spreadBps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "orders": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "price",
+                "size",
+                "orders"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "orders": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "price",
+                "size",
+                "orders"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "depthUsd": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "within0.5Pct": {
+                    "type": "object",
+                    "properties": {
+                      "bids": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "asks": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "bids",
+                      "asks"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "within1Pct": {
+                    "type": "object",
+                    "properties": {
+                      "bids": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "asks": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "bids",
+                      "asks"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "within2Pct": {
+                    "type": "object",
+                    "properties": {
+                      "bids": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "asks": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "bids",
+                      "asks"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "within0.5Pct",
+                  "within1Pct",
+                  "within2Pct"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coin",
+          "time",
+          "mid",
+          "spreadBps",
+          "bids",
+          "asks",
+          "depthUsd",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "Candles": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "3m",
+              "5m",
+              "15m",
+              "30m",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "12h",
+              "1d",
+              "3d",
+              "1w",
+              "1M"
+            ]
+          },
+          "candles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "open": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "low": {
+                  "type": "number"
+                },
+                "close": {
+                  "type": "number"
+                },
+                "volume": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "time",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "coin",
+          "interval",
+          "candles"
+        ],
+        "additionalProperties": false
+      },
+      "Funding": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string"
+          },
+          "now": {
+            "type": "object",
+            "properties": {
+              "hourlyPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "per8hPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "annualPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "nextPayment": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "hourlyPct",
+              "per8hPct",
+              "annualPct",
+              "nextPayment"
+            ],
+            "additionalProperties": false
+          },
+          "openInterest": {
+            "type": "object",
+            "properties": {
+              "usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "coins": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "usd",
+              "coins"
+            ],
+            "additionalProperties": false
+          },
+          "predicted": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hyperliquidHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "binanceHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "bybitHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "widestGap": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "hourlyPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "paysMost": {
+                            "type": "string",
+                            "enum": [
+                              "hyperliquid",
+                              "binance",
+                              "bybit"
+                            ]
+                          },
+                          "paysLeast": {
+                            "type": "string",
+                            "enum": [
+                              "hyperliquid",
+                              "binance",
+                              "bybit"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "hourlyPct",
+                          "paysMost",
+                          "paysLeast"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "hyperliquidHourlyPct",
+                  "binanceHourlyPct",
+                  "bybitHourlyPct",
+                  "widestGap"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hours": {
+                    "type": "number"
+                  },
+                  "meanHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "medianHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "minHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "maxHourlyPct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "longsPaidShare": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "hours",
+                  "meanHourlyPct",
+                  "medianHourlyPct",
+                  "minHourlyPct",
+                  "maxHourlyPct",
+                  "longsPaidShare"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coin",
+          "now",
+          "openInterest",
+          "predicted",
+          "history",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "Size": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "long",
+              "short"
+            ]
+          },
+          "entry": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "stop": {
+            "type": "number"
+          },
+          "leverage": {
+            "type": "number"
+          },
+          "size": {
+            "type": "string",
+            "description": "The size in coins as Hyperliquid takes it: the market’s lot."
+          },
+          "coins": {
+            "type": "number"
+          },
+          "valueUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "marginUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lossAtStopUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why no size fits, in words; null when it does."
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coin",
+          "side",
+          "entry",
+          "stop",
+          "leverage",
+          "size",
+          "coins",
+          "valueUsd",
+          "marginUsd",
+          "lossAtStopUsd",
+          "problem",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "Trades": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string"
+          },
+          "trades": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "valueUsd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "price",
+                "size",
+                "side",
+                "time",
+                "valueUsd"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "buyUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sellUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "coin",
+          "trades",
+          "buyUsd",
+          "sellUsd"
+        ],
+        "additionalProperties": false
+      },
+      "Basis": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "coin": {
+                "type": "string"
+              },
+              "spot": {
+                "type": "null"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "coin",
+              "spot",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "coin": {
+                "type": "string"
+              },
+              "spot": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string"
+                  },
+                  "coin": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "volume24hUsd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "pair",
+                  "coin",
+                  "price",
+                  "volume24hUsd"
+                ],
+                "additionalProperties": false
+              },
+              "perpPrice": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "basis": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "bps": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pct": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "usd": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "bps",
+                      "pct",
+                      "usd"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dayMedianBps": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "awayFromUsualBps": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "signal": {
+                "type": "boolean"
+              },
+              "historyBars": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "coin",
+              "spot",
+              "perpPrice",
+              "basis",
+              "dayMedianBps",
+              "awayFromUsualBps",
+              "signal",
+              "historyBars"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Events": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "coin": {
+                "type": "string"
+              },
+              "events": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "coin",
+              "events",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "coin": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "usMarket": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "open": {
+                        "const": true
+                      },
+                      "closes": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "open",
+                      "closes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "open": {
+                        "const": false
+                      },
+                      "opens": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "why": {
+                        "type": "string",
+                        "enum": [
+                          "night",
+                          "weekend",
+                          "holiday"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "open",
+                      "opens",
+                      "why"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "earnings",
+                        "cpi",
+                        "jobs",
+                        "fomc",
+                        "eia",
+                        "opec",
+                        "closed"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "until": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "soon": {
+                      "type": "boolean"
+                    },
+                    "suggestedMaxLeverage": {
+                      "type": "number"
+                    },
+                    "aboveAdvice": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title",
+                    "at",
+                    "until",
+                    "soon",
+                    "suggestedMaxLeverage",
+                    "aboveAdvice",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "coin",
+              "usMarket",
+              "events"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Index": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "readOnly": {
+            "const": true
+          },
+          "openapi": {
+            "type": "string",
+            "format": "uri"
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "requestsPerMinute": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "requestsPerMinute"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "readOnly",
+          "openapi",
+          "docs",
+          "routes",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "retryInSeconds": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "WatchEvent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "title": "listing",
+            "description": "A market Hyperliquid did not list before — on any dex, or on `dex`.",
+            "properties": {
+              "type": {
+                "const": "listing"
+              },
+              "dex": {
+                "type": "string",
+                "pattern": "^(hyperliquid|[a-z0-9]{1,16})$"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "title": "funding-record",
+            "description": "Hourly funding past the highest, or below the lowest, of the market’s last seven days of settled funding (at least 48 hours of it); checked once an hour.",
+            "properties": {
+              "type": {
+                "const": "funding-record"
+              },
+              "coin": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$",
+                "description": "A market as Hyperliquid names it: `BTC`, `xyz:TSLA`."
+              }
+            },
+            "required": [
+              "type",
+              "coin"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "title": "price above",
+            "description": "The price at or above the level, after a minute it was not; ready again once it is back below.",
+            "properties": {
+              "type": {
+                "const": "price"
+              },
+              "coin": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$",
+                "description": "A market as Hyperliquid names it: `BTC`, `xyz:TSLA`."
+              },
+              "above": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "coin",
+              "above"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "title": "price below",
+            "description": "The price at or below the level, after a minute it was not; ready again once it is back above.",
+            "properties": {
+              "type": {
+                "const": "price"
+              },
+              "coin": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$",
+                "description": "A market as Hyperliquid names it: `BTC`, `xyz:TSLA`."
+              },
+              "below": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "coin",
+              "below"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "SubscriptionRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 512,
+            "description": "An `https://` address on the public internet, on port 443; no user, password or fragment."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchEvent"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "url",
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "Subscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^wh_[0-9a-f]{20}$"
+          },
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchEvent"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "paused"
+            ],
+            "description": "`pending` until the address answers the `verify` delivery with its challenge; `paused` after three deliveries in a row were given up (deleted 7 days later)."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it ends unless renewed: 30 days from its making or its last renewal."
+          },
+          "failures": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Deliveries given up in a row."
+          },
+          "lastDelivery": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "status": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "error": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "refused",
+                      "not-public",
+                      "dns",
+                      "tls",
+                      "reset",
+                      "http",
+                      "failed",
+                      "no-challenge"
+                    ]
+                  }
+                },
+                "required": [
+                  "at",
+                  "ok",
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "events",
+          "status",
+          "createdAt",
+          "expiresAt",
+          "failures",
+          "lastDelivery"
+        ],
+        "additionalProperties": false
+      },
+      "CreatedSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^wh_[0-9a-f]{20}$"
+          },
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchEvent"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "paused"
+            ],
+            "description": "`pending` until the address answers the `verify` delivery with its challenge; `paused` after three deliveries in a row were given up (deleted 7 days later)."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it ends unless renewed: 30 days from its making or its last renewal."
+          },
+          "failures": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Deliveries given up in a row."
+          },
+          "lastDelivery": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "status": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "error": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "refused",
+                      "not-public",
+                      "dns",
+                      "tls",
+                      "reset",
+                      "http",
+                      "failed",
+                      "no-challenge"
+                    ]
+                  }
+                },
+                "required": [
+                  "at",
+                  "ok",
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secret": {
+            "type": "string",
+            "pattern": "^whsec_[A-Za-z0-9_-]{43}$",
+            "description": "Shown only now: it checks every delivery’s signature and reads, tests and deletes the subscription."
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "events",
+          "status",
+          "createdAt",
+          "expiresAt",
+          "failures",
+          "lastDelivery",
+          "secret",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "Queued": {
+        "type": "object",
+        "properties": {
+          "queued": {
+            "const": true
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "queued",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "WebhookDelivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^evt_[0-9a-f]{24}$",
+            "description": "The event’s id — the same on every try: drop a repeat you already handled."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "verify",
+              "listing",
+              "funding-record",
+              "price",
+              "ping"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "subscription": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "description": "`verify`: challenge — answer 2xx with it in the body · `listing`: coin, dex, price · `price`: coin, price, above or below · `funding-record`: coin, direction (high or low), hourlyPct, previousPct, hours · `ping`: note."
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "createdAt",
+          "subscription",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "webhookSecret": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The subscription’s secret, as it was shown when it was made: `Authorization: Bearer whsec_…`."
+      }
+    }
+  }
+}

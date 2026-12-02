@@ -1,0 +1,478 @@
+/* The scalper's desk in RXN's tokens: the core's scalp blocks read the same `--ryntra-*` tokens as the super-chart
+   (`../chart/chart.module.css`). Their rows draw on a canvas, which has no tabular figures: they set their figures in
+   RXN Figures — Mona Sans's own figures, tabular by default (`styles/fonts.ts`) — and their letters in Mona Sans, so the
+   book, the tape, the ladder and the positions are one face with figures in columns. */
+
+.tokens {
+  composes: root from '../chart/chart.module.css';
+  --ryntra-font-mono: var(--font-figures), var(--font-ui), system-ui, sans-serif;
+  --ryntra-weight-regular: 400;
+}
+
+.desk {
+  composes: tokens;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The book takes what the tape leaves; the tape keeps a third of the block, never fewer than a few rows. */
+.book {
+  flex: 1 1 62%;
+}
+
+.tape {
+  flex: 1 1 38%;
+  border-top: 1px solid var(--ryntra-border);
+}
+
+.desk :global(.ryntra-scalp-book),
+.desk :global(.ryntra-scalp-tape) {
+  height: auto;
+  min-height: 0;
+}
+
+/* The trading ladder (`RXN_DOM`) is the desk's book: it keeps most of the height, the tape what it leaves. */
+.desk[data-dom] > .book {
+  flex: 1 1 70%;
+  min-height: 0;
+}
+
+.desk[data-dom] > .tape {
+  flex: 1 1 30%;
+}
+
+/* One book on the view: with the ladder on the chart the block shows one pane — the tape, or the book a tab
+   away. The other stays drawn out of sight: the keys keep the book's age. */
+.desk[data-pane='tape'] > .book,
+.desk[data-pane='book'] > .tape {
+  display: none;
+}
+
+.desk[data-pane] > .book,
+.desk[data-pane] > .tape {
+  flex: 1 1 100%;
+  border-top: 0;
+}
+
+/* The desk's line on speed (`RXN_SPEED`): the last click to Hyperliquid's answer and the median, «i» at its end. */
+.speed {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ryntra-space-2);
+  min-height: 26px;
+  padding: 0 var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  font-size: var(--ryntra-type-caption-size);
+  line-height: var(--ryntra-type-caption-line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.speedLabel {
+  color: var(--ryntra-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.speedLast {
+  color: var(--ryntra-text);
+  font-family: var(--ryntra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.speedQuiet {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ryntra-muted);
+  text-overflow: ellipsis;
+}
+
+.speedInfo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.speedNote {
+  display: block;
+}
+
+.speedNote + .speedNote {
+  margin-top: 6px;
+}
+
+/* The desk's switch for order priority (`RXN_PRIORITY`): its rates in a row, the whole fee beside them, «i» at
+   its end — a line of the same height and letters as the line on speed. */
+.priority {
+  composes: speed;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  padding-block: 3px;
+  overflow: visible;
+  white-space: normal;
+}
+
+/* The rates, the label and «i» keep the first row; the fee or the sentence takes what is left of it, or a row of its own. */
+.priority > .speedInfo {
+  order: 1;
+}
+
+.priorityRates {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.priorityRate {
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-family: var(--ryntra-font-mono);
+  font-size: var(--ryntra-type-caption-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.priorityRate:hover:not(:disabled) {
+  border-color: var(--ryntra-border-hover);
+  color: var(--ryntra-text);
+}
+
+.priorityRate[aria-checked='true'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ryntra-brand) 16%, transparent);
+  color: var(--ryntra-brand-text);
+}
+
+.priorityRate:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: var(--ryntra-focus-offset);
+}
+
+.priorityRate:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The fee: figures, in the text's own colour — what the next order pays. Under the rates where the block is narrow. */
+.priorityCost {
+  order: 2;
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--ryntra-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Why no priority rides: one sentence, whole — on a row of its own, as many lines as it takes. */
+.priorityWarn,
+.priorityWhy {
+  order: 2;
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--ryntra-muted);
+  white-space: normal;
+}
+
+.priorityWarn {
+  color: var(--ryntra-warn-text);
+}
+
+/* The keys around the desk (a build that trades): the desk fills the block, the keys' line and list under it. */
+.keys {
+  composes: tokens;
+  height: 100%;
+  min-height: 0;
+}
+
+.keys > .desk {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* Several markets (`RXN_MULTI`): as many in a row as the block is wide — none narrower than a book reads — the
+   rest under them, every row the same height. The desk's market is marked in the brand's colour; the others say a press
+   brings them onto the chart. */
+.multi {
+  min-height: 0;
+}
+
+/* With no threshold yet, the field's own «Set a threshold» says it: the core's sentence under it steps out. */
+.desk :global(.ryntra-scalp-density:has(.ryntra-scalp__field input:placeholder-shown) > .ryntra-scalp__empty) {
+  display: none;
+}
+
+/* The core's captions under the densities and the book: one quiet line each, never a paragraph. */
+.desk :global(.ryntra-scalp-density .ryntra-scalp__hint),
+.desk :global(.ryntra-scalp-density > .ryntra-scalp__empty),
+.desk :global(.ryntra-scalp-book__foot > span) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--ryntra-type-micro-size, 11px);
+}
+
+/* The line the block says (a market brought onto the chart, a key that waited): over the markets, for a few seconds. */
+.multiSaid {
+  margin: 0;
+  padding: var(--ryntra-space-1) var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+  color: var(--ryntra-brand-text);
+  font-size: var(--ryntra-type-caption-size);
+  line-height: var(--ryntra-type-caption-line);
+}
+
+.multiSaid[hidden] {
+  display: none;
+}
+
+/* Never lower than a book's head, four rows, its foot and a tape: a narrow block (a layout kept from before, 280 px)
+   stacks its markets in one column and scrolls, instead of laying one over another. */
+.tiles {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(212px, 1fr));
+  grid-auto-rows: minmax(240px, 1fr);
+  gap: 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--ryntra-bg);
+  outline: 1px solid var(--ryntra-border);
+  outline-offset: -1px;
+  box-shadow: inset 0 2px 0 transparent;
+}
+
+.tile[data-active] {
+  box-shadow: inset 0 2px 0 var(--ryntra-brand);
+}
+
+.multi[data-count='1'] .tile {
+  outline: 0;
+}
+
+/* One market alone is the desk as it was, its head the only line more. */
+.multi[data-count='1'] .tile[data-active] {
+  box-shadow: none;
+}
+
+.tileHead {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ryntra-space-1);
+  min-height: 30px;
+  padding: 2px var(--ryntra-space-1) 0 var(--ryntra-space-2);
+  border-bottom: 1px solid var(--ryntra-border);
+}
+
+.tileName {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--ryntra-space-2);
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--ryntra-text);
+  font: inherit;
+  font-size: var(--ryntra-type-ui-size);
+  line-height: var(--ryntra-type-ui-line);
+  text-align: start;
+  white-space: nowrap;
+}
+
+button.tileName {
+  cursor: pointer;
+}
+
+button.tileName:hover .tileMarket {
+  color: var(--ryntra-brand-text);
+}
+
+button.tileName:focus-visible,
+.tileAct:focus-visible {
+  outline: var(--ryntra-focus-outline);
+  outline-offset: 1px;
+}
+
+.tileMarket {
+  flex: 0 0 auto;
+  font-weight: var(--ryntra-weight-semibold);
+}
+
+.tilePrice,
+.tileChange {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--ryntra-font-mono);
+  font-size: var(--ryntra-type-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The brand's dot before «On chart»; a narrow market keeps the dot alone, beside its name and its price. */
+.onChart::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ryntra-brand);
+}
+
+/* A narrow market keeps its name, its price and «On chart»; the day's move is in the header for the one on the chart. */
+@container (max-width: 300px) {
+  .tileChange {
+    display: none;
+  }
+}
+
+@container (max-width: 240px) {
+  .onChartWord {
+    display: none;
+  }
+
+  .onChart {
+    padding: 0 4px;
+  }
+}
+
+.tileChange[data-dir='up'] {
+  color: var(--ryntra-up-text);
+}
+
+.tileChange[data-dir='down'] {
+  color: var(--ryntra-down-text);
+}
+
+.onChart {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  padding: 0 6px;
+  border-radius: var(--ryntra-radius-pill);
+  background: color-mix(in srgb, var(--ryntra-brand) 16%, transparent);
+  color: var(--ryntra-brand-text);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: var(--ryntra-weight-medium);
+}
+
+/* A market the venue does not list (or whose list is still coming): its name and why, quiet. */
+.tileGone {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ryntra-muted);
+  font-size: var(--ryntra-type-caption-size);
+  text-overflow: ellipsis;
+}
+
+.tile[data-state] .tileMarket {
+  color: var(--ryntra-muted);
+}
+
+.tileAct {
+  flex: 0 0 auto;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 var(--ryntra-space-2);
+  border: 1px solid var(--ryntra-border);
+  border-radius: var(--ryntra-radius-button);
+  background: transparent;
+  color: var(--ryntra-muted);
+  font: inherit;
+  font-size: var(--ryntra-type-caption-size);
+  cursor: pointer;
+}
+
+.tileAct:hover:not(:disabled) {
+  border-color: var(--ryntra-border-hover);
+  color: var(--ryntra-text);
+}
+
+.tileAct:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.tileDesk {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tileDesk :global(.ryntra-scalp-book),
+.tileDesk :global(.ryntra-scalp-tape) {
+  height: auto;
+  min-height: 0;
+}
+
+/* Another market's book and tape: a press there brings it onto the chart. */
+.tile:not([data-active]) .tileDesk :global(.ryntra-scalp__canvas) {
+  cursor: pointer;
+}
+
+/* Two markets and more: the books take the height — the tape keeps its rows, its filters stay with one market alone —
+   and the book's foot is one line. */
+.tiles[data-many] .book {
+  flex: 1 1 68%;
+}
+
+.tiles[data-many] .tape {
+  flex: 1 1 32%;
+}
+
+.tiles[data-many] :global(.ryntra-scalp-tape__bar) {
+  display: none;
+}
+
+/* Four rows of each at the least, so a book's head, its rows and its foot and the tape's rows all fit a laptop's half. */
+.tiles[data-many] :global(.ryntra-scalp-book__rows),
+.tiles[data-many] :global(.ryntra-scalp-tape__rows) {
+  min-height: 72px;
+}
+
+.tiles[data-many] :global(.ryntra-scalp-book__foot) {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tiles[data-many] :global(.ryntra-scalp-book__foot > span) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The trading ladders (`RXN_DOM`) take most of each market's height: the tape keeps a quarter. */
+.multi[data-dom] .tileDesk > .book {
+  flex: 1 1 74%;
+  min-height: 0;
+}
+
+.multi[data-dom] .tileDesk > .tape {
+  flex: 1 1 26%;
+}

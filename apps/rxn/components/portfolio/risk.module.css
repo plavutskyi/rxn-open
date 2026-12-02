@@ -1,0 +1,265 @@
+/* The Risk card on rxn.gg/portfolio: a chip and one number at the top, the stress test's two rows of
+   buttons, two tables that become cards on a phone (`account/page.module.css`), the technical behind one «i». */
+
+.card {
+  margin-top: 16px;
+  padding: 18px 22px 8px;
+  scroll-margin-top: 80px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip[data-state='clear'] {
+  color: var(--long);
+}
+.chip[data-state='watch'] {
+  color: var(--amber);
+}
+.chip[data-state='near'] {
+  color: var(--short);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.45);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 12px;
+}
+.figure {
+  font-size: 34px;
+}
+.line {
+  margin: 6px 0 0;
+  max-width: 46ch;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.4;
+}
+/* Three figures in a row, each under its label: the labels share one row and sit on its foot, the figures share the next
+   — a label that wraps to two lines (French, Russian on a phone) never lifts its figure above the others. */
+.stats,
+.result {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: auto auto;
+  gap: 2px 28px;
+  margin: 0;
+}
+.stats div,
+.result div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.stats dt,
+.result dt {
+  align-self: end;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.stats dd,
+.result dd {
+  align-self: start;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.result dd {
+  white-space: normal;
+}
+.stress,
+.block {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.block {
+  margin-left: -22px;
+  margin-right: -22px;
+  padding-top: 0;
+}
+.block .h3 {
+  padding: 16px 22px 4px;
+}
+.h3 {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 12px 0 14px;
+}
+.seg {
+  flex-wrap: wrap;
+}
+.seg button {
+  min-width: 48px;
+}
+.note {
+  margin: 10px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.block .note {
+  padding: 0 22px 4px;
+}
+.table td {
+  height: 44px;
+}
+/* A figure of a row: its own box, so a phone's card can stand it under its label (below). */
+.v {
+  font-variant-numeric: tabular-nums;
+}
+.flag {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--short);
+  font-size: 11px;
+  font-weight: 600;
+}
+.more {
+  margin: 14px 0 10px;
+}
+.pools {
+  margin-top: 10px;
+}
+.wait {
+  height: 180px;
+  margin: 14px 0 12px;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 14px 16px 6px;
+  }
+  .figure {
+    font-size: 30px;
+  }
+  .stats,
+  .result {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 12px;
+    width: 100%;
+  }
+  /* A row's card is as tall as what it says: the desk's 44 px row height would leave a band under its name. */
+  .table td {
+    height: auto;
+  }
+  /* A table row as a card: the same rule — labels on one row, on its foot; figures on the next (`r.v`). */
+  .table td[data-label] {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 2px;
+  }
+  .table td[data-label]::before {
+    align-self: end;
+  }
+  .table td[data-label] > .v {
+    align-self: start;
+  }
+  .stats dd,
+  .result dd {
+    font-size: 15px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .block {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+  .block .h3 {
+    padding: 14px 16px 0;
+  }
+  .block .note {
+    padding: 0 16px 4px;
+  }
+  .seg {
+    width: 100%;
+  }
+  .seg button {
+    min-width: 0;
+    height: 44px;
+    padding: 0 8px;
+  }
+  /* The classes held: one row that scrolls sideways, never a second row under the first. */
+  .scopes {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .scopes::-webkit-scrollbar {
+    display: none;
+  }
+  .scopes button {
+    flex: 1 0 auto;
+    padding: 0 12px;
+  }
+  /* The desk's columns: a phone keeps three figures a row. */
+  .wide {
+    display: none !important;
+  }
+  .moves button {
+    flex: 1 1 0;
+    padding: 0 4px;
+  }
+}
+
+/* The terminal's mark beside the account's value (`components/trading/RiskMark.tsx`): the card's chip and its number, one
+   tap from the card. */
+.mark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 44px;
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.mark b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.markGo {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+a.mark:hover .markGo,
+a.mark:focus-visible .markGo {
+  color: var(--text);
+}

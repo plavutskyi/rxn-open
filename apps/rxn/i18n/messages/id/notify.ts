@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Notifikasi',
+  lead: 'Pilih apa yang Anda terima, dan di mana.',
+  close: 'Tutup',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Selama RXN terbuka', push: 'Saat RXN tertutup, di perangkat ini', telegram: 'Di bot RXN, di mana saja' },
+  kinds: {
+    price: 'Alert harga',
+    liquidation: 'Risiko likuidasi',
+    fills: 'Order terisi',
+    funding: 'Funding merugikan Anda',
+    news: 'Berita pasar Anda',
+    bots: 'Bot dan agen',
+  },
+  hints: {
+    price: 'Level yang Anda pasang dengan lonceng',
+    liquidation: 'Dekat likuidasi, Guard aktif',
+    fills: 'Order Anda terisi',
+    funding: 'Posisi Anda membayar tarif tinggi',
+    news: 'Laporan keuangan, CPI, The Fed — atas aset Anda',
+    bots: 'Order terisi mereka, grid yang berhenti',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} tidak mengirim ini',
+  more: 'Semua notifikasi',
+  less: 'Lebih sedikit',
+  moreOn: 'Semua notifikasi · aktif lainnya: {count}',
+  telegram: {
+    connect: 'Hubungkan Telegram',
+    busy: 'Konfirmasi di dompet Anda…',
+    open: 'Buka Telegram',
+    waiting: 'Ketuk «Mulai» di chat untuk menyelesaikan.',
+    linked: 'Telegram terhubung · {address}',
+    gets: 'Ke chat: {list}',
+    getsNone: 'Tidak ada yang masuk ke chat.',
+    noAccount: 'Hubungkan dompet dulu: chat mengikuti akunnya.',
+    expired: 'Tautan kedaluwarsa. Hubungkan lagi.',
+    signs: 'Dengan dompet: satu tanda tangan, tanpa transaksi dan biaya. Tanpa dompet: hanya alert.',
+    unlink: 'Putuskan Telegram',
+    unlinkAsk: 'Tidak ada lagi yang masuk ke chat. Putuskan?',
+    unlinkYes: 'Putuskan',
+    unlinkNo: 'Biarkan',
+    unlinked: 'Telegram diputus.',
+    unlinkStop: 'Terhubung tanpa dompet, jadi hanya chat itu sendiri yang bisa memutusnya: kirim /stop di sana. Lupakan di halaman ini?',
+    forget: 'Lupakan di sini',
+    forgot: 'Dilupakan di halaman ini. Chat tetap menerima notifikasi sampai Anda mengirim /stop di sana.',
+    readOnly: 'Terhubung tanpa dompet: ubah ini di chat, atau hubungkan lagi dengan dompet.',
+    withWallet: 'Hubungkan dengan dompet',
+    apply: 'Di chat: «Mulai», lalu «Terapkan».',
+  },
+  bell: 'Notifikasi dan Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

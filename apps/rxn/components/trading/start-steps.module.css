@@ -1,0 +1,89 @@
+/* The steps to a first trade, where the ticket would stand: a column of four, a dot and a name each, a thread
+   from one dot to the next; the step the person is on opens with its line and its one button. The dots speak the first
+   steps' language (`../phone/phone.module.css` `.firstDot`): a tick once done, the action's orange now, a ring ahead. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 16px;
+  color: var(--text-dim);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* The thread to the next dot, under this one. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 4px;
+  left: 10.5px;
+  width: 1px;
+  background: rgba(238, 241, 255, 0.12);
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.3);
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+/* The step's one plain line, under its name. */
+.line {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.step[data-mark='now'] {
+  color: var(--text);
+}
+
+.step[data-mark='now'] .name {
+  font-weight: 700;
+}
+
+.step[data-mark='now'] .dot {
+  background: var(--action);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.step[data-mark='done'] .dot {
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: var(--long);
+}

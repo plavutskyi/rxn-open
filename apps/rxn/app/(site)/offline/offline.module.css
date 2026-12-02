@@ -1,0 +1,73 @@
+/* «No connection»: the ink with the violet dawn, the mark, the words and the one orange action, in the middle. */
+
+.page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: radial-gradient(900px 480px at 75% -10%, #1a1033, var(--ink-deep) 70%);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: min(320px, calc(100vw - 48px));
+  animation: rise 360ms ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: var(--type-title);
+  letter-spacing: 0.02em;
+}
+
+/* The one orange action: dark words on the orange, the brand's display face. */
+.retry {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px -14px rgba(255, 104, 28, 0.8);
+  transition: filter 120ms ease-out;
+}
+
+.retry:active {
+  filter: brightness(0.96);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

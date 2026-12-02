@@ -1,0 +1,14 @@
+{
+  "note": "Unit mainnet, GET /gen/hyperliquid/solana/sol/<destination>, read 16.11.2026: a withdrawal address on Hyperliquid for a Solana destination, signed by 3 of 3 guardians",
+  "destination": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+  "mainnet": {
+    "solana": {
+      "address": "0x0a9B627437D42Aac341d421EF6577094634e9FFe",
+      "signatures": {
+        "field-node": "F4dWPSny2bxikEj02aHg+Ljm82trhbUz6LcJvMnShOgFubyjhKjJloB+Nat8rJT5FGBT/xdVJUlqGWZHzWRguw==",
+        "hl-node": "/Ol63LkJHgs92POrRGzQGB+Rv9WVbFa/wA3i5B+JXvCkN3PmKTprmo6k5ZCLD2eL5dgSt6x36oM26RrrAHbh1A==",
+        "unit-node": "G6GW0AHztYzoIMeNQxQMpCCQDzIAz727K56FsezJSWh6peA82Akn7ot/JiIM5JCgiy6rB4RmR6CtXpQxCKOFKQ=="
+      }
+    }
+  }
+}

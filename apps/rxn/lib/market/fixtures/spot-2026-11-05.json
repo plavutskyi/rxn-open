@@ -1,0 +1,116 @@
+[
+ {
+  "tokens": [
+   {
+    "name": "USDC",
+    "index": 0,
+    "fullName": null,
+    "isCanonical": true
+   },
+   {
+    "name": "PURR",
+    "index": 1,
+    "fullName": null,
+    "isCanonical": true
+   },
+   {
+    "name": "TRUMP",
+    "index": 10,
+    "fullName": null,
+    "isCanonical": false
+   },
+   {
+    "name": "HYPE",
+    "index": 150,
+    "fullName": "Hyperliquid",
+    "isCanonical": false
+   },
+   {
+    "name": "UBTC",
+    "index": 197,
+    "fullName": "Unit Bitcoin",
+    "isCanonical": false
+   }
+  ],
+  "universe": [
+   {
+    "tokens": [
+     1,
+     0
+    ],
+    "name": "PURR/USDC",
+    "index": 0,
+    "isCanonical": true
+   },
+   {
+    "tokens": [
+     10,
+     0
+    ],
+    "name": "@9",
+    "index": 9,
+    "isCanonical": false
+   },
+   {
+    "tokens": [
+     150,
+     0
+    ],
+    "name": "@107",
+    "index": 107,
+    "isCanonical": false
+   },
+   {
+    "tokens": [
+     197,
+     0
+    ],
+    "name": "@142",
+    "index": 142,
+    "isCanonical": false
+   }
+  ]
+ },
+ [
+  {
+   "prevDayPx": "0.11032",
+   "dayNtlVlm": "1705804.2984800001",
+   "markPx": "0.11885",
+   "midPx": "0.11871",
+   "circulatingSupply": "594664369.2805199623",
+   "coin": "PURR/USDC",
+   "totalSupply": "594664380.5870399475",
+   "dayBaseVlm": "14739088.0"
+  },
+  {
+   "prevDayPx": "0.000456",
+   "dayNtlVlm": "81.33319056",
+   "markPx": "0.000401",
+   "midPx": "0.000839",
+   "circulatingSupply": "99712765.8360265046",
+   "coin": "@9",
+   "totalSupply": "99721697.9658416063",
+   "dayBaseVlm": "178362.26"
+  },
+  {
+   "prevDayPx": "83.048",
+   "dayNtlVlm": "104091737.9425099641",
+   "markPx": "83.897",
+   "midPx": "83.8965",
+   "circulatingSupply": "301672114.8128944635",
+   "coin": "@107",
+   "totalSupply": "998794807.2117147446",
+   "dayBaseVlm": "1227340.6600000001"
+  },
+  {
+   "prevDayPx": "76822.0",
+   "dayNtlVlm": "51066099.4391699955",
+   "markPx": "80384.0",
+   "midPx": "80383.5",
+   "circulatingSupply": "20999999.9967956804",
+   "coin": "@142",
+   "totalSupply": "20999999.9967956878",
+   "dayBaseVlm": "646.37404"
+  }
+ ]
+]

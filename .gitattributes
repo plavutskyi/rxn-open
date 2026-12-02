@@ -1,0 +1,3 @@
+# Files keep the bytes they were written with: no line-ending rewrite on any checkout. The engine's parity test holds
+# its copy to the bytes of golden.json, and a checkout that rewrote line endings would change what it compares.
+* -text

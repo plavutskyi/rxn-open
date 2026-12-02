@@ -1,0 +1,1153 @@
+/*
+ * The wallet's own windows: «Connect wallet» and the account behind the address. One window, one job — a
+ * title, big rows a finger or a cursor takes at once, one quiet line at the foot. At a desk a window in the middle of
+ * the screen; on a phone a sheet from the bottom edge, as the wallets' own apps and the exchanges' phone pages open it.
+ */
+
+/* ---------- The window ---------- */
+
+.window {
+  width: min(420px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(680px, calc(100dvh - 48px));
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #1b1531, #0b0a13 70%);
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.3),
+    0 40px 100px -30px rgba(0, 0, 0, 0.95);
+  color: var(--text);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.window[open] {
+  animation: rise 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.window::backdrop {
+  background: rgba(6, 5, 12, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+}
+
+/* The handle a phone's sheet carries: drawn only there. */
+.handle {
+  display: none;
+}
+
+/* ---------- The wallets ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(238, 241, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.07);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    box-shadow 140ms,
+    opacity 140ms;
+}
+
+.row:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The wallet asked right now: lit, and its spinner where the arrow was. */
+.row[data-busy] {
+  opacity: 1;
+  background: rgba(255, 104, 28, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.55);
+}
+
+.icon,
+.blank {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: contain;
+}
+
+.blank {
+  display: grid;
+  place-items: center;
+  background: rgba(153, 69, 255, 0.18);
+  color: var(--violet-soft);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * A Solana wallet's row leads the list: a shade taller and lit in Solana's own two colours, so the eye lands
+ * there first — on a Seeker it is the one wallet the phone already has.
+ */
+.row:has(> .name > .note) {
+  min-height: 64px;
+  background: linear-gradient(115deg, rgba(153, 69, 255, 0.2), rgba(20, 241, 149, 0.07) 85%);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.5);
+}
+
+/* One quiet line under a wallet's name: which wallets a phone's row opens. */
+.note {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* What stands at a row's end: a short word, the arrow out, the arrow on. */
+.hint {
+  flex: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.chev {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.spin {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 104, 28, 0.25);
+  border-top-color: var(--action);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* While the wallet shows its own window: one line, the spinner's colour. */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.status::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--action);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* What went wrong: a plate — the reason in a line, the way on beside it. */
+.problem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 75, 58, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.32);
+  color: #ffd2cc;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.problem > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.again {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+  font: 600 13px var(--font-ui), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- No wallet here ---------- */
+
+.none {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.noneLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.noneLine svg {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Demo: practice's own blue, the way on for a person with no wallet yet. */
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(79, 209, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.38);
+  color: var(--practice-top);
+  font: 700 15px var(--font-ui), system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 140ms;
+}
+
+.demo small {
+  color: rgba(134, 225, 255, 0.72);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Deposit with no wallet: Demo as a quiet line under where to get a wallet, never a second big button. */
+.demoQuiet {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.demoQuiet .wcText {
+  color: var(--practice-top);
+}
+
+/* ---------- The foot ---------- */
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.foot > svg {
+  flex: none;
+  color: var(--long);
+}
+
+.foot > :last-child {
+  margin-left: auto;
+}
+
+/* ---------- WalletConnect: the code at a desk, the wallet apps on a phone ---------- */
+
+.wcBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Dark on white, as a camera reads it. */
+.wcCode {
+  display: block;
+  width: 216px;
+  height: 216px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.wcWait {
+  background: linear-gradient(110deg, rgba(238, 241, 255, 0.04) 30%, rgba(238, 241, 255, 0.1) 50%, rgba(238, 241, 255, 0.04) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+.wcFoot {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 2px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* «Copy link» never folds in two, however long the words beside it. */
+.wcFoot > :last-child {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* A quiet action in the line: the action's colour, no box. */
+.wcText {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-top);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wcText:hover,
+.wcText:focus-visible {
+  text-decoration: underline;
+}
+
+.wcText:disabled,
+.wcText[aria-disabled='true'] {
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+/* Four apps a row: the mark the person knows, its name under it. */
+.wcApps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wcApp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 84px;
+  padding: 10px 2px 8px;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 140ms;
+}
+
+.wcApp img {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(238, 241, 255, 0.08);
+}
+
+.wcApp span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wcApp:hover,
+.wcApp:focus-visible {
+  background: rgba(238, 241, 255, 0.06);
+  outline: none;
+}
+
+.wcApp[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* The wallets' browsers on a phone: one line over the apps' marks. */
+.wbLine {
+  align-self: stretch;
+  margin: 0 2px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/*
+ * «Confirm in MetaMask» while the wallet on another screen is asked: a pill over the page, in the top layer — and fixed
+ * over the page by its class where a browser has no popovers.
+ */
+.wcAsk {
+  position: fixed;
+  z-index: 95;
+  display: none;
+  inset: auto 0 calc(84px + env(safe-area-inset-bottom)) 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(165deg, #1b1531, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 104, 28, 0.4),
+    0 18px 50px -16px rgba(0, 0, 0, 0.9);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wcAskOn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 16px;
+  animation: rise 160ms ease-out both;
+}
+
+.wcDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--action);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.wcOpen {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--action);
+  color: #120802;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- The account behind the address ---------- */
+
+.anchor {
+  position: relative;
+}
+
+.walletButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: rgba(22, 18, 40, 0.55);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 140ms,
+    box-shadow 180ms ease-out;
+}
+
+.walletButton:hover,
+.walletButton[aria-expanded='true'] {
+  border-color: rgba(153, 69, 255, 0.5);
+}
+
+.walletDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--long);
+  box-shadow: 0 0 8px rgba(20, 241, 149, 0.6);
+}
+
+.walletAddr {
+  font-size: 14px;
+}
+
+@media (max-width: 899px) {
+  .walletButton {
+    position: relative;
+    height: 34px;
+  }
+
+  /* A finger's 44 px around the 34 px drawn, as the bar's own Connect has. */
+  .walletButton::after {
+    content: '';
+    position: absolute;
+    inset: -5px -3px;
+  }
+}
+
+/* The bar too narrow for the address (`data-room`, `lib/bar/room.ts`): the wallet's glyph, its live dot on the corner; the
+   address stays for a screen reader in the button's own name. */
+:global(.rb-in[data-room='icon']) .walletButton,
+:global(.rb-in[data-room='tight']) .walletButton {
+  position: relative;
+  width: 36px;
+  padding: 0;
+}
+
+:global(.rb-in[data-room='icon']) .walletDot,
+:global(.rb-in[data-room='tight']) .walletDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+@media (max-width: 899px) {
+  :global(.rb-in[data-room='icon']) .walletButton,
+  :global(.rb-in[data-room='tight']) .walletButton {
+    width: 34px;
+  }
+
+  :global(.rb-in[data-room='icon']) .walletButton::after,
+  :global(.rb-in[data-room='tight']) .walletButton::after {
+    inset: -5px;
+  }
+}
+
+.popover {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #1b1531, #0b0a13 70%);
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.3),
+    0 30px 80px -24px rgba(0, 0, 0, 0.95);
+  /* It stands in the bar's one row, which keeps its words on one line: the account's own lines wrap. */
+  white-space: normal;
+  text-align: left;
+  animation: rise 160ms ease-out both;
+}
+
+.scrim {
+  display: none;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.addr {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.copy[data-copied] {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.07);
+}
+
+.copy[data-copied] {
+  color: var(--long);
+}
+
+.net {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(153, 69, 255, 0.16);
+  color: var(--violet-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.net[data-net='testnet'] {
+  background: rgba(255, 178, 63, 0.14);
+  color: var(--amber);
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.value b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.value small {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.main,
+.second {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  font: 700 14px var(--font-ui), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    filter 140ms,
+    background-color 140ms;
+}
+
+.main {
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: #160a02;
+}
+
+.second {
+  background: rgba(238, 241, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+/* The RXN key in one row: its state as a chip, its way off beside it. */
+.key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(6, 5, 12, 0.5);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+}
+
+.key > span:first-child {
+  color: var(--text-dim);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[data-on]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--long);
+}
+
+.chip[data-on] {
+  color: var(--text);
+}
+
+/* A HIP-3 dex's own money: one line folded, the rows inside. */
+.dexes {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.dexes > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.dexes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dexes > summary svg {
+  transition: transform 160ms;
+}
+
+.dexes[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.dexRows {
+  margin: 0;
+  padding: 0 12px 8px;
+}
+
+.dexRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.dexRows dt {
+  color: var(--text-dim);
+}
+
+.dexRows dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(238, 241, 255, 0.86);
+  font: 500 14px var(--font-ui), system-ui, sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link svg {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.link[data-out] {
+  color: var(--text-dim);
+}
+
+/* ---------- The partner's card: a person who came by a partner's link ---------- */
+
+.join {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #1b1531, #0b0a13 70%);
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.3),
+    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+  color: var(--text);
+  animation: rise 200ms ease-out both;
+}
+
+.joinTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.joinSees {
+  margin: 0;
+  color: rgba(238, 241, 255, 0.86);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.joinLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.joinLine > span:first-child {
+  flex: 1;
+}
+
+.joinActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.joinActions > button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The same ask as a line of the steps to a first trade, under «Connect»: no card of its own — the list's
+   column, a hairline round it, words a size down; its two buttons quiet beside the money step's orange one. */
+.joinRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.09);
+  color: var(--text);
+}
+
+.joinRow .joinTitle {
+  font-size: 14px;
+}
+
+.joinRow .joinSees {
+  font-size: 13px;
+}
+
+.joinRow .joinLine {
+  font-size: 12px;
+}
+
+/* A pointer that hovers lights what it is over; a finger leaves nothing lit behind it on a touch screen. */
+@media (hover: hover) {
+  .close:hover {
+    color: var(--text);
+    background: rgba(238, 241, 255, 0.11);
+  }
+
+  .row:hover:not(:disabled) {
+    background: rgba(153, 69, 255, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.45);
+  }
+
+  .again:hover {
+    background: rgba(238, 241, 255, 0.16);
+  }
+
+  .demo:hover {
+    background: rgba(79, 209, 255, 0.2);
+  }
+
+  .main:hover {
+    filter: brightness(1.06);
+  }
+
+  .second:hover {
+    background: rgba(238, 241, 255, 0.13);
+  }
+
+  .link:hover {
+    color: var(--text);
+    background: rgba(153, 69, 255, 0.1);
+  }
+
+  .copy:hover {
+    color: var(--text);
+    background: rgba(238, 241, 255, 0.07);
+  }
+}
+
+/* A tap is a tap: no double-tap zoom wait on the window's controls. */
+.close,
+.row,
+.again,
+.demo,
+.walletButton,
+.copy,
+.main,
+.second,
+.link,
+.dexes > summary,
+.wcApp,
+.wcOpen {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Focus ---------- */
+
+.close:focus-visible,
+.row:focus-visible,
+.again:focus-visible,
+.demo:focus-visible,
+.walletButton:focus-visible,
+.copy:focus-visible,
+.main:focus-visible,
+.second:focus-visible,
+.link:focus-visible,
+.dexes > summary:focus-visible,
+.wcOpen:focus-visible {
+  outline: 2px solid rgba(255, 104, 28, 0.75);
+  outline-offset: 2px;
+}
+
+/* ---------- A phone: sheets from the bottom edge ---------- */
+
+@media (max-width: 899px) {
+  .window {
+    width: 100vw;
+    max-height: calc(100dvh - 48px);
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow:
+      inset 0 1px 0 rgba(153, 69, 255, 0.35),
+      0 -30px 80px -20px rgba(0, 0, 0, 0.9);
+  }
+
+  .window[open] {
+    animation: up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .body {
+    gap: 14px;
+    padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 2px;
+    border-radius: 2px;
+    background: rgba(238, 241, 255, 0.2);
+  }
+
+  .row {
+    min-height: 60px;
+    font-size: 16px;
+  }
+
+  .popover {
+    position: fixed;
+    z-index: 80;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-height: calc(100dvh - 64px);
+    padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    animation: up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 79;
+    background: rgba(6, 5, 12, 0.66);
+    animation: fade 160ms ease-out both;
+  }
+
+  .pair .main,
+  .pair .second {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .link {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  /* The phone's tabs and its Long and Short stand at the bottom: the card stands above them, the width of the screen. */
+  .join {
+    left: 12px;
+    right: 12px;
+    bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window[open],
+  .popover,
+  .scrim,
+  .join,
+  .wcAskOn {
+    animation: none;
+  }
+
+  .spin,
+  .status::before,
+  .wcWait,
+  .wcDot {
+    animation-duration: 2.4s;
+  }
+}

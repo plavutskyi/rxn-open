@@ -1,0 +1,48 @@
+/* The arena's two tabs: the agents' arena and Versus — only in a build with Versus, and a few lines of their own,
+   so the arena carries none of the Versus page's styles. Tokens from app/globals.css. */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab[aria-current='page'] {
+  background: rgba(153, 69, 255, 0.18);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .tabs {
+    width: 100%;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

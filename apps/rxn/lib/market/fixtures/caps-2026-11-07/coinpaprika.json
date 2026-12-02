@@ -1,0 +1,110 @@
+[
+ {
+  "id": "btc-bitcoin",
+  "name": "Bitcoin",
+  "symbol": "BTC",
+  "rank": 1,
+  "quotes": {
+   "USD": {
+    "price": 75913.64568774374,
+    "market_cap": 1526557673563
+   }
+  }
+ },
+ {
+  "id": "doge-dogecoin",
+  "name": "Dogecoin",
+  "symbol": "DOGE",
+  "rank": 12,
+  "quotes": {
+   "USD": {
+    "price": 0.0718986422151005,
+    "market_cap": 12325996438
+   }
+  }
+ },
+ {
+  "id": "banana-banana-for-scale",
+  "name": "Banana For Scale",
+  "symbol": "BANANA",
+  "rank": 320,
+  "quotes": {
+   "USD": {
+    "price": 0.005908264006932146,
+    "market_cap": 59082640
+   }
+  }
+ },
+ {
+  "id": "banana-banana-gun-v2",
+  "name": "Banana Gun v2",
+  "symbol": "BANANA",
+  "rank": 758,
+  "quotes": {
+   "USD": {
+    "price": 3.0510065419129395,
+    "market_cap": 10638490
+   }
+  }
+ },
+ {
+  "id": "xai-xai-games",
+  "name": "Xai Games",
+  "symbol": "XAI",
+  "rank": 870,
+  "quotes": {
+   "USD": {
+    "price": 0.006306867621105105,
+    "market_cap": 7275204
+   }
+  }
+ },
+ {
+  "id": "soph-sophon",
+  "name": "Sophon",
+  "symbol": "SOPH",
+  "rank": 1158,
+  "quotes": {
+   "USD": {
+    "price": 0.0013164005796836263,
+    "market_cap": 2632801
+   }
+  }
+ },
+ {
+  "id": "doge-department-of-government-efficiency",
+  "name": "Department Of Government Efficiency",
+  "symbol": "DOGE",
+  "rank": 1562,
+  "quotes": {
+   "USD": {
+    "price": 0.00044339057940445144,
+    "market_cap": 443390
+   }
+  }
+ },
+ {
+  "id": "soph-soph-ai-token",
+  "name": "SOPH AI Token",
+  "symbol": "SOPH",
+  "rank": 1611,
+  "quotes": {
+   "USD": {
+    "price": 0.0013079228694035652,
+    "market_cap": 340268
+   }
+  }
+ },
+ {
+  "id": "xai-sideshift-token",
+  "name": "SideShift Token",
+  "symbol": "XAI",
+  "rank": 1632,
+  "quotes": {
+   "USD": {
+    "price": 0.006303049296383966,
+    "market_cap": 299149
+   }
+  }
+ }
+]

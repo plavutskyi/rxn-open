@@ -1,0 +1,24 @@
+{
+  "secret": "whsec_sdk-fixture-secret-not-for-use0000000000000",
+  "nowS": 1793718000,
+  "verify": {
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "RXN-Webhooks/1.0 (+https://rxn.gg/docs/developers#webhooks)",
+      "RXN-Webhook-Id": "evt_000000000000000000000001",
+      "RXN-Webhook-Timestamp": "1793718000",
+      "RXN-Webhook-Signature": "v1=96696a91d7fe92da0269eba2c72ed3b69eb4ef4007be69e0d150d3354c3a6cbf"
+    },
+    "body": "{\"id\":\"evt_000000000000000000000001\",\"type\":\"verify\",\"createdAt\":\"2026-11-03T15:00:00.000Z\",\"subscription\":\"wh_0123456789abcdef0123\",\"data\":{\"challenge\":\"chal_sdk_fixture\"}}"
+  },
+  "price": {
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "RXN-Webhooks/1.0 (+https://rxn.gg/docs/developers#webhooks)",
+      "RXN-Webhook-Id": "evt_000000000000000000000002",
+      "RXN-Webhook-Timestamp": "1793718000",
+      "RXN-Webhook-Signature": "v1=bbb2589a35fb89beab14249f78798dbc5813b9cf251e38038e0d2326b0d8dafd"
+    },
+    "body": "{\"id\":\"evt_000000000000000000000002\",\"type\":\"price\",\"createdAt\":\"2026-11-03T15:00:00.000Z\",\"subscription\":\"wh_0123456789abcdef0123\",\"data\":{\"coin\":\"BTC\",\"price\":120010,\"above\":120000}}"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+
+# The chart core is not open and is not in this copy: an archive of a package is never committed here.
+apps/rxn/vendor/**/*.tgz

@@ -1,0 +1,117 @@
+/* Spot in the ticket: the head over «Perp · Spot», the full price's lines, the two buttons of the simple view. */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--type-base);
+}
+
+.name b {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* «Perp · Spot»: a quiet switch, the ticket's own choice of market — never louder than the side. */
+.market {
+  font-size: var(--type-small);
+}
+
+/* The full price, one figure a line: what goes, what comes, each fee, the slippage, and the whole of it last. */
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+}
+
+.lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lines dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.lines dd {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.total dt,
+.total dd {
+  color: var(--text);
+  font-weight: 800;
+}
+
+/* The simple view: Buy and Sell side by side, each its own colour — never one button that changes side. */
+.acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.acts > button {
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.ordersTitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.buy {
+  color: var(--long);
+}
+
+.sell {
+  color: var(--short);
+}

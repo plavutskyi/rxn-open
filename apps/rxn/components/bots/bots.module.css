@@ -1,0 +1,83 @@
+/* The practice bots' panels: what the grid's panel lacks — the limits, the test on history, the journal. */
+.mandate {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+
+.test {
+  display: grid;
+  gap: 6px;
+}
+
+.sim {
+  margin: 0;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.journal {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-micro);
+  color: var(--text-dim);
+}
+
+.journal li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.journal time,
+.journal code {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.journal span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.whole {
+  color: var(--long);
+}
+
+.broken {
+  color: var(--short);
+}
+
+.seg {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* Before a start: one line in sight, the rest behind Details. */
+.notes {
+  display: grid;
+  gap: 6px;
+}
+
+.notesMore {
+  gap: 6px;
+}
+
+.notesMore[open] {
+  padding-bottom: 2px;
+}
+
+/* A phone's touch: Details is a target of 44 px. */
+@media (max-width: 480px) {
+  .notesMore > summary {
+    min-height: 44px;
+  }
+}

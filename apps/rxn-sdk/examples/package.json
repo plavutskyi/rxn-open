@@ -1,0 +1,36 @@
+{
+  "name": "@rxn/sdk-examples",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An agent under a mandate on paper, four ways: Claude Agent SDK, OpenAI Agents SDK, LangGraph and Vercel AI SDK on RXN's SDK.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "claude": "node --no-warnings claude-agent-sdk.ts",
+    "openai": "node --no-warnings openai-agents.ts",
+    "langgraph": "node --no-warnings langgraph.ts",
+    "vercel": "node --no-warnings vercel-ai.ts",
+    "test": "node --test --no-warnings \"test/*.test.mjs\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.87",
+    "@ai-sdk/openai": "4.0.101",
+    "@anthropic-ai/claude-agent-sdk": "0.3.310",
+    "@langchain/anthropic": "1.6.0",
+    "@langchain/core": "1.3.2",
+    "@langchain/langgraph": "1.5.2",
+    "@langchain/openai": "1.7.0",
+    "@openai/agents": "0.21.0",
+    "@rxn/sdk": "file:..",
+    "ai": "7.0.152",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

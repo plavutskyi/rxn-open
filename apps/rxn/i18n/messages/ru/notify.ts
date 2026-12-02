@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Уведомления',
+  lead: 'Выберите, что вам приходит и куда.',
+  close: 'Закрыть',
+  channels: { terminal: 'Терминал', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Пока RXN открыт', push: 'Когда RXN закрыт, на этом устройстве', telegram: 'В боте RXN, где угодно' },
+  kinds: {
+    price: 'Ценовые алерты',
+    liquidation: 'Риск ликвидации',
+    fills: 'Исполненные ордера',
+    funding: 'Финансирование против вас',
+    news: 'Новости ваших рынков',
+    bots: 'Боты и агенты',
+  },
+  hints: {
+    price: 'Уровни, которые вы задали колокольчиком',
+    liquidation: 'Близко к ликвидации, сработал Guard',
+    fills: 'Ваши ордера исполнены',
+    funding: 'Ваша позиция платит высокую ставку',
+    news: 'Отчёты, CPI, ФРС — по тому, что вы держите',
+    bots: 'Их исполненные ордера, остановившийся грид',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} это не отправляет',
+  more: 'Все уведомления',
+  less: 'Меньше',
+  moreOn: 'Все уведомления · ещё включено: {count}',
+  telegram: {
+    connect: 'Подключить Telegram',
+    busy: 'Подтвердите в кошельке…',
+    open: 'Открыть Telegram',
+    waiting: 'Нажмите «Запустить» в чате, чтобы завершить.',
+    linked: 'Telegram подключён · {address}',
+    gets: 'В чат: {list}',
+    getsNone: 'В чат ничего не приходит.',
+    noAccount: 'Сначала подключите кошелёк: чат следит за его счётом.',
+    expired: 'Ссылка устарела. Подключите ещё раз.',
+    signs: 'С кошельком: одна подпись, без транзакции и комиссии. Без него: только уведомления.',
+    unlink: 'Отвязать Telegram',
+    unlinkAsk: 'В чат больше ничего не придёт. Отвязать?',
+    unlinkYes: 'Отвязать',
+    unlinkNo: 'Оставить',
+    unlinked: 'Telegram отвязан.',
+    unlinkStop: 'Подключено без кошелька, поэтому отвязать чат может только сам чат: отправьте в нём /stop. Забыть его на этой странице?',
+    forget: 'Забыть здесь',
+    forgot: 'Забыто на этой странице. Чат получает уведомления, пока вы не отправите в нём /stop.',
+    readOnly: 'Подключено без кошелька: меняйте это в чате или подключите заново с кошельком.',
+    withWallet: 'Подключить с кошельком',
+    apply: 'В чате: «Запустить», затем «Применить».',
+  },
+  bell: 'Уведомления и Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

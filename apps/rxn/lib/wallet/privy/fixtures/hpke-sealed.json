@@ -1,0 +1,10 @@
+{
+  "made": "@hpke/core 1.7.4, @hpke/chacha20poly1305 1.6.3 — DHKEM(P-256, HKDF-SHA256), HKDF-SHA256, ChaCha20-Poly1305, base mode, empty info and aad",
+  "recipient": {
+    "pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgNyHDFNoY5Uh9ULOeYUPSLtdvMPV39efyprvay+0Yl92hRANCAAS+iUxR63thgP18Ctg5VWm9a6OOr8EVFwGT1Qaw6gyG3VqSGtMXgDAKtu7mNxOQN+E92lO1ZzPrPmY8OnEr5Gms",
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvolMUet7YYD9fArYOVVpvWujjq/BFRcBk9UGsOoMht1akhrTF4AwCrbu5jcTkDfhPdpTtWcz6z5mPDpxK+RprA=="
+  },
+  "encapsulated_key": "BN6z+sc7OCDdNiVq5FYx+DaBL3/o1KICvT9YFtlHRA+YZBlzjdk+/nsPHSsdNLdFKKM+LxzN002NI8M+aHOzG8I=",
+  "ciphertext": "iYWL6o/dr3CBlKRXf94MOSfoIjPD2KZdkGMNyws0Yxdbbo/mwuUXaMw9VnPuDsqEwZ9IMloLRckYYA+v2RCa60ikvOtwcDBlZmChNs8tJIEVqg==",
+  "plain": "0x01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3da"
+}

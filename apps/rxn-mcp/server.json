@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "gg.rxn/mcp",
+  "title": "RXN",
+  "description": "Hyperliquid perps data: markets, screener, funding, books, any public account. Read only, no key.",
+  "version": "0.1.0",
+  "websiteUrl": "https://rxn.gg/agents.md",
+  "icons": [
+    {
+      "src": "https://rxn.gg/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://rxn.gg/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.rxn.gg/mcp"
+    }
+  ]
+}

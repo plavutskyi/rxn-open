@@ -1,0 +1,1608 @@
+/* The phone's page: one column over the ink, the market at the top, the actions in thumb's reach. */
+
+.phone {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* Clear of the notch and the rounded corners on every side, upright or on its side. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: radial-gradient(500px 300px at 80% -10%, #1a1033, var(--ink-deep) 70%);
+}
+
+/* A control is pressed, not read: a long press on a button or a tab selects no text and calls no «Copy ·
+   Share» menu of the browser's — in the Android app it looked like a web page. A field stays a field. */
+.phone :where(button, a, [role='tab'], summary, label) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Perpetuals | Spot: the column's first row where the spot has a page; its room is kept while the tabs come. */
+.kindRow {
+  flex: none;
+  /* The same place and the same width as on the spot's page (its column's 8 px sides, `spot/pro/pro.module.css`). */
+  height: 48px;
+  padding: 8px 8px 0;
+}
+
+/* The trade page's blocks, one box for `inert` under Predictions: no box of its own in the column. */
+.under {
+  display: contents;
+}
+
+/* RXN's one bar at the top: drawn over the page (`barTop`), its room kept here, under the notch the page
+   already clears. */
+.bar {
+  flex: none;
+  height: 53px;
+}
+
+.barTop :global(.rb) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* The bar's tabs stand fixed at the foot; this keeps their room in the column — none while the keyboard is up and the
+   tabs step aside (`--rb-foot`, the bar's style). */
+.foot {
+  flex: none;
+  height: var(--rb-foot, calc(60px + env(safe-area-inset-bottom)));
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px;
+}
+
+.market {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 58%;
+  height: 44px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.06);
+  font-size: var(--type-base);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 120ms ease,
+    transform 100ms ease;
+}
+
+.market:active {
+  background: rgba(238, 241, 255, 0.1);
+  transform: scale(0.98);
+}
+
+.market svg {
+  color: var(--text-dim);
+}
+
+.quote {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.change {
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+/* A market its venue delisted: its last price and its words, grey — never a figure that could pass for a live price. */
+.gone {
+  color: var(--text-dim);
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+/* Compact 1-tap `★` Day Plan switcher strip on Phone `/trade` (renders 0px when no coins are pinned). */
+.dayPlanBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 4px;
+  min-width: 0;
+}
+
+.dayPlanStar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 176, 32, 0.4);
+  background: rgba(255, 176, 32, 0.12);
+  color: #ffc55c;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dayPlanChips {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.dayPlanChips::-webkit-scrollbar {
+  display: none;
+}
+
+.dayPlanChip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 241, 255, 0.1);
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dayPlanChipOn {
+  border-color: rgba(153, 69, 255, 0.6);
+  background: rgba(153, 69, 255, 0.18);
+  color: var(--text);
+}
+
+.stats {
+  flex: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.stats::-webkit-scrollbar {
+  display: none;
+}
+
+.stats > * {
+  flex: none;
+}
+
+/* On a phone keep clean vertical clearance under the bell without wrapping the row. */
+@media (max-width: 480px) {
+  .stats {
+    padding-top: 4px;
+  }
+}
+
+.funding {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The «i» of funding answers a thumb in 44 px on a touch screen; the circle stays as drawn. */
+@media (pointer: coarse) {
+  .funding button::after {
+    inset: -14px;
+  }
+}
+
+/* The venue switch, where several venues list the market, at the row's end. */
+.stats > :last-child:not(.funding) {
+  margin-left: auto;
+}
+
+/* The chart's room: the market wire's line and the chart under it — all the height the page has left once the
+   panel under it took its rows. A raised panel stands over the room without moving anything in it; what it covers is
+   out of sight (`usePanel.ts` marks it once the panel stands). */
+.upper {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  /* A breath between the chart's block and the panel's sheet. */
+  padding-bottom: 6px;
+}
+
+.upper[data-covered] {
+  visibility: hidden;
+}
+
+/* The chart on the block's glass, as tall as the phone allows over the panel and the actions: it takes every pixel the
+   rows under it leave, never below what still reads as a chart. Its own layers stay inside it: a raised panel is over
+   every one of them. */
+.chart {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 150px;
+  margin: 0 8px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 10px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* The panel's handle: the tabs and the grip at their end, under a sheet's grabber. A finger that moves up or
+   down on it moves the panel (`touch-action`: only the move along the tabs is the browser's); a tap is a tab's. */
+.handle {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  height: var(--panel-head);
+  padding-right: 4px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.handle,
+.handle * {
+  touch-action: pan-x;
+}
+
+/* The grabber: this is a sheet, and it comes up. It stands in the tabs' own headroom, clear of their words. */
+.handle::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.22);
+  transition: background 160ms ease-out;
+}
+
+.lower[data-dragging] .handle::before {
+  background: rgba(238, 241, 255, 0.5);
+}
+
+/* The tabs take the handle's width but the grip's; words longer than the row (a long language on a narrow phone) scroll
+   along it, the grip always in reach. */
+.tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 22px;
+  padding: 0 11px 0 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* The grip: the panel's other size in one tap — up to the chart's whole room, or back under the chart. A
+   thumb's 44 px; the arrow points where the panel goes. */
+.lift {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-dim);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lift svg {
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.lift[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.lift:active {
+  color: var(--text);
+}
+
+.lift:disabled {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift svg,
+  .handle::before {
+    transition: none;
+  }
+}
+
+.tab {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+/* A finger's target: «Book» and «Spot» are narrower than 44 px, so each tab reaches half the gap on either side; a word
+   of one letter (ja «板», 14 px) keeps 22 px of its own, so the two make 44. */
+.tab {
+  min-width: 22px;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: 0 -11px;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--action);
+}
+
+/* What a tab shows stays in its pane: a row that does not fit is not drawn over Long and Short. */
+.pane {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.actions {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+/* Long and Short in their own colours, dark words on them — the colours of the side, not the orange of an action. */
+.side {
+  height: 52px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition:
+    filter 120ms ease,
+    transform 100ms ease;
+}
+
+.long {
+  background: var(--long);
+}
+
+.short {
+  background: var(--short);
+}
+
+.side:active {
+  filter: brightness(0.94);
+  transform: scale(0.98);
+}
+
+/* A market its venue delisted: one quiet line where Long and Short stood, in their room — the page does not move under it. */
+.actionsGone {
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: 68px;
+}
+
+.actionsGone > p {
+  padding: 0;
+  text-align: center;
+}
+
+
+/*
+ * The book's room under the chart: the panel's handle and whole rows under it, never half a row.
+ *
+ * `--panel-pane` is the rows' height: as many 26 px rows, three to six, as leave the chart about 280 px. `--stage` is the
+ * height the chart and the rows share — the screen less the page's fixed rows (the bar, the market, its day's figures,
+ * Long and Short, the foot; the wire's line and the open position's strip where they stand). It is an estimate, a few
+ * pixels either way: it only picks the number of rows — the chart takes what is really left.
+ */
+.phone {
+  --panel-head: 49px;
+  --stage: calc(100dvh - 376px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.phone:has([data-position-strip]) {
+  --stage: calc(100dvh - 428px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+@media (min-height: 701px) {
+  .phone:has([data-wire-slot]) {
+    --stage: calc(100dvh - 426px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .phone:has([data-wire-slot]):has([data-position-strip]) {
+    --stage: calc(100dvh - 478px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+
+/* A short phone keeps its height for the chart and the rows: the wire's line gives its room up first. */
+@media (max-height: 700px) {
+  .upper > [data-wire-slot] {
+    display: none;
+  }
+}
+
+.lower {
+  --panel-pane: 116px;
+  position: relative;
+  z-index: 2;
+  flex: 0 1 auto;
+  height: calc(var(--panel-head) + var(--panel-pane));
+  min-height: 0;
+}
+
+@supports (height: round(down, 1px, 1px)) {
+  .lower {
+    --panel-pane: clamp(90px, round(down, var(--stage) - 292px, 26px) + 12px, 168px);
+  }
+}
+
+/* While the first visit's strip stands, it stands under the book's rows, never over them: the room
+   grows by about the strip's height, as far as the chart keeps about 200 px, and the rows that no longer fit give way
+   whole. On a short phone the room holds the strip at least — its button never over Long and Short. */
+.lower:has([data-first-sheet]) {
+  height: max(
+    calc(var(--panel-head) + 108px),
+    calc(var(--panel-head) + var(--panel-pane) + clamp(0px, var(--stage) - var(--panel-head) - var(--panel-pane) - 200px, 108px))
+  );
+}
+
+/* Raised: the room reaches up over the chart's by that room's own height (`--panel-lift`, measured in `usePanel.ts`),
+   and takes no more of the column than at rest — so the chart under it keeps its size and its place. The sheet on its
+   way up or down stands lower than the room: the room cuts it at its foot, over Long and Short. */
+.lower[data-panel='full'] {
+  height: calc(var(--panel-head) + var(--panel-pane) + var(--panel-lift, 0px));
+  margin-top: calc(-1 * var(--panel-lift, 0px));
+  overflow: hidden;
+}
+
+/* The newcomer's path folded to a line stands at the room's foot: the rows end over it, none under it. */
+.lower[data-line] .pane {
+  margin-bottom: 44px;
+}
+
+/* While the first steps' sheet stands, the room keeps the sheet's whole height — its button never under a fold: on a
+   short phone the chart is the one that yields. Only at rest: a panel that was raised comes down first. */
+.lower[data-panel='rest'][data-first] {
+  flex: none;
+  height: max(212px, calc(var(--panel-head) + var(--panel-pane)));
+}
+
+/* On its side: a phone turned holds about 390 px of height — not the bar, the market, a chart, the book and
+   Long and Short at once; squeezed into it, the book's room shrank to nothing and its tabs stood over Long and Short. The
+   column scrolls instead: the chart's room is the band between the bar and Long and Short, so a swipe past the market
+   shows the chart whole, the next the book's rows; Long and Short stay over the tabs at the foot, in reach whatever is
+   under them. Upright, and on a tablet's taller side, nothing of this. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .phone {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .upper {
+    flex: none;
+    height: max(170px, calc(100dvh - 53px - 68px - var(--rb-foot, calc(60px + env(safe-area-inset-bottom))) - env(safe-area-inset-top)));
+  }
+
+  .lower {
+    flex: none;
+  }
+
+  .actions {
+    position: sticky;
+    bottom: var(--rb-foot, calc(60px + env(safe-area-inset-bottom)));
+    z-index: 3;
+    background: var(--ink-deep);
+  }
+}
+
+/* The panel itself: a sheet that fills its room, the page's ink under its rows so nothing of the chart shows through
+   them. It is moved by `usePanel.ts`, by its `transform` alone. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #100d1d, var(--ink-deep) 96px);
+  box-shadow:
+    inset 0 1px 0 rgba(153, 69, 255, 0.28),
+    0 -16px 32px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* The first visit: one light strip at the foot of the book's room — under the book's rows, never
+   over them (over them it hid half the book), never over the chart, never over Long and Short, the book's tabs
+   in reach. The step as «1/3», its title and its whole line beside the close; its one button under them, at the end
+   (beside the line, «Try in Demo» left the words a column a few letters wide, and the line was cut short in
+   every language). */
+.first {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  margin: 0 8px 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'dot text close'
+    '. go go';
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-height: 56px;
+  padding: 2px 4px 8px 10px;
+  border-radius: 10px;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px rgba(153, 69, 255, 0.3),
+    0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  animation: firstIn 240ms ease-out both;
+}
+
+@keyframes firstIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first {
+    animation: none;
+  }
+}
+
+/* «1/3»: where the person is among the steps, in the site's one accent. */
+.firstDot {
+  grid-area: dot;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--action);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The whole line, never cut: with the strip's width to itself it is two or three lines on a narrow phone. */
+.firstText {
+  grid-area: text;
+  min-width: 0;
+  margin: 0;
+  padding-top: 4px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+
+.firstTitle {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* The step's one button, under the line at its end, as small as a thumb allows: quiet on the way, Demo's own colour on
+   the last step. */
+.firstGo {
+  grid-area: go;
+  justify-self: end;
+  height: 44px;
+  margin-right: 4px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.22);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.firstGo[data-step='practice'] {
+  background: rgba(79, 209, 255, 0.14);
+  box-shadow: inset 0 0 0 1px var(--practice);
+  color: var(--practice-top);
+}
+
+/* 44 px to the thumb at the strip's top end, the glyph quiet in its middle. */
+.firstClose {
+  grid-area: close;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+}
+
+.firstGo:active,
+.firstClose:active {
+  filter: brightness(1.15);
+}
+
+.market:focus-visible,
+.tab:focus-visible,
+.lift:focus-visible,
+.side:focus-visible,
+.firstGo:focus-visible,
+.firstClose:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* The open position on this market: one line over Long and Short — the side in its colour, the size, the P/L —
+   its body a tap to the positions, its Close at the end. Quieter than Long and Short: the glass of a block, not
+   a colour of its own. */
+.held {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: 8px 16px 0;
+  border-radius: 10px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+  font-size: var(--type-small);
+}
+
+.heldBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 4px 0 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  white-space: nowrap;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The strip's Close: at its end, a thumb's 44 px tall and wide, in the dress of the position card's own Close —
+   a quiet outline, never red: Short's red stands right under it. */
+.heldClose {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Closing: the word gives its place to a small ring that turns — the button keeps its width. */
+.heldClose[aria-busy='true'] > span {
+  visibility: hidden;
+}
+
+.heldClose[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid rgba(238, 241, 255, 0.2);
+  border-top-color: var(--text-dim);
+  border-radius: 50%;
+  animation: heldTurn 800ms linear infinite;
+}
+
+@keyframes heldTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heldClose[aria-busy='true']::after {
+    animation: none;
+  }
+}
+
+/* The outline the eye sees is 28 px; the thumb's target is the whole 44. */
+.heldClose::before {
+  content: '';
+  position: absolute;
+  inset: 8px 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  pointer-events: none;
+}
+
+/* Off while it closes or a Panic runs — never `disabled`: the focus a question hands back to it stays on it. */
+.heldClose[aria-disabled='true'] {
+  color: var(--text-faint);
+}
+
+/* In Close's place while the RXN key here no longer works: the way to turn trading on, two short lines where a language's
+   words are long — the size beside it never gives way. */
+.heldTurnOn {
+  max-width: 104px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Two lines of words keep a breath inside their outline. */
+.heldTurnOn::before {
+  inset: 4px 6px;
+}
+
+/* A close that did not go: why, in the line's place for a few seconds — two short lines at most, inside the 44 px. */
+.heldFailed {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--short);
+  font-size: var(--type-caption);
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Words for a screen reader alone. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.heldSide {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--type-caption);
+}
+
+/* The size: its figure always, whole; the coin's name beside it only where the line has the room — it wraps under the
+   one line this box shows, out of sight, before the P/L's percent does (the market is named at the top of the page). */
+.heldSize {
+  flex: 0 100000 auto;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  min-width: min-content;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The sum always, its percent only where the line has the room: on a narrow phone with a long size the percent wraps
+   under the one line this box shows, out of sight — it is the percent that gives way, never a figure of the size. */
+.heldPnl {
+  flex: 0 1000 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 6px;
+  min-width: min-content;
+  height: 1.3em;
+  margin-left: auto;
+  overflow: hidden;
+  line-height: 1.3;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The P/L's percent beside it, quieter: the sum is the figure, the percent its measure. */
+.heldRoe {
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.heldGo {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.heldBody:active {
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.heldClose:active:not([aria-disabled='true'])::before {
+  background: rgba(238, 241, 255, 0.08);
+}
+
+.heldBody:focus-visible,
+.heldClose:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+/* The positions' tab counts the account's open positions beside its word, as the positions' own tabs do; a
+   space stands before the count («Positions 2», for a screen reader too), the margin makes up the rest of the gap. */
+.tabCount {
+  margin-left: 1px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The question before Demo's close from the strip (`Ask.tsx`), in the trading code's own question's dress
+   (`../trading/trading.module.css`, `.dialog`): a close asks alike in Demo and in Live. */
+.ask {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 30px 80px -20px rgba(0, 0, 0, 0.95);
+  color: var(--text);
+}
+
+.ask::backdrop {
+  background: rgba(6, 5, 12, 0.66);
+  backdrop-filter: blur(2px);
+}
+
+.askBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.askTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--type-title);
+  font-weight: 800;
+}
+
+.askText {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.askActions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.askBack {
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.18);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.askAct {
+  height: 48px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: 0 12px 30px -14px rgba(255, 104, 28, 0.8);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.askAct:active,
+.askBack:active {
+  filter: brightness(0.96);
+}
+
+.askBack:focus-visible,
+.askAct:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* The account's money at the top of Me's sheet, off the first screen (16.11: it crowded the trade): the value
+   as the account's window says it, «Deposit» in the action's orange and «Withdraw» quiet beside it, each a thumb's 44 px.
+   The sheet's own card, as the account's row under it (`.rb-acct`, `lib/bar/html.ts`). */
+.money {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 4px 8px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  background: rgba(42, 22, 64, 0.45);
+  box-shadow: inset 0 0 0 1px var(--rb-edge, var(--edge));
+}
+
+/* The row's room while it is read again for an account this device knows: its shape, quiet, a slow light
+   across it — the row in its place once it comes; nothing once the hold is over and no row came. */
+.moneyRoom[data-hold]:empty {
+  height: 64px;
+  margin: 2px 4px 8px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.03) 0%, rgba(238, 241, 255, 0.08) 50%, rgba(238, 241, 255, 0.03) 100%) 0 0 / 200% 100%, rgba(42, 22, 64, 0.45);
+  box-shadow: inset 0 0 0 1px var(--rb-edge, var(--edge));
+  animation: moneyLight 1.4s ease-in-out infinite;
+}
+
+@keyframes moneyLight {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: -100% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moneyRoom[data-hold]:empty {
+    animation: none;
+  }
+}
+
+.moneyValue {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.moneyValue b {
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--rb-display, var(--font-display)), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moneyValue small {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moneyIn,
+.moneyOut {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  font-size: var(--type-small);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moneyIn {
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: #160a02;
+}
+
+.moneyOut {
+  background: rgba(238, 241, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text);
+}
+
+.moneyIn:active,
+.moneyOut:active {
+  filter: brightness(0.94);
+}
+
+.moneyIn:focus-visible,
+.moneyOut:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile Signal Levels & Cloud Sync button + bottom sheet ---------- */
+
+.lvlBtn {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lvlBtn:hover,
+.lvlBtn[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.lvlBtn:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.lvlBtnCount {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--action);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lvlBtnSync {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--long);
+  box-shadow: 0 0 0 2px var(--ink-deep);
+}
+
+@media (pointer: coarse) {
+  .lvlBtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lvlBtnCount {
+    top: 5px;
+    right: 4px;
+  }
+
+  .lvlBtnSync {
+    bottom: 8px;
+    right: 8px;
+  }
+}
+
+.lvlScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 4, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.lvlSheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(82dvh, calc(100dvh - 48px));
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, #161129, var(--ink-deep) 140px);
+  box-shadow:
+    inset 0 1px 0 rgba(153, 69, 255, 0.34),
+    0 -24px 64px -16px rgba(0, 0, 0, 0.92);
+  overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.lvlHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lvlTitle {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.lvlHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lvlShareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlClose {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 20px;
+}
+
+.lvlCloudCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(153, 69, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(153, 69, 255, 0.24);
+}
+
+.lvlCloudInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvlCloudBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: var(--type-small);
+}
+
+.lvlCloudDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.lvlCloudDotOn {
+  background: var(--long);
+  box-shadow: 0 0 8px rgba(20, 241, 149, 0.55);
+}
+
+.lvlCloudHint {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+
+.lvlCloudBtn {
+  flex: none;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  font-size: var(--type-caption);
+  font-weight: 800;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlCloudBtnOn {
+  background: rgba(20, 241, 149, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.4);
+  color: var(--long);
+}
+
+.lvlForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lvlInputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.lvlInput {
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lvlNoteInput {
+  font-weight: 500;
+  font-size: var(--type-small);
+}
+
+.lvlInput:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--action-soft);
+}
+
+.lvlFormRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lvlSwatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lvlSwatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlSwatchOn {
+  border-color: var(--text);
+  transform: scale(1.1);
+}
+
+.lvlPushToggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlPushToggleOn {
+  background: rgba(255, 159, 28, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 159, 28, 0.45);
+  color: var(--action-top);
+}
+
+/* Where there is no Push beside it (a browser that cannot notify — the Android app), Add keeps the row's right end. */
+.lvlSwatches + .lvlAddBtn {
+  margin-left: auto;
+}
+
+.lvlAddBtn {
+  height: 40px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlAddBtn:disabled {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.lvlEmpty {
+  margin: 4px 0;
+  padding: 14px 12px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.lvlList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lvlItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 6px 6px 6px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.lvlItem:first-child {
+  border-top: 0;
+}
+
+.lvlDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lvlItemMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lvlItemPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lvlItemPrice b {
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 800;
+}
+
+.lvlItemPrice small {
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.lvlItemLabel {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lvlIconBtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlIconBtnOn {
+  color: var(--action-top);
+  background: rgba(255, 159, 28, 0.12);
+}
+
+.lvlOthers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lvlSectionHead {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lvlChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lvlCoinChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lvlCoinChip b {
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(255, 159, 28, 0.16);
+  color: var(--action-top);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .lvlShareBtn,
+  .lvlClose,
+  .lvlCloudBtn,
+  .lvlPushToggle,
+  .lvlAddBtn,
+  .lvlIconBtn {
+    min-height: 44px;
+  }
+
+  .lvlClose,
+  .lvlIconBtn {
+    width: 44px;
+    height: 44px;
+  }
+}

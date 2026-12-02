@@ -1,0 +1,65 @@
+/* The site's one wallet button: the bar's own violet (`.rb-connect`, lib/bar/html.ts), in sentence case, wherever a page
+   asks for a wallet. The orange stays the trade's own: Long, Short, turning trading on, Deposit. */
+.connect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(153, 69, 255, 0.32), rgba(153, 69, 255, 0.18));
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 255, 0.5),
+    0 8px 24px -14px rgba(153, 69, 255, 0.9);
+  color: #eef1ff;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 180ms;
+}
+
+.connect:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 255, 0.8),
+    0 10px 30px -12px rgba(153, 69, 255, 1);
+}
+
+.connect:active {
+  filter: brightness(1.1);
+}
+
+.connect:focus-visible {
+  outline: 2px solid rgba(255, 104, 28, 0.7);
+  outline-offset: 2px;
+}
+
+/* In the place of a form's own button — the ticket's send, the bridge's: the whole row. */
+.wide {
+  display: flex;
+  flex: none;
+  width: 100%;
+  height: 48px;
+  font-size: 15px;
+}
+
+@media (pointer: coarse) {
+  .connect {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect {
+    transition: none;
+  }
+}

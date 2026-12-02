@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: '알림',
+  lead: '무엇을 어디서 받을지 고르세요.',
+  close: '닫기',
+  channels: { terminal: '터미널', push: '푸시', telegram: 'Telegram' },
+  when: { terminal: 'RXN이 열려 있을 때', push: 'RXN을 닫았을 때, 이 기기에서', telegram: 'RXN 봇에서, 어디서나' },
+  kinds: {
+    price: '가격 알림',
+    liquidation: '청산 위험',
+    fills: '체결',
+    funding: '불리한 펀딩비',
+    news: '보유 마켓 뉴스',
+    bots: '봇과 에이전트',
+  },
+  hints: {
+    price: '종 아이콘으로 정한 가격',
+    liquidation: '청산 임박, Guard 작동',
+    fills: '내 주문 체결',
+    funding: '포지션이 높은 펀딩비를 내는 중',
+    news: '실적, CPI, 연준 — 보유 종목 관련',
+    bots: '봇·에이전트 체결, 멈춘 그리드',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel}에서는 보내지 않아요',
+  more: '모든 알림',
+  less: '간단히',
+  moreOn: '모든 알림 · 켜진 항목 {count}개 더',
+  telegram: {
+    connect: 'Telegram 연결',
+    busy: '지갑에서 확인하세요…',
+    open: 'Telegram 열기',
+    waiting: '채팅에서 「시작」을 눌러 마무리하세요.',
+    linked: 'Telegram 연결됨 · {address}',
+    gets: '채팅으로: {list}',
+    getsNone: '채팅으로 오는 알림이 없어요.',
+    noAccount: '먼저 지갑을 연결하세요: 채팅은 그 계정을 따라갑니다.',
+    expired: '링크가 만료됐어요. 다시 연결하세요.',
+    signs: '지갑으로: 서명 한 번, 거래·수수료 없음. 지갑 없이: 알림만.',
+    unlink: 'Telegram 연결 해제',
+    unlinkAsk: '이제 채팅으로 아무것도 오지 않아요. 해제할까요?',
+    unlinkYes: '연결 해제',
+    unlinkNo: '유지',
+    unlinked: 'Telegram 연결을 해제했어요.',
+    unlinkStop: '지갑 없이 연결되어 채팅에서만 해제할 수 있어요: 채팅에서 /stop을 보내세요. 이 페이지에서는 잊을까요?',
+    forget: '여기서 잊기',
+    forgot: '이 페이지에서 잊었어요. 채팅에서 /stop을 보내기 전까지 알림은 계속 와요.',
+    readOnly: '지갑 없이 연결됨: 채팅에서 바꾸거나 지갑으로 다시 연결하세요.',
+    withWallet: '지갑으로 다시 연결',
+    apply: '채팅에서: 「시작」, 그다음 「적용」.',
+  },
+  bell: '알림과 Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

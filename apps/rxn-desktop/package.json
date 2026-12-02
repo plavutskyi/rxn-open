@@ -1,0 +1,20 @@
+{
+  "name": "@rxn/desktop",
+  "private": true,
+  "version": "0.2.0",
+  "description": "RXN on the desktop — rxn.gg/trade in windows of its own (Tauri 2).",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "node --test --no-warnings \"tests/*.test.mjs\"",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml --no-default-features && cargo check --manifest-path src-tauri/Cargo.toml --features updater && cargo check --manifest-path src-tauri/Cargo.toml --features bots-away",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml --no-default-features && cargo test --manifest-path src-tauri/Cargo.toml --features updater && cargo test --manifest-path src-tauri/Cargo.toml --features bots-away",
+    "test:vault": "cargo test --manifest-path src-tauri/Cargo.toml -- --ignored system_store",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4"
+  }
+}

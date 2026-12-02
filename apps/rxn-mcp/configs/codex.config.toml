@@ -1,0 +1,3 @@
+[mcp_servers.rxn]
+command = "node"
+args = ["/path/to/apps/rxn-mcp/dist/rxn-mcp.js", "--read-only"]

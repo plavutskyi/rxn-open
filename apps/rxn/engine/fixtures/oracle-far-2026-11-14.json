@@ -1,0 +1,17 @@
+{
+  "about": "Hyperliquid testnet, 14.11.2026, BTC (asset 3): the book stood about 2.6 % under the oracle. Answers word for word from that run; no address, key or signature.",
+  "asset": 3,
+  "szDecimals": 5,
+  "held": 0.00124,
+  "ctx": { "markPx": "65615.0", "midPx": "65540.5", "oraclePx": "67277.0" },
+  "l2Book": {
+    "coin": "BTC",
+    "time": 1763100000000,
+    "levels": [
+      [{ "px": "65504.0", "sz": "0.00045", "n": 1 }, { "px": "65494.0", "sz": "0.00446", "n": 1 }, { "px": "65484.0", "sz": "0.00062", "n": 1 }],
+      [{ "px": "65575.0", "sz": "0.00045", "n": 1 }, { "px": "65606.0", "sz": "0.005", "n": 1 }, { "px": "65611.0", "sz": "0.00035", "n": 1 }]
+    ]
+  },
+  "iocRefused": { "status": "ok", "response": { "type": "order", "data": { "statuses": [{ "error": "Price too far from oracle asset=3" }] } } },
+  "bookResting": { "status": "ok", "response": { "type": "order", "data": { "statuses": [{ "resting": { "oid": 65286299170 } }] } } }
+}

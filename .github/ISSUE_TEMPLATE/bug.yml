@@ -1,0 +1,48 @@
+name: Something does not work
+description: A bug, a wrong number, a word that misleads — in the terminal, the engine, the MCP server, the SDK or the desktop app.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A vulnerability goes privately instead: the Security tab of this repository, or hello@rxn.gg with «Security» in the subject. Never paste a seed phrase, a private key or an API token here.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - The terminal (apps/rxn)
+        - The engine (apps/rxn/engine)
+        - The MCP server (apps/rxn-mcp)
+        - The SDK or the agent template
+        - The desktop app (apps/rxn-desktop)
+        - The guide or a README
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What you saw
+      description: The page or the command, and what it showed. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: From a fresh start, what to do to see it again.
+      placeholder: |
+        1. cd apps/rxn && npm ci && npm run dev
+        2. open http://localhost:3600/trade
+        3. …
+  - type: input
+    id: where
+    attributes:
+      label: Version, network, system
+      placeholder: commit abc1234 · testnet · Node 24 · Chrome on macOS

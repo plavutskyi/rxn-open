@@ -1,0 +1,594 @@
+{
+  "about": "RXN's AGG routes as a live ladder run reads them, in the routes' own shapes (lib/predictions/agg/routes.ts: GET events/<id> — aggEventItem; POST quote — ticketOf, mode live; POST orders — accepted; GET orders/<quoteId> — the execution as the AGG SDK maps it; GET status — with AGG's own mode, appMode; GET account — the balance; a refusal in the failure's own shape and status). Composed from those shapes; no live order was ever placed with them. The event, ids and figures are an illustration; nothing here is a live price.",
+  "event": {
+    "item": {
+      "event": {
+        "id": "agg:ev-fed-dec",
+        "adapter": "agg",
+        "providers": [
+          "polymarket",
+          "limitless"
+        ],
+        "title": "Fed cuts rates in December?",
+        "subtitle": null,
+        "category": "Economics",
+        "image": null,
+        "status": "open",
+        "startsAt": null,
+        "closesAt": "2026-12-10T19:00:00.000Z",
+        "volumeUsd": 4210000,
+        "tiers": [
+          "X"
+        ],
+        "markets": [
+          {
+            "kind": "binary",
+            "id": "agg:mk-fed-dec",
+            "eventId": "ev-fed-dec",
+            "adapter": "agg",
+            "providerId": "polymarket",
+            "title": "Fed cuts rates in December?",
+            "status": "open",
+            "outcomes": [
+              {
+                "id": "oc-fed-yes",
+                "label": "Yes",
+                "price": {
+                  "buy": 0.62,
+                  "sell": 0.6
+                },
+                "winner": null,
+                "mint": null
+              },
+              {
+                "id": "oc-fed-no",
+                "label": "No",
+                "price": {
+                  "buy": 0.4,
+                  "sell": 0.38
+                },
+                "winner": null,
+                "mint": null
+              }
+            ],
+            "tier": "X",
+            "settleChain": "polygon",
+            "fillChain": null,
+            "marketKey": null,
+            "resolution": {
+              "source": "Federal Reserve FOMC statement",
+              "rules": {
+                "primary": "Resolves Yes if the FOMC lowers the federal funds target range at its December 2026 meeting.",
+                "secondary": null
+              },
+              "oracle": "uma",
+              "dispute": "none",
+              "timeline": {
+                "opensAt": null,
+                "closesAt": "2026-12-10T19:00:00.000Z",
+                "resolvesAt": "2026-12-10T21:00:00.000Z",
+                "resolvedAt": null
+              },
+              "result": null
+            },
+            "tradable": true,
+            "volumeUsd": 4210000,
+            "image": null
+          }
+        ]
+      },
+      "marketCount": 1,
+      "leadingQuestion": "Fed cuts rates in December?",
+      "chances": {
+        "oc-fed-yes": 0.61,
+        "oc-fed-no": 0.39
+      },
+      "recurrence": null,
+      "sport": null,
+      "gameStartsAt": null
+    },
+    "description": "Resolves Yes if the FOMC lowers the target range at its December meeting.",
+    "settlement": null,
+    "readAt": "2026-11-20T12:00:00.000Z"
+  },
+  "quote": {
+    "ticket": {
+      "quoteId": "q-0001",
+      "side": "buy",
+      "outcomeId": "oc-fed-yes",
+      "price": 0.57,
+      "shares": 17.36,
+      "payoutUsd": 17.36,
+      "feesUsd": 0.05,
+      "rxn": {
+        "bips": 50,
+        "usd": 0.05,
+        "charged": true
+      },
+      "totalUsd": 10,
+      "expiresAt": "2026-11-20T12:00:30.000Z",
+      "venues": [
+        "polymarket"
+      ],
+      "line": "Avg 57¢ · Pays $17.36 if it wins · Fees $0.05",
+      "details": [
+        {
+          "id": "contracts",
+          "label": "Shares",
+          "usd": 9.95
+        },
+        {
+          "id": "venue",
+          "label": "Venue fees",
+          "usd": 0
+        },
+        {
+          "id": "rxn",
+          "label": "RXN fee 0.5%",
+          "usd": 0.05
+        }
+      ],
+      "warnings": [],
+      "error": null,
+      "short": false,
+      "preview": false
+    },
+    "mode": "live"
+  },
+  "quoteShort": {
+    "ticket": {
+      "quoteId": "q-short",
+      "side": "buy",
+      "price": 0.57,
+      "shares": 17.36,
+      "totalUsd": 10,
+      "error": null,
+      "short": true,
+      "outcomeId": "oc-fed-yes"
+    },
+    "mode": "live"
+  },
+  "quotePaper": {
+    "ticket": {
+      "quoteId": "q-paper",
+      "side": "buy",
+      "price": 0.57,
+      "shares": 17.36,
+      "totalUsd": 10,
+      "error": null,
+      "short": false
+    },
+    "mode": "sign-in"
+  },
+  "accepted": {
+    "accepted": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "state": "submitted"
+    }
+  },
+  "refused": {
+    "error": {
+      "code": "ORDER_REFUSED",
+      "message": "One order spends at most $25 here for now.",
+      "nothingSent": true,
+      "reason": "limit"
+    }
+  },
+  "filled": {
+    "execution": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "orderIds": [
+        "o-1"
+      ],
+      "state": "filled",
+      "terminal": true,
+      "error": null,
+      "pollAfterMs": null,
+      "steps": [],
+      "orders": [
+        {
+          "orderId": "o-1",
+          "venue": "polymarket",
+          "status": "filled",
+          "event": null,
+          "filledUsd": 9.95,
+          "actualShares": 17.36,
+          "executionPrice": 0.573,
+          "error": null
+        }
+      ]
+    }
+  },
+  "partly": {
+    "execution": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "orderIds": [
+        "o-1"
+      ],
+      "state": "partially_filled",
+      "terminal": true,
+      "error": null,
+      "pollAfterMs": null,
+      "steps": [],
+      "orders": [
+        {
+          "orderId": "o-1",
+          "venue": "polymarket",
+          "status": "partially_filled",
+          "event": null,
+          "filledUsd": 5.1,
+          "actualShares": 8.9,
+          "executionPrice": 0.573,
+          "error": null
+        }
+      ]
+    }
+  },
+  "pending": {
+    "execution": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "orderIds": [],
+      "state": "submitted",
+      "terminal": false,
+      "error": null,
+      "pollAfterMs": 1500,
+      "steps": [],
+      "orders": []
+    }
+  },
+  "eventMulti": {
+    "item": {
+      "event": {
+        "id": "agg:ev-dem-nom",
+        "adapter": "agg",
+        "providers": [
+          "polymarket",
+          "limitless"
+        ],
+        "title": "Who wins the 2028 Democratic nomination?",
+        "subtitle": null,
+        "category": "Politics",
+        "image": null,
+        "status": "open",
+        "startsAt": null,
+        "closesAt": "2028-08-20T00:00:00.000Z",
+        "volumeUsd": 4210000,
+        "tiers": [
+          "X"
+        ],
+        "markets": [
+          {
+            "kind": "binary",
+            "id": "agg:mk-nom-newsom",
+            "eventId": "ev-dem-nom",
+            "adapter": "agg",
+            "providerId": "polymarket",
+            "title": "Will Gavin Newsom win the 2028 Democratic nomination?",
+            "status": "open",
+            "outcomes": [
+              {
+                "id": "oc-nom-newsom-yes",
+                "label": "Yes",
+                "price": {
+                  "buy": 0.32,
+                  "sell": 0.3
+                },
+                "winner": null,
+                "mint": null
+              },
+              {
+                "id": "oc-nom-newsom-no",
+                "label": "No",
+                "price": {
+                  "buy": 0.7,
+                  "sell": 0.68
+                },
+                "winner": null,
+                "mint": null
+              }
+            ],
+            "tier": "X",
+            "settleChain": "polygon",
+            "fillChain": null,
+            "marketKey": null,
+            "resolution": {
+              "source": "Federal Reserve FOMC statement",
+              "rules": {
+                "primary": "Resolves Yes if Gavin Newsom is the Democratic nominee for President in 2028.",
+                "secondary": null
+              },
+              "oracle": "uma",
+              "dispute": "none",
+              "timeline": {
+                "opensAt": null,
+                "closesAt": "2028-08-20T00:00:00.000Z",
+                "resolvesAt": "2026-12-10T21:00:00.000Z",
+                "resolvedAt": null
+              },
+              "result": null
+            },
+            "tradable": true,
+            "volumeUsd": 4210000,
+            "image": null
+          },
+          {
+            "kind": "binary",
+            "id": "agg:mk-nom-shapiro",
+            "eventId": "ev-dem-nom",
+            "adapter": "agg",
+            "providerId": "polymarket",
+            "title": "Will Josh Shapiro win the 2028 Democratic nomination?",
+            "status": "open",
+            "outcomes": [
+              {
+                "id": "oc-nom-shapiro-yes",
+                "label": "Yes",
+                "price": {
+                  "buy": 0.19,
+                  "sell": 0.17
+                },
+                "winner": null,
+                "mint": null
+              },
+              {
+                "id": "oc-nom-shapiro-no",
+                "label": "No",
+                "price": {
+                  "buy": 0.83,
+                  "sell": 0.81
+                },
+                "winner": null,
+                "mint": null
+              }
+            ],
+            "tier": "X",
+            "settleChain": "polygon",
+            "fillChain": null,
+            "marketKey": null,
+            "resolution": {
+              "source": "Federal Reserve FOMC statement",
+              "rules": {
+                "primary": "Resolves Yes if Josh Shapiro is the Democratic nominee for President in 2028.",
+                "secondary": null
+              },
+              "oracle": "uma",
+              "dispute": "none",
+              "timeline": {
+                "opensAt": null,
+                "closesAt": "2028-08-20T00:00:00.000Z",
+                "resolvesAt": "2026-12-10T21:00:00.000Z",
+                "resolvedAt": null
+              },
+              "result": null
+            },
+            "tradable": true,
+            "volumeUsd": 4210000,
+            "image": null
+          },
+          {
+            "kind": "binary",
+            "id": "agg:mk-nom-buttigieg",
+            "eventId": "ev-dem-nom",
+            "adapter": "agg",
+            "providerId": "polymarket",
+            "title": "Will Pete Buttigieg win the 2028 Democratic nomination?",
+            "status": "open",
+            "outcomes": [
+              {
+                "id": "oc-nom-buttigieg-yes",
+                "label": "Yes",
+                "price": {
+                  "buy": 0.13,
+                  "sell": 0.11
+                },
+                "winner": null,
+                "mint": null
+              },
+              {
+                "id": "oc-nom-buttigieg-no",
+                "label": "No",
+                "price": {
+                  "buy": 0.89,
+                  "sell": 0.87
+                },
+                "winner": null,
+                "mint": null
+              }
+            ],
+            "tier": "X",
+            "settleChain": "polygon",
+            "fillChain": null,
+            "marketKey": null,
+            "resolution": {
+              "source": "Federal Reserve FOMC statement",
+              "rules": {
+                "primary": "Resolves Yes if Pete Buttigieg is the Democratic nominee for President in 2028.",
+                "secondary": null
+              },
+              "oracle": "uma",
+              "dispute": "none",
+              "timeline": {
+                "opensAt": null,
+                "closesAt": "2028-08-20T00:00:00.000Z",
+                "resolvesAt": "2026-12-10T21:00:00.000Z",
+                "resolvedAt": null
+              },
+              "result": null
+            },
+            "tradable": true,
+            "volumeUsd": 4210000,
+            "image": null
+          }
+        ]
+      },
+      "marketCount": 3,
+      "leadingQuestion": "Will Gavin Newsom win the 2028 Democratic nomination?",
+      "chances": {
+        "oc-nom-newsom-yes": 0.31,
+        "oc-nom-newsom-no": 0.69,
+        "oc-nom-shapiro-yes": 0.18,
+        "oc-nom-shapiro-no": 0.8200000000000001,
+        "oc-nom-buttigieg-yes": 0.12,
+        "oc-nom-buttigieg-no": 0.88
+      },
+      "recurrence": null,
+      "sport": null,
+      "gameStartsAt": null
+    },
+    "description": "Who the Democratic Party nominates for President in 2028.",
+    "settlement": null,
+    "readAt": "2026-11-20T12:00:00.000Z"
+  },
+  "statusLive": {
+    "reads": true,
+    "account": true,
+    "trading": true,
+    "webhooks": false,
+    "venues": [
+      "polymarket",
+      "limitless"
+    ],
+    "maxOrderUsd": 25,
+    "missing": [],
+    "wallet": "0x00000000000000000000000000000000000000aa",
+    "v2": true,
+    "selfCustody": false,
+    "appMode": "live"
+  },
+  "statusPaper": {
+    "reads": true,
+    "account": true,
+    "trading": true,
+    "webhooks": false,
+    "venues": [
+      "polymarket",
+      "limitless"
+    ],
+    "maxOrderUsd": 25,
+    "missing": [],
+    "wallet": "0x00000000000000000000000000000000000000aa",
+    "v2": true,
+    "selfCustody": false,
+    "appMode": "paper"
+  },
+  "statusNoMode": {
+    "reads": true,
+    "account": true,
+    "trading": true,
+    "webhooks": false,
+    "venues": [
+      "polymarket",
+      "limitless"
+    ],
+    "maxOrderUsd": 25,
+    "missing": [],
+    "wallet": "0x00000000000000000000000000000000000000aa",
+    "v2": true,
+    "selfCustody": false
+  },
+  "account": {
+    "wallet": "0x00000000000000000000000000000000000000aa",
+    "trading": true,
+    "balance": {
+      "availableUsd": 120,
+      "lockedUsd": 0
+    },
+    "deposits": null,
+    "deposit": null,
+    "positions": null
+  },
+  "accountEmpty": {
+    "wallet": "0x00000000000000000000000000000000000000aa",
+    "trading": true,
+    "balance": {
+      "availableUsd": 0,
+      "lockedUsd": 0
+    },
+    "deposits": null,
+    "deposit": null,
+    "positions": null
+  },
+  "quoteNoRoute": {
+    "error": {
+      "code": "QUOTE_UNAVAILABLE",
+      "message": "No venue fills this outcome right now."
+    }
+  },
+  "unavailable": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": "PROVIDER_UNAVAILABLE",
+        "message": "AGG did not answer in time."
+      }
+    }
+  },
+  "expired": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "QUOTE_EXPIRED",
+        "message": "The price moved on; quote again.",
+        "nothingSent": true,
+        "reason": "price"
+      }
+    }
+  },
+  "refusedStatus": 422,
+  "filledDearer": {
+    "execution": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "orderIds": [
+        "o-1"
+      ],
+      "state": "filled",
+      "terminal": true,
+      "error": null,
+      "pollAfterMs": null,
+      "steps": [],
+      "orders": [
+        {
+          "orderId": "o-1",
+          "venue": "polymarket",
+          "status": "filled",
+          "event": null,
+          "filledUsd": 9.95,
+          "actualShares": 16.2,
+          "executionPrice": 0.614,
+          "error": null
+        }
+      ]
+    }
+  },
+  "filledCheaper": {
+    "execution": {
+      "quoteId": "q-0001",
+      "executionId": "ex-0001",
+      "orderIds": [
+        "o-1"
+      ],
+      "state": "filled",
+      "terminal": true,
+      "error": null,
+      "pollAfterMs": null,
+      "steps": [],
+      "orders": [
+        {
+          "orderId": "o-1",
+          "venue": "polymarket",
+          "status": "filled",
+          "event": null,
+          "filledUsd": 9.8,
+          "actualShares": 17.36,
+          "executionPrice": 0.5645,
+          "error": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "time": 1794577312,
+  "state": {
+   "coin": "HYPE",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "3000.0",
+   "executedSz": "1716.88",
+   "executedNtl": "123047.83501",
+   "minutes": 3551,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794455356802,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "terminated"
+  },
+  "twapId": 2638441
+ },
+ {
+  "time": 1794571164,
+  "state": {
+   "coin": "HYPE",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "1500.0",
+   "executedSz": "1500.0",
+   "executedNtl": "107836.37707",
+   "minutes": 639,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794532822529,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "finished"
+  },
+  "twapId": 2651784
+ },
+ {
+  "time": 1794549661,
+  "state": {
+   "coin": "xyz:GOLD",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "149.9846",
+   "executedSz": "29.9636",
+   "executedNtl": "117209.33703",
+   "minutes": 450,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794544280175,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "terminated"
+  },
+  "twapId": 2653905
+ },
+ {
+  "time": 1794544280,
+  "state": {
+   "coin": "xyz:GOLD",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "149.9846",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 450,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794544280175,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2653905
+ },
+ {
+  "time": 1794544033,
+  "state": {
+   "coin": "HYPE",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "3500.0",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 4773,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794544033221,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2653855
+ },
+ {
+  "time": 1794501791,
+  "state": {
+   "coin": "HYPE",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "3500.0",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 5777,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794501791238,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2646617
+ }
+]

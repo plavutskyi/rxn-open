@@ -1,0 +1,34 @@
+/* «Prediction markets»: the table takes the legal pages' own (`legal.module.css`); this is only what it adds. */
+.block {
+  margin: 4px 0 18px;
+}
+.checked {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.yours {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+/* One fact a line, and its source on the same line in the next column. */
+.fact {
+  display: block;
+}
+.fact + .fact {
+  margin-top: 6px;
+}
+/* Source names stay whole words: the column takes the room a name needs rather than breaking it mid-word. */
+.source {
+  min-width: 13em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+@media (max-width: 640px) {
+  .source {
+    min-width: 0;
+  }
+}

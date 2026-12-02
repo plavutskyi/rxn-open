@@ -1,0 +1,148 @@
+/* RXN's own TWAP and trailing stop on the ticket: the choice of who runs them, and a run as it goes. */
+
+.where {
+  display: grid;
+  gap: 6px;
+}
+
+.tab {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.limits {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.limits > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 4px 0;
+}
+
+.limits > summary::-webkit-details-marker {
+  display: none;
+}
+
+.limits > summary::after {
+  content: ' ▾';
+}
+
+.limits[open] > summary::after {
+  content: ' ▴';
+}
+
+.limits[open] {
+  display: grid;
+  gap: 6px;
+}
+
+.runs {
+  display: grid;
+  gap: 8px;
+}
+
+.run {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, rgba(238, 241, 255, 0.08));
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.03);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.on {
+  background: rgba(64, 196, 140, 0.14);
+  color: var(--up, #40c48c);
+}
+
+.over {
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text-dim);
+}
+
+.bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.08);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--action-top, #7c8cff);
+  transition: width 0.4s ease;
+}
+
+.line {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.why {
+  margin: 0;
+  color: var(--down, #f0616d);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(238, 241, 255, 0.16);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: rgba(238, 241, 255, 0.32);
+}
+
+@media (max-width: 899px) {
+  .button {
+    min-height: 44px;
+  }
+}

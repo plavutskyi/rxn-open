@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: '通知',
+  lead: '何をどこで受け取るか選べます。',
+  close: '閉じる',
+  channels: { terminal: 'ターミナル', push: 'プッシュ', telegram: 'Telegram' },
+  when: { terminal: 'RXN を開いている間', push: 'RXN を閉じていても、この端末で', telegram: 'RXN のボットで、どこでも' },
+  kinds: {
+    price: '価格アラート',
+    liquidation: '清算リスク',
+    fills: '約定',
+    funding: '不利な資金調達料',
+    news: '保有銘柄のニュース',
+    bots: 'ボットとエージェント',
+  },
+  hints: {
+    price: 'ベルで設定した価格',
+    liquidation: '清算間近、Guard が作動',
+    fills: 'あなたの注文が約定',
+    funding: 'ポジションが高い料率を支払い中',
+    news: '決算、CPI、FRB — 保有銘柄について',
+    bots: 'その約定、停止したグリッド',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel}では送信しません',
+  more: 'すべての通知',
+  less: '少なく表示',
+  moreOn: 'すべての通知 · ほかに {count} 件オン',
+  telegram: {
+    connect: 'Telegram を接続',
+    busy: 'ウォレットで承認してください…',
+    open: 'Telegram を開く',
+    waiting: 'チャットで「開始」をタップして完了します。',
+    linked: 'Telegram 接続済み · {address}',
+    gets: 'チャットへ：{list}',
+    getsNone: 'チャットには何も届きません。',
+    noAccount: '先にウォレットを接続してください。チャットはその口座を追います。',
+    expired: 'リンクの有効期限が切れました。もう一度接続してください。',
+    signs: 'ウォレットあり：署名 1 回、取引も手数料もなし。なし：アラートのみ。',
+    unlink: 'Telegram の連携を解除',
+    unlinkAsk: 'チャットには何も届かなくなります。解除しますか？',
+    unlinkYes: '解除する',
+    unlinkNo: 'このまま',
+    unlinked: 'Telegram の連携を解除しました。',
+    unlinkStop: 'ウォレットなしで連携しているため、解除はチャットからのみできます：チャットで /stop を送ってください。このページでは忘れますか？',
+    forget: 'ここで忘れる',
+    forgot: 'このページでは忘れました。チャットで /stop を送るまで、通知は届き続けます。',
+    readOnly: 'ウォレットなしで連携中：チャットで変更するか、ウォレットで連携し直してください。',
+    withWallet: 'ウォレットで連携し直す',
+    apply: 'チャットで「開始」、次に「適用」。',
+  },
+  bell: '通知と Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

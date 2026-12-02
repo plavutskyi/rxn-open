@@ -1,0 +1,721 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(6, 5, 12, 0.62);
+  animation: fade 140ms ease-out both;
+}
+
+/*
+ * The market picker: a screener in a window — wide enough for its columns on a desk, the whole screen on a phone.
+ * One size whatever the tab holds, drawn wider or narrower by its edge or corner (`--w`, `--h`, kept on the
+ * device), never past the screen.
+ */
+.panel {
+  position: fixed;
+  z-index: 41;
+  top: 60px;
+  left: 16px;
+  width: var(--w, 720px);
+  height: var(--h, 640px);
+  min-width: min(420px, calc(100vw - 32px));
+  max-width: calc(100vw - var(--left, 16px) - 16px);
+  max-height: calc(100dvh - 76px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge-focus),
+    0 30px 70px -20px rgba(0, 0, 0, 0.9);
+  animation: drop 160ms ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.field {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.field svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font-size: var(--type-base);
+  outline: none;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+}
+
+.esc {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text-faint);
+  font: 600 10px/1.4 var(--font-ui), system-ui, sans-serif;
+}
+
+.cancel {
+  display: none;
+  flex: none;
+  height: 36px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+/* The tabs: the favourites, all, the classes and the memes, scrolled sideways where they do not fit. */
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 4px 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab svg {
+  width: 13px;
+  height: 13px;
+  color: var(--amber);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--action);
+  color: var(--text);
+}
+
+.tabWord {
+  display: none;
+}
+
+/* The quick filters, a reset, and the columns the person keeps. */
+.tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 8px 0 14px;
+}
+
+.quick {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.quick::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 13px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--text);
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.3);
+  color: var(--text);
+}
+
+.chipUp[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--long) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--long) 55%, transparent);
+  color: var(--long);
+}
+
+.chipDown[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--short) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--short) 55%, transparent);
+  color: var(--short);
+}
+
+.reset {
+  flex: none;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--action-top, var(--action));
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.columnsBox {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+}
+
+.columnsButton {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.columnsButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.columnsButton:hover,
+.columnsButton[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.columnsPop {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 248px;
+  padding: 6px;
+  border-radius: 3px;
+  background: #15122a;
+  box-shadow:
+    inset 0 0 0 1px var(--edge-focus),
+    0 20px 40px -16px rgba(0, 0, 0, 0.85);
+}
+
+.columnRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.columnRow:hover:not(:disabled) {
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.columnRow:disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.14);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 120ms ease-out;
+}
+
+[aria-checked='true'] > .switch {
+  background: var(--action);
+}
+
+[aria-checked='true'] > .switch::after {
+  transform: translateX(12px);
+}
+
+.columnsNote {
+  margin: 4px 0 0;
+  padding: 6px 6px 2px;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  line-height: 1.45;
+}
+
+/* The heads and the rows share one grid: the star, the market, the price, the day, then the columns kept. */
+.heads,
+.line {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: 8px;
+  align-items: center;
+  padding: 0 14px 0 8px;
+}
+
+.heads {
+  flex: none;
+  height: 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+}
+
+/* A head orders the list by its column: a quiet ↕ until pressed, the pressed one lit. */
+.head {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.headEnd {
+  justify-content: flex-end;
+}
+
+.head:hover,
+.headOn {
+  color: var(--text);
+}
+
+/* The order's mark: two quiet triangles; the pressed column lights the one of its order. */
+.sortMark {
+  flex: none;
+  width: 7px;
+  height: 11px;
+}
+
+.sortMark path {
+  fill: currentColor;
+  opacity: 0.28;
+}
+
+.head:hover .sortMark path {
+  opacity: 0.5;
+}
+
+.sortMark[data-dir='asc'] .sortUp,
+.sortMark[data-dir='desc'] .sortDown {
+  fill: var(--action);
+  opacity: 1;
+}
+
+.headOn .sortMark[data-dir='asc'] .sortDown,
+.headOn .sortMark[data-dir='desc'] .sortUp {
+  opacity: 0.18;
+}
+
+/* The market cap's head with its «i»: where the figures come from, a press away. */
+.headWith {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+}
+
+.info {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.28);
+  color: var(--text-dim);
+  font: italic 700 9px/1 Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+
+.info:hover,
+.info[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px var(--action);
+  color: var(--text);
+}
+
+.capInfo {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 6px);
+  right: -6px;
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: #15122a;
+  box-shadow:
+    inset 0 0 0 1px var(--edge-focus),
+    0 20px 40px -16px rgba(0, 0, 0, 0.85);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+
+.capWhat {
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.capInfo ul {
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+
+.capInfo li + li {
+  margin-top: 4px;
+}
+
+.head:focus-visible,
+.info:focus-visible,
+.edgeE:focus-visible,
+.edgeS:focus-visible,
+.tab:focus-visible,
+.chip:focus-visible,
+.columnsButton:focus-visible,
+.columnRow:focus-visible,
+.reset:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 255, 0.14) transparent;
+}
+
+.line {
+  min-height: 44px;
+}
+
+/* The row's star: quiet until the hand comes, lit once a favourite. */
+.line > :first-child {
+  opacity: 0.5;
+}
+
+.line:hover > :first-child,
+.line.at > :first-child,
+.line > :first-child[aria-pressed='true'],
+.line > :first-child:focus-visible {
+  opacity: 1;
+}
+
+.row {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row > span:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.at {
+  background: rgba(238, 241, 255, 0.05);
+}
+
+/* A touch screen keeps no row lit after a tap. */
+@media (hover: none) {
+  .at {
+    background: none;
+  }
+}
+
+.line:has(.row[aria-selected='true']) {
+  box-shadow: inset 2px 0 0 var(--action);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.cap {
+  color: var(--text);
+}
+
+/* No source states this market's supply: a quiet dash, never a figure. */
+.faint {
+  color: var(--text-faint);
+}
+
+/* The window's right edge, its foot and its corner: a hand draws them; a lit line says where it holds. */
+.edgeE,
+.edgeS,
+.corner {
+  position: absolute;
+  z-index: 4;
+  touch-action: none;
+}
+
+.edgeE {
+  top: 0;
+  right: 0;
+  bottom: 14px;
+  width: 7px;
+  cursor: ew-resize;
+}
+
+.edgeS {
+  left: 0;
+  right: 14px;
+  bottom: 0;
+  height: 7px;
+  cursor: ns-resize;
+}
+
+.corner {
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background:
+    linear-gradient(135deg, transparent 0 55%, rgba(238, 241, 255, 0.28) 55% 61%, transparent 61% 72%, rgba(238, 241, 255, 0.28) 72% 78%, transparent 78%);
+}
+
+.edgeE:hover,
+.edgeE:focus-visible,
+.panel[data-resizing] .edgeE {
+  box-shadow: inset -2px 0 0 var(--action);
+}
+
+.edgeS:hover,
+.edgeS:focus-visible,
+.panel[data-resizing] .edgeS {
+  box-shadow: inset 0 -2px 0 var(--action);
+}
+
+.corner:hover,
+.panel[data-resizing] .corner {
+  background:
+    linear-gradient(135deg, transparent 0 55%, var(--action) 55% 61%, transparent 61% 72%, var(--action) 72% 78%, transparent 78%);
+}
+
+.panel[data-resizing] {
+  user-select: none;
+}
+
+.none {
+  margin: 24px 0;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  /* The whole screen, over the site's bar and its tabs: the search field is the first thing under the thumb. */
+  .scrim {
+    z-index: 61;
+  }
+
+  .panel {
+    z-index: 62;
+    top: 0;
+    left: 0 !important;
+    width: 100vw;
+    min-width: 0;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    box-shadow: none;
+    animation: none;
+  }
+
+  .esc {
+    display: none;
+  }
+
+  .cancel {
+    display: block;
+  }
+
+  /* A phone keeps the star, the name, the price and the day's move; the other columns stay on the desk. */
+  .heads,
+  .line {
+    grid-template-columns: 32px minmax(0, 1.3fr) minmax(0, 1fr) 72px !important;
+  }
+
+  .heads > :nth-child(n + 5),
+  .row > :nth-child(n + 4) {
+    display: none;
+  }
+
+  .columnsBox,
+  .edgeE,
+  .edgeS,
+  .corner {
+    display: none;
+  }
+
+  .row {
+    min-height: 52px;
+  }
+
+  /* A thumb's 44 px on every target: Cancel, the tabs, the column heads; the chips keep their 34 and reach 5 px
+     above and below. */
+  .cancel,
+  .tab {
+    height: 44px;
+  }
+
+  /* The star of the favourites and «All» are narrower than a thumb. */
+  .tab {
+    justify-content: center;
+    min-width: 44px;
+  }
+
+  /* 44 between the two rules of the row. */
+  .heads {
+    height: 46px;
+  }
+
+  /* The row scrolls sideways and would clip the reach: room for it inside, the same place outside. */
+  .quick {
+    margin-block: -5px;
+    padding-block: 5px;
+  }
+
+  .chip {
+    position: relative;
+    height: 34px;
+    border-radius: 17px;
+  }
+
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+}
+
+/* A mouse needs no finger's row: denser, as the leading terminals' pickers; a touch screen keeps 44. */
+@media (hover: hover) and (pointer: fine) {
+  .line,
+  .row {
+    min-height: 36px;
+  }
+
+  .row {
+    padding: 2px 0;
+  }
+}

@@ -1,0 +1,53 @@
+/* The new market maker's own parts: a field with its words above it, and choices whose words never cut. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 18px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.choices button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.choices button[aria-checked='true'] {
+  border-color: rgba(153, 69, 255, 0.7);
+  background: rgba(153, 69, 255, 0.14);
+  color: var(--text);
+}
+
+.advStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

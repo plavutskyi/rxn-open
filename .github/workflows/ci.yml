@@ -1,0 +1,226 @@
+name: CI
+
+# The checks of RXN's open code. This repository is the open copy of RXN's code, published from RXN's private
+# repository: `main` is the released code, and a branch under `ci/` is a proposed change put here to be checked. Every
+# job reads no network but the package registry, and no job reads a secret: this repository has none.
+#
+# The chart core (`@ryntra/core`) is another product's package and is not in this copy in any form. No package of this
+# copy lists it, so the site installs without it, and builds with its own stand-ins in the core's place (no chart drawn,
+# the core's types not checked); what loads the core — the chart, Practice's paper book, the shadow pilot — cannot run
+# here, and neither can the site's typecheck or the MCP server's bundle. The
+# tests that need the core stay in RXN's private repository; the few that need it only as they run skip here and say
+# why. The job `not-here` says in every run what this copy does not check. Every action is pinned to a commit.
+on:
+  push:
+    branches:
+      - main
+      - 'ci/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+
+jobs:
+  # What this copy cannot check, in every run's summary — a green run is not read as more than it is.
+  not-here:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: What is not checked in this copy
+        run: |
+          {
+            echo "### Not checked in this copy"
+            echo "The chart core is not here, so these are checked in RXN's private repository only:"
+            echo "- apps/rxn — typecheck, the build with the chart core and the production server's run; the tests of the chart, Practice's paper book and the shadow pilot"
+            echo "- apps/rxn-mcp — typecheck, the bundle and npm pack; the paper account's tests"
+            echo "- the tests that read RXN's recorded trades (the engine's, the portfolio's and Follow's): real trades lead to their accounts"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::No chart core in this copy: the site builds without its chart; the site's typecheck, the MCP bundle and the tests that need the core are not checked here."
+
+  # The trading engine: a package of its own (apps/rxn/engine/package.json) with its own lock, installed, audited and
+  # typechecked from that lock; its tests import what the engine pins, and read no network and no key. It needs no chart
+  # core, so it runs in every copy.
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/rxn/engine
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: Pin and verify npm
+        working-directory: .
+        run: |
+          PINNED=$(node -p "require('./package.json').packageManager.split('@')[1]")
+          npm install -g "npm@$PINNED"
+          ACTUAL=$(npm --version)
+          if [ "$ACTUAL" != "$PINNED" ]; then
+            echo "::error::npm $ACTUAL is active but package.json pins $PINNED."
+            exit 1
+          fi
+          echo "npm $ACTUAL active."
+
+      - name: Install the engine
+        run: |
+          npm ci
+          npm ls --all
+
+      - name: Audit the engine
+        run: npm audit --audit-level=high
+
+      - name: Typecheck the engine
+        run: npm run typecheck
+
+      - name: Engine tests
+        run: node --test --no-warnings "**/*.test.mjs"
+
+  # The site: installed from its lock, which does not name the chart core (the copy carries it in no form), audited,
+  # and its tests run. Tests that need the core are not in the copy; the few that read it only as they run skip.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/rxn
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/rxn/package-lock.json
+
+      - name: Pin and verify npm
+        working-directory: .
+        run: |
+          PINNED=$(node -p "require('./package.json').packageManager.split('@')[1]")
+          npm install -g "npm@$PINNED"
+          ACTUAL=$(npm --version)
+          if [ "$ACTUAL" != "$PINNED" ]; then
+            echo "::error::npm $ACTUAL is active but package.json pins $PINNED."
+            exit 1
+          fi
+          echo "npm $ACTUAL active."
+
+      - name: Install the site (without the chart core)
+        run: |
+          npm ci
+          if [ -e node_modules/@ryntra/core/package.json ]; then
+            echo "::error::The chart core is installed, and this copy carries none."
+            exit 1
+          fi
+
+      - name: Audit the site
+        run: npm audit --audit-level=high
+
+      - name: Site tests
+        run: npm test
+
+      # Without the chart core the site builds with its own stand-ins in the core's place (`lib/chart/no-core`): no chart
+      # is drawn, and the core's types are not checked.
+      - name: Build the site (without the chart core)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+  # The MCP server, the SDK and the agent template: they read the site's layers by path, so the site is installed first.
+  # The paper account's tests need the core and are not here; the SDK's and the template's paper runs skip.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            apps/rxn/package-lock.json
+            apps/rxn-mcp/package-lock.json
+            apps/rxn-sdk/package-lock.json
+            apps/rxn-agent-template/package-lock.json
+
+      - name: Pin and verify npm
+        run: |
+          PINNED=$(node -p "require('./package.json').packageManager.split('@')[1]")
+          npm install -g "npm@$PINNED"
+          ACTUAL=$(npm --version)
+          if [ "$ACTUAL" != "$PINNED" ]; then
+            echo "::error::npm $ACTUAL is active but package.json pins $PINNED."
+            exit 1
+          fi
+          echo "npm $ACTUAL active."
+
+      - name: Install the site the packages read
+        working-directory: apps/rxn
+        run: npm ci
+
+      - name: RXN MCP — install, audit, tests
+        working-directory: apps/rxn-mcp
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm test
+
+      - name: RXN SDK — install, audit, typecheck, tests
+        working-directory: apps/rxn-sdk
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run typecheck
+          npm test
+
+      - name: Agent template — install, audit, typecheck, tests
+        working-directory: apps/rxn-agent-template
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run typecheck
+          npm test
+
+  # The repository itself: no environment or deployment file is tracked in it.
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: No tracked environment or deployment files
+        run: |
+          tracked_forbidden="$(git ls-files -- \
+            ':(glob)**/.env' ':(glob)**/.env.*' \
+            ':(glob)**/.vercel/**' ':(glob)**/.vercel.*/**' \
+            ':(exclude,glob)**/.env.example')"
+          if [ -n "$tracked_forbidden" ]; then
+            printf '%s\n' "$tracked_forbidden"
+            echo "::error::An environment or deployment file is tracked."
+            exit 1
+          fi
+          echo "Clean."

@@ -1,0 +1,161 @@
+{
+  "id": "6xxx",
+  "name": "Kinetiq Elysium Bridge",
+  "url": "https://kinetiq.xyz",
+  "description": "Canonical bridge of HYPE to Elysium.",
+  "logo": null,
+  "gecko_id": null,
+  "cmcId": null,
+  "chains": [
+    "Hyperliquid L1"
+  ],
+  "category": "Canonical Bridge",
+  "slug": "kinetiq-elysium-bridge",
+  "chainTvls": {
+    "Hyperliquid L1": {
+      "tvl": [
+        {
+          "date": 1794096000,
+          "totalLiquidityUSD": 5640000
+        },
+        {
+          "date": 1794182400,
+          "totalLiquidityUSD": 87320000
+        },
+        {
+          "date": 1794268800,
+          "totalLiquidityUSD": 124871999.99999999
+        },
+        {
+          "date": 1794308400,
+          "totalLiquidityUSD": 137672100
+        }
+      ],
+      "tokens": [
+        {
+          "date": 1794096000,
+          "tokens": {
+            "HYPE": 120000
+          }
+        },
+        {
+          "date": 1794182400,
+          "tokens": {
+            "HYPE": 1850000
+          }
+        },
+        {
+          "date": 1794268800,
+          "tokens": {
+            "HYPE": 2640000
+          }
+        },
+        {
+          "date": 1794308400,
+          "tokens": {
+            "HYPE": 2910000
+          }
+        }
+      ],
+      "tokensInUsd": [
+        {
+          "date": 1794096000,
+          "tokens": {
+            "HYPE": 5640000
+          }
+        },
+        {
+          "date": 1794182400,
+          "tokens": {
+            "HYPE": 87320000
+          }
+        },
+        {
+          "date": 1794268800,
+          "tokens": {
+            "HYPE": 124871999.99999999
+          }
+        },
+        {
+          "date": 1794308400,
+          "tokens": {
+            "HYPE": 137672100
+          }
+        }
+      ]
+    }
+  },
+  "tvl": [
+    {
+      "date": 1794096000,
+      "totalLiquidityUSD": 5640000
+    },
+    {
+      "date": 1794182400,
+      "totalLiquidityUSD": 87320000
+    },
+    {
+      "date": 1794268800,
+      "totalLiquidityUSD": 124871999.99999999
+    },
+    {
+      "date": 1794308400,
+      "totalLiquidityUSD": 137672100
+    }
+  ],
+  "tokens": [
+    {
+      "date": 1794096000,
+      "tokens": {
+        "HYPE": 120000
+      }
+    },
+    {
+      "date": 1794182400,
+      "tokens": {
+        "HYPE": 1850000
+      }
+    },
+    {
+      "date": 1794268800,
+      "tokens": {
+        "HYPE": 2640000
+      }
+    },
+    {
+      "date": 1794308400,
+      "tokens": {
+        "HYPE": 2910000
+      }
+    }
+  ],
+  "tokensInUsd": [
+    {
+      "date": 1794096000,
+      "tokens": {
+        "HYPE": 5640000
+      }
+    },
+    {
+      "date": 1794182400,
+      "tokens": {
+        "HYPE": 87320000
+      }
+    },
+    {
+      "date": 1794268800,
+      "tokens": {
+        "HYPE": 124871999.99999999
+      }
+    },
+    {
+      "date": 1794308400,
+      "tokens": {
+        "HYPE": 137672100
+      }
+    }
+  ],
+  "currentChainTvls": {
+    "Hyperliquid L1": 137672100
+  }
+}

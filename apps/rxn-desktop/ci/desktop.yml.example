@@ -1,0 +1,43 @@
+# RXN desktop — installers for Windows and macOS. AN EXAMPLE, NOT ACTIVE: GitHub Actions for this repo is on billing,
+# so this file lives outside .github/workflows and never runs. To turn it on (the operator's step): copy it to
+# .github/workflows/rxn-desktop.yml, pin each action to a full commit SHA, and add the signing secrets below.
+# Rust comes from the runner's own rustup; packages come from crates.io and npm at the exact versions of the locks.
+name: rxn-desktop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundles: msi,nsis
+          - os: macos-latest
+            bundles: app,dmg
+            target: universal-apple-darwin
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/rxn-desktop
+    steps:
+      - uses: actions/checkout@v4 # pin to a SHA when enabling
+      - uses: actions/setup-node@v4 # pin to a SHA when enabling
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - if: matrix.target == 'universal-apple-darwin'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      # Unsigned until the operator adds: Windows — the code-signing certificate (WINDOWS_CERTIFICATE, its password);
+      # macOS — APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD,
+      # APPLE_TEAM_ID; the updater — TAURI_SIGNING_PRIVATE_KEY and its password, with --features updater and
+      # --config src-tauri/tauri.updater.conf.json. See README «Signing».
+      - run: npx tauri build --ci --bundles ${{ matrix.bundles }} ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
+      - uses: actions/upload-artifact@v4 # pin to a SHA when enabling
+        with:
+          name: rxn-desktop-${{ matrix.os }}
+          path: apps/rxn-desktop/src-tauri/target/**/release/bundle/**

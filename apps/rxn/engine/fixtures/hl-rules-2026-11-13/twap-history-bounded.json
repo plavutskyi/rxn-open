@@ -1,0 +1,242 @@
+[
+ {
+  "time": 1794584083,
+  "state": {
+   "coin": "ZEC",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "50.0",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 1440,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794584083197,
+   "trigger": null,
+   "stopPx": "940.0"
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2660718
+ },
+ {
+  "time": 1794584073,
+  "state": {
+   "coin": "ZEC",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "50.0",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 1440,
+   "reduceOnly": false,
+   "randomize": false,
+   "timestamp": 1794584073723,
+   "trigger": {
+    "px": "930.0",
+    "above": false
+   },
+   "stopPx": "940.0"
+  },
+  "status": {
+   "status": "waitingForTrigger"
+  },
+  "twapId": 2660718
+ },
+ {
+  "time": 1794514320,
+  "state": {
+   "coin": "BNB",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "761.475",
+   "executedSz": "366.917",
+   "executedNtl": "240486.28126",
+   "minutes": 510,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1794499588893,
+   "trigger": null,
+   "stopPx": "666.0"
+  },
+  "status": {
+   "status": "terminated"
+  },
+  "twapId": 2646183
+ },
+ {
+  "time": 1794499588,
+  "state": {
+   "coin": "BNB",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "761.475",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 510,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1794499588893,
+   "trigger": null,
+   "stopPx": "666.0"
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2646183
+ },
+ {
+  "time": 1794451905,
+  "state": {
+   "coin": "GRASS",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "168459.8",
+   "executedSz": "129622.3",
+   "executedNtl": "58701.277",
+   "minutes": 210,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1794439303961,
+   "trigger": null,
+   "stopPx": "0.455"
+  },
+  "status": {
+   "status": "finished"
+  },
+  "twapId": 2635699
+ },
+ {
+  "time": 1794439303,
+  "state": {
+   "coin": "GRASS",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "168459.8",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 210,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1794439303961,
+   "trigger": null,
+   "stopPx": "0.455"
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2635699
+ },
+ {
+  "time": 1793308708,
+  "state": {
+   "coin": "ZRO",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "47105.5",
+   "executedSz": "6100.5",
+   "executedNtl": "9806.96714",
+   "minutes": 30,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1793308477385,
+   "trigger": null,
+   "stopPx": "1.65"
+  },
+  "status": {
+   "status": "stopped"
+  },
+  "twapId": 2443219
+ },
+ {
+  "time": 1793308477,
+  "state": {
+   "coin": "ZRO",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "47105.5",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 30,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1793308477385,
+   "trigger": null,
+   "stopPx": "1.65"
+  },
+  "status": {
+   "status": "activated"
+  },
+  "twapId": 2443219
+ },
+ {
+  "time": 1789790824,
+  "state": {
+   "coin": "xyz:BRENTOIL",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "A",
+   "sz": "15294.3",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 360,
+   "reduceOnly": true,
+   "randomize": false,
+   "timestamp": 1789773379533,
+   "trigger": {
+    "px": "97.753",
+    "above": false
+   },
+   "stopPx": null
+  },
+  "status": {
+   "status": "terminated"
+  },
+  "twapId": 2229731
+ },
+ {
+  "time": 1789773379,
+  "state": {
+   "coin": "xyz:BRENTOIL",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "A",
+   "sz": "15294.3",
+   "executedSz": "0.0",
+   "executedNtl": "0.0",
+   "minutes": 360,
+   "reduceOnly": true,
+   "randomize": false,
+   "timestamp": 1789773379533,
+   "trigger": {
+    "px": "97.753",
+    "above": false
+   },
+   "stopPx": null
+  },
+  "status": {
+   "status": "waitingForTrigger"
+  },
+  "twapId": 2229731
+ },
+ {
+  "time": 1737957933,
+  "state": {
+   "coin": "@107",
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "sz": "500.0",
+   "executedSz": "25.24",
+   "executedNtl": "531.456138",
+   "minutes": 30,
+   "reduceOnly": false,
+   "randomize": true,
+   "timestamp": 1737957841786,
+   "trigger": null,
+   "stopPx": null
+  },
+  "status": {
+   "status": "error",
+   "description": "Insufficient spot balance"
+  }
+ }
+]

@@ -1,0 +1,113 @@
+[
+ null,
+ {
+  "name": "xyz",
+  "fullName": "XYZ",
+  "deployer": "0x8888888888888888888888888888888888888888",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [
+   [
+    "xyz:AAA",
+    "50000000.0"
+   ]
+  ],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "flx",
+  "fullName": "Felix Exchange",
+  "deployer": "0x2222222222222222222222222222222222222222",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "vntl",
+  "fullName": "Ventuals",
+  "deployer": "0x8888888888888888888888888888888888888888",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "hyna",
+  "fullName": "HyENA",
+  "deployer": "0x5555555555555555555555555555555555555555",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "km",
+  "fullName": "Markets by Kinetiq",
+  "deployer": "0x7777777777777777777777777777777777777777",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "abcd",
+  "fullName": "ABCDEx",
+  "deployer": "0x3333333333333333333333333333333333333333",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "cash",
+  "fullName": "dreamcash",
+  "deployer": "0xffffffffffffffffffffffffffffffffffffffff",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "para",
+  "fullName": "Paragon",
+  "deployer": "0x8888888888888888888888888888888888888888",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [
+   [
+    "para:AAA",
+    "50000000.0"
+   ]
+  ],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "mkts",
+  "fullName": "Markets By Kinetiq",
+  "deployer": "0x7777777777777777777777777777777777777777",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [
+   [
+    "mkts:AAA",
+    "50000000.0"
+   ]
+  ],
+  "assetToFundingMultiplier": []
+ },
+ {
+  "name": "io",
+  "fullName": "EntropyIO",
+  "deployer": "0x3333333333333333333333333333333333333333",
+  "oracleUpdater": null,
+  "feeRecipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetToStreamingOiCap": [
+   [
+    "io:AAA",
+    "50000000.0"
+   ]
+  ],
+  "assetToFundingMultiplier": []
+ }
+]

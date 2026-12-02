@@ -1,0 +1,444 @@
+/* The AGG account's money: one quiet card — the balance, «Add», «Withdraw» — in the ticket and in «Mine». */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.amount {
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action,
+.chip,
+.back {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action:hover,
+.chip:hover,
+.back:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+
+.action[aria-expanded='true'],
+.chip[aria-pressed='true'] {
+  border-color: rgba(238, 241, 255, 0.24);
+}
+
+.chip {
+  flex: 1 1 0;
+  min-width: 72px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.back {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+}
+
+.field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--practice);
+}
+
+.field label,
+.field span {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  min-height: 36px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures > i {
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.figures > b,
+.figures > span {
+  white-space: nowrap;
+}
+
+/* A sentence in the figures' box (a withdrawal on its way) wraps; its figures stay whole. */
+.figures > .grow {
+  flex: 1 1 12em;
+  min-width: 0;
+  white-space: normal;
+}
+
+.dim {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.bad {
+  margin: 0;
+  color: var(--short);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.good {
+  margin: 0;
+  color: var(--practice);
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.address {
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: var(--well);
+  color: var(--text);
+  font-family: var(--font-mono, ui-monospace), ui-monospace, monospace;
+  font-size: var(--type-small);
+  word-break: break-all;
+}
+
+.go {
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--practice-top), var(--practice));
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.go:disabled {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-dim);
+  font-weight: 600;
+  cursor: default;
+}
+
+.pulse {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--practice);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+.action:focus-visible,
+.chip:focus-visible,
+.back:focus-visible,
+.link:focus-visible,
+.go:focus-visible {
+  outline: 2px solid var(--practice);
+  outline-offset: 2px;
+}
+
+/* «View only» in the ticket: a quiet mark, its reason behind «i». */
+.viewOnly {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+/* The ticket's buy, under the card: a wrapper that draws nothing. */
+.buy {
+  display: contents;
+}
+
+/*
+ * With the card above, the trading code's old balance line («Predictions balance … · Deposit USDC») would say the balance
+ * twice: it is that code's only `div` with the note class this ticket hands it.
+ */
+.oldLineGone div.note {
+  display: none;
+}
+
+/* Beside a balance figure, and under the ticket's sum: AGG runs on «Paper trading». */
+.amountLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.paperTag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.paperNote {
+  margin: 0;
+}
+
+/* «Add» and «Withdraw»: a sheet over the page, a bottom sheet on a phone. */
+.sheet {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #1a1530, #0b0a13);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 30px 80px -20px rgba(0, 0, 0, 0.95);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet::backdrop {
+  background: rgba(6, 5, 12, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.sheetBody > .panel {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sheetHead h2 {
+  margin: 0;
+  font-size: var(--type-base);
+  font-weight: 800;
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--practice);
+  outline-offset: 2px;
+}
+
+/* A smart wallet's other chain: the warning and the person's own word. */
+.warn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: rgba(255, 196, 92, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 92, 0.2);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.warn p {
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--practice);
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .sheetBody {
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}

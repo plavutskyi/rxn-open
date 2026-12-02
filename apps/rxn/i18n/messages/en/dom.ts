@@ -1,0 +1,255 @@
+/**
+ * The Scalp desk of trading ladders (`RXN_DOM`): one to four ladders the whole height, traded with the mouse — the left
+ * button buys and the right one sells, or a click in the Buy or the Sell column — and with the desk's keys; V held makes
+ * a click a stop, C held a take-profit or a stop-loss on the position. English, the source. `{market}` is a market's name
+ * as the header writes it («ETH-USD»); `{price}`, `{size}`, `{coin}` — a price, a size in coins and the coin as the
+ * ladder writes them; `{usd}` and `{cap}` — dollars; `{ms}` — milliseconds, a number; `{side}` — «buy» or «sell»;
+ * `{key}` — a key as printed («T», «5»); `{apps}` — names of other terminals, as they are.
+ */
+const dom = {
+  // A ladder for a screen reader: the market's.
+  label: '{market}: trading ladder',
+  // The columns over the rows; the tape's strip is the first.
+  cols: {
+    tape: 'Tape',
+    traded: 'Traded',
+    buy: 'Buy',
+    price: 'Price',
+    sell: 'Sell',
+    pnl: 'P&L',
+  },
+  pnlAbout: 'What closing your whole position at this price would make or lose, after the closing fee and the funding so far.',
+  tapeAbout: 'Each circle is a taker order at its price, its size the order’s worth. Click to hide the small ones.',
+  // The ladder's price step, picked among Hyperliquid's groupings; − and + go finer and coarser.
+  stepLabel: 'Price step of the ladder',
+  finer: 'Finer step',
+  coarser: 'Coarser step',
+  // The book's state and age, at the head.
+  liveAge: 'Live · {age}',
+  old: 'Old book · {age}',
+  waiting: 'Waiting for the book…',
+  ageMs: '{ms} ms',
+  ageS: '{s} s',
+  ageAbout: 'How old the best prices are, as of Hyperliquid’s last word on them: a top that stands still on a live connection is the same price, not an old one. Nothing is placed or moved from prices older than a second. Beside it, how old the depth is.',
+  noTop: 'No live prices',
+  depthAge: 'depth {age}',
+  depthAbout: 'How old the levels past the best price are. Every ladder’s depth is read every second or few; older than 8 s, its sizes stand quieter.',
+  // The time an order of the ladder took from the click to the answer: the last one, at the head and on its row.
+  speed: '{ms} ms',
+  speedAbout: 'From your click to Hyperliquid’s answer, for the last order you sent from this ladder.',
+  speedPaper: 'Demo orders stay on this page: there is no trip to time.',
+  going: 'Sending…',
+  // Under the rows: how the mouse trades, the spread and the way back to the price.
+  how: 'Click a column: limit · Shift+click: market · Right click: cancel · Drag yours: move',
+  howButton: 'Left: buy · Right: sell · Past the spread: market · Wheel: cancel · Drag yours: move',
+  howColumn: 'Click the Buy or the Sell column to place an order.',
+  spread: 'Spread {spread}',
+  centre: 'Back to the price',
+  priceAbove: 'Price above ↑',
+  priceBelow: 'Price below ↓',
+  // A cell for a screen reader: its side and price, the size resting there, what is the person's.
+  cell: '{side, select, buy {Buy} other {Sell}} at {price}',
+  cellBook: '{size} in the book',
+  cellMine: '{size} of yours: drag to move, the cross or Delete to cancel',
+  cellStop: 'a stop of yours for {size}',
+  stopTag: 'Stop',
+  cancelHere: 'Cancel your {side, select, buy {buy} other {sell}} orders at {price}',
+  // The rows where the position's prices stand: the word, and the tag on the price.
+  marks: {
+    entry: 'Entry',
+    liquidation: 'Liquidation',
+    tp: 'Take profit',
+    sl: 'Stop loss',
+  },
+  markTag: {
+    entry: 'E',
+    liquidation: 'L',
+    tp: 'TP',
+    sl: 'SL',
+  },
+  // The press under the pointer, before the click: what it places, then the ticket's own line of fee, liquidation and risk.
+  preview: {
+    limit: '{side, select, buy {Buy} other {Sell}} {size} {coin} at {price} · post-only · ≈ {usd}',
+    market: '{side, select, buy {Buy} other {Sell}} {size} {coin} at the market · ≈ {usd}',
+    stop: '{side, select, buy {Buy} other {Sell}} stop {size} {coin} at {price} · at the market once it fires · ≈ {usd}',
+    move: 'Move to {price}',
+    tp: 'Take profit at {price}',
+    sl: 'Stop loss at {price}',
+  },
+  // The button school's two buttons in short, and the size they place.
+  act: {
+    limit: '{side, select, buy {buy limit} other {sell limit}}',
+    market: '{side, select, buy {buy at market} other {sell at market}}',
+    stop: '{side, select, buy {buy stop} other {sell stop}}',
+  },
+  buttons: 'L: {left} · R: {right}',
+  sizeLine: '{size} {coin} ≈ {usd}',
+  // Why a press placed nothing: one sentence each.
+  refused: {
+    NO_BOOK: 'No live book: nothing is placed until it comes.',
+    STALE: 'The best prices are {age} old: nothing is placed from prices older than a second.',
+    CROSSES: '{side, select, buy {A buy} other {A sell}} there would take at once: Shift+click to {side, select, buy {buy} other {sell}} at the market.',
+    CROSSES_BUTTON: 'That would take at once.',
+    CROSSES_MOVE: 'There it would take or fire at once: let it go on its side of the price.',
+    NO_PRICE: 'No price on that side of the book.',
+    MINIMUM: 'Under Hyperliquid’s smallest order, $10, at this price: pick a larger volume.',
+    REPEAT: 'One click, one order: that order is already on its way.',
+    SAME: 'Let it go on another price to move it.',
+    NOTHING: 'Nothing of yours rests here.',
+    STOP_SIDE: '{side, select, buy {A buy stop waits above the best ask.} other {A sell stop waits below the best bid.}}',
+    CAP: 'Over your limit for one click, {cap}: pick a smaller volume or raise the limit in the settings.',
+    CAP_REVERSE: 'Reversing would open more than your limit for one click, {cap}: close, then click.',
+    BUDGET: 'Your address’s requests are down to the last few, kept for closing: trade a little to earn more.',
+    NO_POSITION: 'No position on this market for a take profit or a stop loss.',
+    AT_PRICE: 'That is the price itself: pick a row above or below it.',
+    PAST_LIQUIDATION: 'A stop there is past your liquidation: it would come too late.',
+    NO_MARKET: 'This market’s details are still loading: try again in a moment.',
+  },
+  // What a press did.
+  moved: 'Moved to {price}',
+  cancelled: 'Cancelled',
+  cancelledAll: 'Your orders here are cancelled',
+  closed: 'Position closed at the market',
+  reversed: 'Position reversed',
+  reversePlan: 'Close the {side, select, long {long} other {short}} of {size} {coin}, then open a {side, select, long {short} other {long}} of {size} {coin} at the market, ≈ {usd}',
+  reverseSteps: 'Two orders: the second goes only once your account reads flat.',
+  exitSet: {
+    tp: 'Take profit at {price}',
+    sl: 'Stop loss at {price}',
+  },
+  notSent: 'Not sent: {why}',
+  maybeSent: 'No answer yet: the order may have gone. Your orders and position are read again.',
+  notPlaced: 'Not placed: Hyperliquid did not take it in time and nothing rests. You can send it again.',
+  partFilled: 'Filled in part: {filled} {coin}',
+  ownPress: 'Yours: drag it to move it, the cross cancels it.',
+  ownStop: 'Your stop: to move it, cancel it with the cross and place it again.',
+  dropOutside: 'Let go off this ladder: nothing moved.',
+  notListed: 'RXN does not trade {market} yet: nothing was sent.',
+  run: {
+    closed: 'Position closed',
+    partClosed: 'Closed in part: {side, select, long {long} other {short}} {size} {coin} left',
+    notClosed: 'Not closed: the position is still open',
+    reversed: 'Reversed: {side, select, long {long} other {short}} {size} {coin}',
+    partReversed: 'Closed, and opened the other way in part: {side, select, long {long} other {short}} {size} {coin}',
+    closedOnly: 'Closed, but not opened the other way',
+    unknown: 'No clear answer yet: look at the position below',
+  },
+  // Without a hand that trades: why the ladder reads only; Demo's.
+  readOnly: 'Trading opens soon: the ladder shows the book only.',
+  paper: 'Demo: orders go to your paper account.',
+  // Trading not on in this browser (no wallet, or its key not approved): the ticket turns it on.
+  turnOn: 'Turn on trading',
+  turnOnAbout: 'Connect a wallet and turn trading on in the ticket: the ladders trade once it is on.',
+  turnOnFirst: 'Turn trading on first: «Turn on trading» above opens the ticket.',
+  // Clicks that trade, off on a device until the person turns them on.
+  clickOff: 'Clicks don’t trade on this device yet: turn on «Click trading» above.',
+  clickOnReview: 'Each order asks you to confirm until one-click is on in the ticket.',
+  click: {
+    label: 'Click trading on this device',
+    on: 'Click trading',
+    off: 'Click trading off',
+    about: 'Whether a click or a key on the ladders sends an order on this device. Off until you turn it on.',
+  },
+  // The position at the ladder's foot.
+  posSize: '{side, select, long {Long} other {Short}} {size}',
+  afterFees: 'after fees',
+  pointsFrom: '{n} ticks from entry',
+  pointsAbout: 'How far the price is from your entry, in the market’s ticks.',
+  noPosition: 'No position',
+  close: 'Close',
+  reverse: 'Reverse',
+  cancelAll: 'Cancel all',
+  guard: 'Guard',
+  guardAbout: 'The Guard: a stop before the liquidation, set on the position by itself, as in the ticket.',
+  // The five working volumes over each ladder.
+  volumesLabel: 'Working volume of each click',
+  volumeHint: 'Key {key} · double click to change',
+  volumeEdit: 'Volume {n}',
+  unitHint: 'Volumes in dollars or in coins of this market',
+  unitLabel: 'Volumes in {unit}',
+  // The desk's bar.
+  mouse: {
+    label: 'Mouse',
+    about: 'How the mouse trades on the ladders. Change it in the settings.',
+    button: {
+      short: 'L buy · R sell',
+      title: 'Button = side',
+      how: 'The left button buys, the right one sells. Before the spread a limit, past it at the market. As in {apps}.',
+    },
+    column: {
+      short: 'Columns',
+      title: 'Column = side',
+      how: 'A click in the Buy or the Sell column places a limit; Shift+click at the market; right click cancels. As in {apps}.',
+    },
+  },
+  budget: {
+    label: 'Requests',
+    about: 'What your address may still send to Hyperliquid: 10,000 to start and one more for each dollar traded. The last 200 are kept for closing.',
+  },
+  chart: 'Chart',
+  chartAbout: 'The chart beside the ladders: fold it away or bring it back.',
+  ticket: 'Ticket',
+  ticketAbout: 'The full ticket, for the orders the ladder does not place.',
+  // The ladders as windows of their own: a ladder of any market added, the ladders stood in a row again.
+  windows: {
+    add: '+ Ladder',
+    addAbout: 'A ladder of any market in a window of its own: drag it by its head, stick it to the others, stretch it, take it to another monitor.',
+    row: 'Row',
+    rowAbout: 'Stand the ladders in a row again, each the whole height, the chart at their right.',
+    already: '{market} already has its ladder: it is in front now',
+    full: 'The desk holds {n} ladders at most: close one to add another',
+    out: 'This window shows the book only: trade from the desk’s own window.',
+  },
+  settings: {
+    title: 'Desk settings',
+    close: 'Close',
+    confirmOn: 'Each order asks you to confirm. One-click is in the ticket.',
+    confirmOff: 'One-click is on: orders go without a confirmation.',
+    confirmPaper: 'Demo orders go without a confirmation.',
+    cap: 'Limit for one click, $',
+    capLabel: 'About the limit',
+    capAbout: 'A click or a key never sends an order worth more than this.',
+    density: 'Densities on {market}, $',
+    auto: 'auto',
+    densityLow: 'First threshold, dollars',
+    densityHigh: 'Second threshold, dollars',
+    densityLabel: 'About densities',
+    densityAbout: 'Rows worth at least the first threshold are marked, the second louder. Empty: from this market’s own book.',
+  },
+  chooser: {
+    title: 'How does your mouse trade?',
+    later: 'You can change both in the desk’s settings at any time.',
+    go: 'Start',
+  },
+  // The desk's keys: in its «Keys» and in the terminal's list.
+  keys: {
+    title: 'Keys',
+    desk: 'Scalp desk',
+    press: 'Press a key…',
+    held: '{key} + click',
+    change: 'Change the key for «{action}», now {key}',
+    refused: 'The browser keeps that one: pick a letter, a digit, + or −.',
+    defaults: 'Back to the defaults',
+    action: {
+      buyMarket: 'Buy at the market',
+      sellMarket: 'Sell at the market',
+      buyBest: 'Buy at the best bid',
+      sellBest: 'Sell at the best ask',
+      close: 'Close the position',
+      cancelAll: 'Cancel all orders',
+      centre: 'Back to the price',
+      reverse: 'Reverse the position',
+      stepUp: 'Coarser step',
+      stepDown: 'Finer step',
+      volume1: 'Volume 1',
+      volume2: 'Volume 2',
+      volume3: 'Volume 3',
+      volume4: 'Volume 4',
+      volume5: 'Volume 5',
+      holdStop: 'Stop order',
+      holdExit: 'Take profit or stop loss',
+    },
+  },
+};
+
+export default dom;

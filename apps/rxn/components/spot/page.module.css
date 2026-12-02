@@ -1,0 +1,111 @@
+/* rxn.gg/spot: the pairs as chips, then the ticket beside the pair's book and trades — on a phone, one column,
+   the ticket first. Tokens from app/globals.css. */
+
+.main {
+  padding-top: 28px;
+}
+
+.head {
+  margin-bottom: 18px;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pairs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.pair {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pair:hover {
+  color: var(--text);
+}
+
+.pair[aria-checked='true'] {
+  border-color: rgba(153, 69, 255, 0.46);
+  background: rgba(153, 69, 255, 0.15);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ticket,
+.market {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #110e20, #0b0a14);
+}
+
+/* The book and its trades take the height of a screen at most: the page around them stays a page. */
+.market {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: min(640px, 80vh);
+  padding: 0;
+  overflow: hidden;
+}
+
+.market > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.perp {
+  flex: none;
+  padding: 0 16px 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.perp:hover {
+  color: var(--text);
+}
+
+/* Under a finger a pair is a full 44 px (36 on a phone). */
+@media (pointer: coarse) {
+  .pair {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market {
+    height: 520px;
+  }
+}

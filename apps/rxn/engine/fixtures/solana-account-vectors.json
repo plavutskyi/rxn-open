@@ -1,0 +1,50 @@
+[
+  {
+    "seed": "a",
+    "solanaAddress": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+    "domain": "rxn.gg",
+    "version": 1,
+    "signature": "a1e45d86275f2f199ac62b0e1087e5419fab968b88f425e98d72c688253b93a6ffb9c3b07b5218ed52df98c930e527117ecaf61934610bd50490a17349288a04",
+    "address": "0x3db1ad94aae5b79f01278c6277b3bb40630efb97"
+  },
+  {
+    "seed": "a",
+    "solanaAddress": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+    "domain": "rxn-gg.com",
+    "version": 1,
+    "signature": "4e90091fdf0429fcae090b43d5933b2f96756670956cc1088d90dbe064aa7b3c68dee394eecbef469d2a7bcf54b2e05a930b929194ce4c33addb1e224690ce05",
+    "address": "0x5de5f4605cb9f5f5a9f447681e6c35487ba888ae"
+  },
+  {
+    "seed": "a",
+    "solanaAddress": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+    "domain": "rxn.gg",
+    "version": 2,
+    "signature": "3165387841bb7ae796990021036a7082ac2bc08d974947126035a471867f637cb5aeb74ce7cf1e0b4bde3f159b76fdd9484407d9718d509e970f80860735fa05",
+    "address": "0x77da1310924cbc8feb3fb8b72a135bf0a1d50bb5"
+  },
+  {
+    "seed": "b",
+    "solanaAddress": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
+    "domain": "rxn.gg",
+    "version": 1,
+    "signature": "75dccbed166d03c6772516dba3b45565fd8803dc856caa8abe8ddcaf843ea55172738a7fbe8125e4833224a854419920456c0db79859ae47857c811ac94d7802",
+    "address": "0x3ce6c5b1470aca1ab2bf85f7de13b570d575da8a"
+  },
+  {
+    "seed": "b",
+    "solanaAddress": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
+    "domain": "rxn-gg.com",
+    "version": 1,
+    "signature": "2eb161c84f94e979a8da378ba9200f7068971e774e8ec1a59f1bccbae928c3325c25f265c3f49cf611f9cff7b08b152489947542813a1fb7c8a8685138cb390d",
+    "address": "0x9060db72e2df2cc94881cb60f05b58ec5dd74369"
+  },
+  {
+    "seed": "b",
+    "solanaAddress": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
+    "domain": "rxn.gg",
+    "version": 2,
+    "signature": "f3acd7360c4ebc0160aa866acbd36739f98ae3f02ce22b2462dca21fca0f4bddcb5d7e364cee8c8e935b26bec877d078f75ce8b9199a5a3bc1d4217a44559702",
+    "address": "0x6147803ba3a04cdda5e2266aa03f438e5f3fce8f"
+  }
+]

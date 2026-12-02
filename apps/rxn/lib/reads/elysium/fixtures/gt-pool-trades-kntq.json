@@ -1,0 +1,183 @@
+{
+  "data": [
+    {
+      "id": "elysium_132000_0x0000000000000000000000000000000000000000000000000000000000000001_0_2026-11-10T07:00:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 132000,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "tx_from_address": "0xa11ce00000000000000000000000000000000001",
+        "block_timestamp": "2026-11-10T07:00:00Z",
+        "kind": "buy",
+        "volume_in_usd": "97820.0",
+        "from_token_address": "0x0000000000000000000000000000000000000000",
+        "to_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "from_token_amount": "2058.501684",
+        "to_token_amount": "2000",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "47.52",
+        "price_to_in_usd": "48.91"
+      }
+    },
+    {
+      "id": "elysium_138000_0x0000000000000000000000000000000000000000000000000000000000000002_1_2026-11-10T08:40:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 138000,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "tx_from_address": "0xa11ce00000000000000000000000000000000001",
+        "block_timestamp": "2026-11-10T08:40:00Z",
+        "kind": "sell",
+        "volume_in_usd": "49410.0",
+        "from_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "to_token_address": "0x0000000000000000000000000000000000000000",
+        "from_token_amount": "1000",
+        "to_token_amount": "1039.772727",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "48.91",
+        "price_to_in_usd": "47.52"
+      }
+    },
+    {
+      "id": "elysium_139200_0x0000000000000000000000000000000000000000000000000000000000000003_2_2026-11-10T09:00:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 139200,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "tx_from_address": "0xb0b0000000000000000000000000000000000002",
+        "block_timestamp": "2026-11-10T09:00:00Z",
+        "kind": "buy",
+        "volume_in_usd": "24455.0",
+        "from_token_address": "0x0000000000000000000000000000000000000000",
+        "to_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "from_token_amount": "514.625421",
+        "to_token_amount": "500",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "47.52",
+        "price_to_in_usd": "48.91"
+      }
+    },
+    {
+      "id": "elysium_141000_0x0000000000000000000000000000000000000000000000000000000000000004_3_2026-11-10T09:30:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 141000,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "tx_from_address": "0xc0ffee0000000000000000000000000000000003",
+        "block_timestamp": "2026-11-10T09:30:00Z",
+        "kind": "sell",
+        "volume_in_usd": "14690.1",
+        "from_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "to_token_address": "0x0000000000000000000000000000000000000000",
+        "from_token_amount": "300",
+        "to_token_amount": "309.135101",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "48.91",
+        "price_to_in_usd": "47.52"
+      }
+    },
+    {
+      "id": "elysium_144600_0x0000000000000000000000000000000000000000000000000000000000000005_4_2026-11-10T10:30:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 144600,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "tx_from_address": "0xa11ce00000000000000000000000000000000001",
+        "block_timestamp": "2026-11-10T10:30:00Z",
+        "kind": "sell",
+        "volume_in_usd": "24800.5",
+        "from_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "to_token_address": "0x0000000000000000000000000000000000000000",
+        "from_token_amount": "500",
+        "to_token_amount": "521.896044",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "48.91",
+        "price_to_in_usd": "47.52"
+      }
+    },
+    {
+      "id": "elysium_146400_0x0000000000000000000000000000000000000000000000000000000000000006_5_2026-11-10T11:00:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 146400,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "tx_from_address": "0xb0b0000000000000000000000000000000000002",
+        "block_timestamp": "2026-11-10T11:00:00Z",
+        "kind": "buy",
+        "volume_in_usd": "12227.5",
+        "from_token_address": "0x0000000000000000000000000000000000000000",
+        "to_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "from_token_amount": "257.31271",
+        "to_token_amount": "250",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "47.52",
+        "price_to_in_usd": "48.91"
+      }
+    },
+    {
+      "id": "elysium_148200_0x0000000000000000000000000000000000000000000000000000000000000007_6_2026-11-10T11:30:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 148200,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "tx_from_address": "0xc0ffee0000000000000000000000000000000003",
+        "block_timestamp": "2026-11-10T11:30:00Z",
+        "kind": "buy",
+        "volume_in_usd": "4889.0",
+        "from_token_address": "0x0000000000000000000000000000000000000000",
+        "to_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "from_token_amount": "102.882997",
+        "to_token_amount": "100",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "47.52",
+        "price_to_in_usd": "48.91"
+      }
+    },
+    {
+      "id": "elysium_149400_0x0000000000000000000000000000000000000000000000000000000000000008_7_2026-11-10T11:50:00Z",
+      "type": "trade",
+      "attributes": {
+        "block_number": 149400,
+        "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000008",
+        "tx_from_address": "0xc0ffee0000000000000000000000000000000003",
+        "block_timestamp": "2026-11-10T11:50:00Z",
+        "kind": "sell",
+        "volume_in_usd": "4870.0",
+        "from_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "to_token_address": "0x0000000000000000000000000000000000000000",
+        "from_token_amount": "100",
+        "to_token_amount": "102.483165",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "1.0",
+        "price_from_in_usd": "48.91",
+        "price_to_in_usd": "47.52"
+      }
+    },
+    {
+      "id": "hyperevm_1_0xdead_0_x",
+      "type": "trade",
+      "attributes": {
+        "kind": "buy"
+      }
+    },
+    {
+      "id": "elysium_1_0xbeef_9_x",
+      "type": "trade",
+      "attributes": {
+        "kind": "buy",
+        "tx_from_address": null,
+        "to_token_address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "to_token_amount": "1",
+        "volume_in_usd": "48.9",
+        "block_timestamp": "2026-11-10T11:00:00Z"
+      }
+    }
+  ]
+}

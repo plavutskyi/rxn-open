@@ -1,0 +1,66 @@
+[package]
+name = "rxn-desktop"
+version = "0.2.0"
+description = "RXN — the scalping desk on the desktop: rxn.gg/trade in a window of its own."
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[lib]
+name = "rxn_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+# `tray-icon`: the bots go on with the terminal closed, RXN in the tray; Cargo.lock already holds its crate.
+tauri = { version = "=2.12.5", features = ["tray-icon"] }
+tauri-plugin-window-state = "=2.5.0"
+tauri-plugin-notification = "=2.8.0"
+tauri-plugin-single-instance = { version = "=2.5.5", features = ["deep-link"] }
+tauri-plugin-deep-link = "=2.6.3"
+getrandom = "=0.3.4"
+tauri-plugin-opener = "=2.7.2"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+url = "=2.5.8"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "socks"] }
+tokio = { version = "=1.54.1", features = ["macros", "net", "io-util", "sync", "time", "rt"] }
+tokio-tungstenite = { version = "=0.30.0", features = ["rustls-tls-native-roots"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["sink"] }
+base64 = "=0.23.1"
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "=0.8.5"
+keyring-core = { version = "=1.0.1", optional = true }
+tauri-plugin-updater = { version = "=2.14.1", optional = true }
+tauri-plugin-dialog = { version = "=2.8.4", optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = { version = "=1.1.0", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "=1.0.2", optional = true, features = ["keychain"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "=1.0.1", optional = true, features = ["rt-tokio-crypto-rust"] }
+
+[features]
+# The key's record lives in the system's store in every desktop build; `--no-default-features` builds without it.
+default = ["os-vault"]
+# Tauri's updater with a question before it installs — on once the installers are signed (owner).
+updater = ["dep:tauri-plugin-updater", "dep:tauri-plugin-dialog"]
+# The RXN key's sealed record in Windows Credential Manager / macOS Keychain; with no store on the system the page
+# keeps it in its web storage, as in a browser.
+os-vault = ["dep:keyring-core", "dep:windows-native-keyring-store", "dep:apple-native-keyring-store", "dep:zbus-secret-service-keyring-store"]
+# The bots with the terminal closed, built for a site with `RXN_BOTS_AWAY`: a hidden window keeps its clock on
+# Windows (`BROWSER_ARGS`). `RXN_BOTS_AWAY=on` when it is built does the same. Off, a hidden window is slowed as before.
+bots-away = []
+
+# Small installers: one codegen unit, link-time optimisation, size first, symbols stripped.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

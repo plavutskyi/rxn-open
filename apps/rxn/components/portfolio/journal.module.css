@@ -1,0 +1,370 @@
+/* The trader journal and the week's mirror: numbers in a row, the trend as three small arrows, the details of
+   an entry behind its row, the person's own line under it. Tokens from app/globals.css; the list's frame is the
+   receipts' (receipt.module.css). */
+
+/* ---------- The week's mirror ---------- */
+
+.mirror {
+  margin-top: 16px;
+  padding: 18px 22px 20px;
+}
+.mirrorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 20px;
+  margin-bottom: 14px;
+}
+.mirrorTitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mirrorSum {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mirrorSum b {
+  color: var(--text);
+  font-weight: 600;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+}
+.cells div {
+  min-width: 0;
+}
+.cells dt {
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.cells dd {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.cells dd small {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rest {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.rest span + span::before {
+  content: '·';
+  margin: 0 8px;
+  color: var(--text-faint);
+}
+.none {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.aboutLine {
+  display: block;
+}
+.aboutLine + .aboutLine {
+  margin-top: 6px;
+}
+.wait {
+  height: 52px !important;
+  margin: 0 !important;
+}
+
+/* ---------- A row of the journal ---------- */
+
+/* Doubled: the receipts' row (.summary) says three columns with the same weight, and its sheet may come later. */
+.row.row {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+.lights {
+  display: inline-flex;
+  gap: 6px;
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+.light {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--text-faint);
+}
+.light b {
+  font-size: 13px;
+  font-weight: 700;
+}
+.up {
+  color: var(--long);
+}
+.down {
+  color: var(--short);
+}
+.flat {
+  color: var(--text-dim);
+}
+.net {
+  /* One line, «before funding» to the left of the number: a row with it is as tall as any other. Wide enough for it in
+     every language, so the lights stand in one column whether a row has it or not. */
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 200px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.unfunded {
+  order: -1;
+  color: var(--amber);
+  font-size: var(--type-caption);
+  font-weight: 400;
+}
+.openWord {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.noteLine {
+  margin: -4px 4px 10px 15px;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- An entry, opened ---------- */
+
+.card {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  padding: 2px 4px 16px 15px;
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+.facts dt {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.facts dd span + span {
+  margin-left: 8px;
+}
+/* The plan is the longest fact: two columns wide, and it wraps on a phone rather than run off the card. */
+.facts .planFact {
+  grid-column: span 2;
+}
+.facts .planFact dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+.warn {
+  background: rgba(255, 178, 63, 0.12);
+  color: var(--amber);
+}
+.label {
+  margin: 0 0 4px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+.news {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news a {
+  color: var(--text);
+  text-decoration: none;
+}
+.news a:hover,
+.news a:focus-visible {
+  text-decoration: underline;
+}
+.source {
+  display: block;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+.source a {
+  color: var(--text-dim);
+}
+/* A source off the list is its name alone: the same place, no link. */
+.source > * + *::before {
+  content: '·';
+  display: inline-block;
+  margin: 0 6px;
+  color: var(--text-faint);
+}
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+}
+.mine {
+  margin: 0;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.textBtn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+.textBtn:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+.textBtn:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.input {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.foot {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+/* The mirror's foot: what it could not count, each said once on its own line. */
+.gap {
+  display: grid;
+  gap: 2px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+/* Results before funding: said where the results are, before them. */
+.alert {
+  margin: 0 4px 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 178, 63, 0.1);
+  color: var(--amber);
+  font-size: var(--type-caption);
+}
+.skeleton {
+  height: 44px;
+  margin: 0 4px;
+}
+
+@media (max-width: 760px) {
+  .mirror {
+    padding: 16px;
+  }
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cells dd {
+    font-size: 18px;
+  }
+  .cells dd small {
+    display: block;
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+  .mirrorSum {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  /* The time under the market, the lights and the result at the right; «before funding» on the time's line, under
+     the result — every row the same two lines, with it or without. */
+  .row.row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 2px;
+  }
+  .row .rowWhen {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .net {
+    display: contents;
+  }
+  .netValue,
+  .net > .openWord {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 78px;
+    text-align: right;
+  }
+  .unfunded {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .card {
+    padding-left: 4px;
+  }
+  .noteLine {
+    margin-left: 4px;
+  }
+}

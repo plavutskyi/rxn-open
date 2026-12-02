@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Thông báo',
+  lead: 'Chọn điều gì đến với bạn, và ở đâu.',
+  close: 'Đóng',
+  channels: { terminal: 'Terminal', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Khi RXN đang mở', push: 'Khi RXN đã đóng, trên thiết bị này', telegram: 'Trong bot RXN, ở bất kỳ đâu' },
+  kinds: {
+    price: 'Cảnh báo giá',
+    liquidation: 'Rủi ro thanh lý',
+    fills: 'Lệnh đã khớp',
+    funding: 'Phí funding bất lợi',
+    news: 'Tin tức thị trường của bạn',
+    bots: 'Bot và Agent',
+  },
+  hints: {
+    price: 'Mức giá bạn đặt bằng chuông',
+    liquidation: 'Gần thanh lý, Guard đã kích hoạt',
+    fills: 'Lệnh của bạn đã khớp',
+    funding: 'Vị thế của bạn đang trả phí cao',
+    news: 'BCTC, CPI, Fed — về tài sản bạn nắm giữ',
+    bots: 'Lệnh khớp của chúng, grid đã dừng',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} không gửi mục này',
+  more: 'Tất cả thông báo',
+  less: 'Thu gọn',
+  moreOn: 'Tất cả thông báo · đang bật thêm: {count}',
+  telegram: {
+    connect: 'Kết nối Telegram',
+    busy: 'Xác nhận trong ví của bạn…',
+    open: 'Mở Telegram',
+    waiting: 'Nhấn «Bắt đầu» trong chat để hoàn tất.',
+    linked: 'Đã kết nối Telegram · {address}',
+    gets: 'Gửi vào chat: {list}',
+    getsNone: 'Chat không nhận gì.',
+    noAccount: 'Hãy kết nối ví trước: chat theo dõi tài khoản của ví đó.',
+    expired: 'Liên kết đã hết hạn. Hãy kết nối lại.',
+    signs: 'Có ví: một chữ ký, không giao dịch, không phí. Không có ví: chỉ cảnh báo.',
+    unlink: 'Ngắt kết nối Telegram',
+    unlinkAsk: 'Chat sẽ không nhận gì nữa. Ngắt kết nối?',
+    unlinkYes: 'Ngắt kết nối',
+    unlinkNo: 'Giữ',
+    unlinked: 'Đã ngắt kết nối Telegram.',
+    unlinkStop: 'Đã kết nối không dùng ví nên chỉ chat mới tự ngắt được: gửi /stop trong chat. Quên chat này trên trang này?',
+    forget: 'Quên ở đây',
+    forgot: 'Đã quên trên trang này. Chat vẫn nhận thông báo cho đến khi bạn gửi /stop trong đó.',
+    readOnly: 'Đã kết nối không dùng ví: đổi các mục này trong chat, hoặc kết nối lại bằng ví.',
+    withWallet: 'Kết nối lại bằng ví',
+    apply: 'Trong chat: «Bắt đầu», rồi «Áp dụng».',
+  },
+  bell: 'Thông báo và Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

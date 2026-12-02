@@ -1,0 +1,28 @@
+/* rxn.gg/bridge's top: single-action card stays at natural --page-action width; wide mode fills --page-field. */
+.head {
+  width: min(var(--page-action, 520px), 100%);
+  margin: 0 auto 18px;
+}
+.head h1 {
+  font-size: 30px;
+}
+/* «Move money»: the title and the form's tools on one row, aligned with the page field. */
+.head.wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.head.wide h1 {
+  margin: 0;
+  min-width: 0;
+}
+.tools {
+  flex: none;
+}
+@media (max-width: 560px) {
+  .head.wide h1 {
+    font-size: 24px;
+  }
+}

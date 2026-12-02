@@ -1,0 +1,74 @@
+[
+ {
+  "id": "bitcoin",
+  "symbol": "btc",
+  "name": "Bitcoin",
+  "current_price": 75940,
+  "market_cap": 1527084131601,
+  "circulating_supply": 20109081
+ },
+ {
+  "id": "ethereum",
+  "symbol": "eth",
+  "name": "Ethereum",
+  "current_price": 2244.71,
+  "market_cap": 274298820949,
+  "circulating_supply": 122197894.00927158
+ },
+ {
+  "id": "solana",
+  "symbol": "sol",
+  "name": "Solana",
+  "current_price": 89.93,
+  "market_cap": 53145433376,
+  "circulating_supply": 590982547.7962854
+ },
+ {
+  "id": "zcash",
+  "symbol": "zec",
+  "name": "Zcash",
+  "current_price": 1295.15,
+  "market_cap": 22054414682,
+  "circulating_supply": 17028455.13298581
+ },
+ {
+  "id": "hyperliquid",
+  "symbol": "hype",
+  "name": "Hyperliquid",
+  "current_price": 78.25,
+  "market_cap": 18734173212,
+  "circulating_supply": 239406814.37414145
+ },
+ {
+  "id": "dogecoin",
+  "symbol": "doge",
+  "name": "Dogecoin",
+  "current_price": 0.07185,
+  "market_cap": 11255213017,
+  "circulating_supply": 156647942860.16907
+ },
+ {
+  "id": "pepe",
+  "symbol": "pepe",
+  "name": "Pepe",
+  "current_price": 0.00000492,
+  "market_cap": 2070638241,
+  "circulating_supply": 420690000000000
+ },
+ {
+  "id": "official-trump",
+  "symbol": "trump",
+  "name": "Official Trump",
+  "current_price": 1.18,
+  "market_cap": 333220238,
+  "circulating_supply": 281867935.671502
+ },
+ {
+  "id": "neiro-3",
+  "symbol": "neiro",
+  "name": "Neiro",
+  "current_price": 0.00006018,
+  "market_cap": 25317260,
+  "circulating_supply": 420690000000
+ }
+]

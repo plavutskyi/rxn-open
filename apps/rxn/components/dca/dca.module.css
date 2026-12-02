@@ -1,0 +1,86 @@
+/* The new DCA's own marks over the grid screen's look (`../grid/new-grid.module.css`): its cap, stop line, dips and buys. */
+
+.capLine {
+  stroke: #b07aff;
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+.stopLine {
+  stroke: var(--short);
+  stroke-width: 1.6;
+}
+.dipLine {
+  stroke: rgba(20, 241, 149, 0.4);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.buyDot {
+  fill: var(--long);
+  stroke: #0b0916;
+  stroke-width: 1.5;
+}
+.tagCap rect {
+  fill: #7c3aed;
+}
+.tagCap text {
+  fill: #fff;
+}
+.tagStop rect {
+  fill: var(--short);
+}
+.tagStop text {
+  fill: #fff;
+}
+
+/* The legend's marks. */
+.lgCap {
+  border-top-style: dashed !important;
+  border-color: #b07aff;
+}
+.lgStop {
+  border-color: var(--short);
+}
+.lgDip {
+  border-top-style: dotted !important;
+  border-color: var(--long);
+}
+.lgBuy {
+  width: 9px !important;
+  height: 9px !important;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--long);
+}
+
+/* The period chips: five, on one row. */
+.every {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.every button {
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 2px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.every button[aria-checked='true'] {
+  border-color: rgba(153, 69, 255, 0.7);
+  background: rgba(153, 69, 255, 0.14);
+  color: var(--text);
+}
+
+/* The test beside each ready DCA: its result, then buying it all at once. */
+.hold {
+  color: var(--text-dim);
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rxn.gg/schemas/skill.schema.json",
+  "title": "RXN skill",
+  "description": "An agent’s skill on RXN: a versioned file of rules an agent takes through RXN’s MCP and is checked against afterwards, from public fills. It does nothing by itself. Its hash is SHA-256 over its canonical JSON (keys sorted, no spaces); the first 4 bytes of the hash are the mark the agent’s orders carry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "version",
+    "previous",
+    "author",
+    "markets",
+    "rules",
+    "limits"
+  ],
+  "properties": {
+    "format": {
+      "const": "rxn-skill/1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,39}$",
+      "description": "The skill’s name: 3–40 of a–z, 0–9 and hyphens."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999,
+      "description": "A new version starts its passport row from nothing; the old one stays."
+    },
+    "previous": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^0x[0-9a-f]{64}$",
+      "description": "The hash of the version before; null only at version 1."
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^(rxn|0x[0-9a-f]{40})$",
+      "description": "«rxn», or the author’s wallet in lower case."
+    },
+    "markets": {
+      "oneOf": [
+        {
+          "const": "*",
+          "description": "Any perp."
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,23}(:[A-Za-z0-9][A-Za-z0-9._-]{0,23})?$"
+          },
+          "description": "Hyperliquid’s names: BTC, xyz:TSLA."
+        }
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 200
+      },
+      "description": "Plain lines: no link, no handle, no promise of profit."
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxLeverage",
+        "stopRequired"
+      ],
+      "properties": {
+        "maxLeverage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "stopRequired": {
+          "const": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "previous": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

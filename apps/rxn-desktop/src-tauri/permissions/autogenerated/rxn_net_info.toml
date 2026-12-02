@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-net-info"
+description = "Enables the rxn_net_info command without any pre-configured scope."
+commands.allow = ["rxn_net_info"]
+
+[[permission]]
+identifier = "deny-rxn-net-info"
+description = "Denies the rxn_net_info command without any pre-configured scope."
+commands.deny = ["rxn_net_info"]

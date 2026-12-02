@@ -1,0 +1,189 @@
+{
+  "note": "10–11.11.2026. NOT recorded on Elysium: api.relay.link, docs.relay.link, docs.0x.org, elysium.kinetiq.xyz and a node of Elysium were not reached when this was written. `chain` is Relay's live 4.11 /chains entry for HyperEVM (fixtures/relay-chains.json) re-addressed to chain 99901: its routers, approval proxies and depository are Relay's pins as the check holds them, not read on Elysium; no RPC and no explorer are written. `usdc` is Elysium's canonical USDC as Kinetiq's «Contract addresses» names it (`kinetiq`), written the way Relay writes an address; whether Relay's own list names that address is the live check's to say. The routes the tests check are Relay's live 4.11 answers on Base, Arbitrum, HyperEVM and HyperCore moved onto 99901 the same way (fixtures/elysium-routes.mjs). `registry.settlers` are placeholders standing for 0x's change on Elysium (0xB276… → 0x8717…), not the real addresses: the server reads them from 0x's registry. `zeroEx` is 0x's own chain_config.json entry for Elysium, read live 10.11.2026 and again 11.11.2026 (the same sha256). `chainRegistry` is the chain registry's own entry for 99901, read live 11.11.2026. `kinetiq` is what Kinetiq's own pages say, read 11.11.2026 through a web search of kinetiq.xyz — the pages themselves were not opened; each address passes its EIP-55 checksum, and WHYPE is 0x's `wnative` byte for byte.",
+  "usdc": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+  "chain": {
+    "id": 99901,
+    "name": "elysium",
+    "displayName": "Elysium",
+    "httpRpcUrl": "",
+    "wsRpcUrl": "",
+    "explorerUrl": "",
+    "explorerName": "",
+    "depositEnabled": true,
+    "depositAddressEnabled": true,
+    "tokenSupport": "All",
+    "disabled": false,
+    "partialDisableLimit": 0,
+    "blockProductionLagging": false,
+    "currency": {
+      "id": "hype",
+      "symbol": "HYPE",
+      "name": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000",
+      "decimals": 18,
+      "supportsBridging": true
+    },
+    "withdrawalFee": 25,
+    "depositFee": 0,
+    "surgeEnabled": false,
+    "iconUrl": "",
+    "contracts": {
+      "multicall3": "0xca11bde05977b3631167028862be2a173976ca11",
+      "multicaller": "0x6355d84b39b9a2c49a94a079ec66694612994080",
+      "onlyOwnerMulticaller": "0xad330c234598452891f64701f3c01a2682bde6dd",
+      "relayReceiver": "0xd71e5c1d217d12855b37fe60299273aad91d6cec",
+      "erc20Router": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+      "approvalProxy": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+      "v3": {
+        "erc20Router": "0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f",
+        "approvalProxy": "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be"
+      },
+      "v3.2": {
+        "erc20Router": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+        "approvalProxy": "0x5567954cd026cebfe486062cb75848e0f1c12e58"
+      }
+    },
+    "vmType": "evm",
+    "baseChainId": 999,
+    "solverAddresses": [
+      "0xf70da97812cb96acdf810712aa562db8dfa3dbef"
+    ],
+    "tags": [],
+    "protocol": {
+      "v2": {
+        "chainId": "elysium",
+        "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31"
+      }
+    },
+    "featuredTokens": [
+      {
+        "id": "hype",
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "address": "0x0000000000000000000000000000000000000000",
+        "decimals": 18,
+        "supportsBridging": true
+      },
+      {
+        "id": "usdc",
+        "symbol": "USDC",
+        "name": "USDC",
+        "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+        "decimals": 6,
+        "supportsBridging": true
+      }
+    ],
+    "erc20Currencies": [
+      {
+        "id": "usdc",
+        "symbol": "USDC",
+        "name": "USDC",
+        "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+        "decimals": 6,
+        "supportsBridging": true
+      }
+    ],
+    "solverCurrencies": [
+      {
+        "id": "usdc",
+        "symbol": "USDC",
+        "name": "USDC",
+        "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+        "decimals": 6,
+        "supportsBridging": true
+      },
+      {
+        "id": "hype",
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "address": "0x0000000000000000000000000000000000000000",
+        "decimals": 18,
+        "supportsBridging": true
+      }
+    ]
+  },
+  "registry": {
+    "settlers": {
+      "before": "0xb276000000000000000000000000000000099901",
+      "now": "0x8717000000000000000000000000000000099901"
+    }
+  },
+  "zeroEx": {
+    "source": "https://raw.githubusercontent.com/0xProject/0x-settler/master/chain_config.json",
+    "read": "2026-11-11",
+    "sha256": "a2c4f8ec4c4e7bf5127b09bd59611a29db8a005b6ef78d476c55c684d4f2acdb",
+    "elysium": {
+      "chainId": 99901,
+      "displayName": "Elysium",
+      "hardfork": {
+        "shanghai": true,
+        "cancun": true,
+        "osaka": true,
+        "amsterdam": false,
+        "eraVm": false
+      },
+      "wnative": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+      "deployment": {
+        "deployer": "0x00000000000004533Fe15556B1E086BB1A72cEae",
+        "allowanceHolder": "0x0000000000001fF3684f28c67538d4D072C22734",
+        "forwardingMultiCall": "0x00000000000000CF9E3c5A26621af382fA17f24f",
+        "crossChainFactory": null
+      }
+    }
+  },
+  "chainRegistry": {
+    "source": "https://raw.githubusercontent.com/ethereum-lists/chains/master/_data/chains/eip155-99901.json",
+    "read": "2026-11-11",
+    "sha256": "3eac2c54a083688ceb9c18992422a267010fac06a4655a02aeba6e89822901d8",
+    "entry": {
+      "name": "Elysium",
+      "chain": "Elysium",
+      "rpc": [
+        "https://rpc.elysium.kinetiq.xyz"
+      ],
+      "features": [
+        {
+          "name": "EIP155"
+        },
+        {
+          "name": "EIP1559"
+        }
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "HYPE",
+        "symbol": "HYPE",
+        "decimals": 18
+      },
+      "infoURL": "https://elysium.kinetiq.xyz",
+      "shortName": "elysium",
+      "chainId": 99901,
+      "networkId": 99901,
+      "icon": "elysium-kinetiq",
+      "explorers": [
+        {
+          "name": "Elysium Explorer",
+          "url": "https://elysium.kinetiq.xyz",
+          "standard": "EIP3091"
+        }
+      ]
+    }
+  },
+  "kinetiq": {
+    "read": "2026-11-11",
+    "how": "a web search of kinetiq.xyz and elysium.kinetiq.xyz; the pages themselves were not opened",
+    "contracts": {
+      "source": "https://elysium.kinetiq.xyz/docs/contract-addresses",
+      "usdc": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+      "whype": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81"
+    },
+    "exit": {
+      "source": "https://kinetiq.xyz/docs/elysium-technical-overview",
+      "words": "standard optimistic withdrawals with a challenge period of about 5.5 days",
+      "days": 5.5
+    },
+    "bridging": {
+      "source": "https://elysium.kinetiq.xyz/docs/token-bridging-on-elysium"
+    }
+  }
+}

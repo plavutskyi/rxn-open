@@ -1,0 +1,242 @@
+{
+  "data": [
+    {
+      "id": "elysium_0xaaaa00000000000000000000000000000000000000000000000000000000aaaa",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "48.91",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "47.52",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0xaaaa00000000000000000000000000000000000000000000000000000000aaaa",
+        "name": "KNTQ / HYPE",
+        "pool_created_at": "2026-11-09T14:02:11Z",
+        "fdv_usd": "1405000000",
+        "market_cap_usd": "1390000000",
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "0.41"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 1840,
+            "sells": 1702,
+            "buyers": 1104,
+            "sellers": 1022
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "1104222.9"
+        },
+        "reserve_in_usd": "5203311.2",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0x0000000000000000000000000000000000000000",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "uniswap-v4-elysium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "elysium_0xbbbb00000000000000000000000000000000bbbb",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "48.95",
+        "base_token_price_native_currency": "1.0",
+        "quote_token_price_usd": "1.0",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "1.0",
+        "quote_token_price_base_token": "1.0",
+        "address": "0xbbbb00000000000000000000000000000000bbbb",
+        "name": "KNTQ / USDC 0.05%",
+        "pool_created_at": "2026-11-09T16:40:00Z",
+        "fdv_usd": "1406000000",
+        "market_cap_usd": "1391000000",
+        "price_change_percentage": {
+          "m5": "0.1",
+          "m15": "0.2",
+          "m30": "0.3",
+          "h1": "1.2",
+          "h6": "3.4",
+          "h24": "0.38"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 2,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "m30": {
+            "buys": 3,
+            "sells": 1,
+            "buyers": 2,
+            "sellers": 1
+          },
+          "h1": {
+            "buys": 5,
+            "sells": 2,
+            "buyers": 3,
+            "sellers": 2
+          },
+          "h6": {
+            "buys": 12,
+            "sells": 5,
+            "buyers": 8,
+            "sellers": 3
+          },
+          "h24": {
+            "buys": 610,
+            "sells": 588,
+            "buyers": 366,
+            "sellers": 353
+          }
+        },
+        "volume_usd": {
+          "m5": "10",
+          "m15": "20",
+          "m30": "30",
+          "h1": "40",
+          "h6": "200",
+          "h24": "310990.1"
+        },
+        "reserve_in_usd": "802114.7",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "elysium_0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "elysium-swap",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "elysium_0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "type": "token",
+      "attributes": {
+        "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "name": "Kinetiq Governance Token",
+        "symbol": "KNTQ",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0x0000000000000000000000000000000000000000",
+      "type": "token",
+      "attributes": {
+        "address": "0x0000000000000000000000000000000000000000",
+        "name": "HYPE",
+        "symbol": "HYPE",
+        "image_url": "missing.png",
+        "coingecko_coin_id": "hyperliquid",
+        "decimals": 18
+      }
+    },
+    {
+      "id": "elysium_0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+      "type": "token",
+      "attributes": {
+        "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "image_url": "missing.png",
+        "coingecko_coin_id": null,
+        "decimals": 6
+      }
+    },
+    {
+      "id": "elysium-swap",
+      "type": "dex",
+      "attributes": {
+        "name": "Elysium Swap"
+      }
+    },
+    {
+      "id": "uniswap-v4-elysium",
+      "type": "dex",
+      "attributes": {
+        "name": "Uniswap V4 (Elysium)"
+      }
+    }
+  ]
+}

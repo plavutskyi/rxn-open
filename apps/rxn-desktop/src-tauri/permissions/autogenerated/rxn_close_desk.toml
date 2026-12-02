@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-close-desk"
+description = "Enables the rxn_close_desk command without any pre-configured scope."
+commands.allow = ["rxn_close_desk"]
+
+[[permission]]
+identifier = "deny-rxn-close-desk"
+description = "Denies the rxn_close_desk command without any pre-configured scope."
+commands.deny = ["rxn_close_desk"]

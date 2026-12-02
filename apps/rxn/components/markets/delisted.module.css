@@ -1,0 +1,8 @@
+/* A ticket's place for a market its venue delisted: one quiet line where the form stood. */
+.delisted {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}

@@ -1,0 +1,118 @@
+{
+ "made": "2026-11-01 with @solana/web3.js 1.98.4 (VersionedTransaction.serialize of TransactionMessage.compileToV0Message) on Relay quotes from api.relay.link and lookup tables from mainnet-beta",
+ "cases": {
+  "r_solusdc.json": {
+   "payer": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "instructions": [
+    {
+     "keys": [
+      {
+       "pubkey": "Dodg2HifwU8rmaVVyMyUZDGTRbqAJTyVYxXPwcbNpBKc",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+       "isSigner": true,
+       "isWritable": true
+      },
+      {
+       "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "FGETo8T8wMcN2wCjav8VK6eh3dLk63evNDPxzLSJra8B",
+       "isSigner": false,
+       "isWritable": true
+      },
+      {
+       "pubkey": "4nvJ5zWdVspxJiNZzB127U6amPH98SFFkBx2JZrAduia",
+       "isSigner": false,
+       "isWritable": true
+      },
+      {
+       "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "11111111111111111111111111111111",
+       "isSigner": false,
+       "isWritable": false
+      }
+     ],
+     "programId": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+     "data": "0b9c60da27a3b413002d310100000000af6eea985a1218e50b0ba0db1f193827d525a53bde3bbe358428b61d1e91af41"
+    }
+   ],
+   "lookupTables": [
+    {
+     "key": "Hm9fUgcn7qwDaiNTFiGh6pNtVATgnaRcmK6Bbx6EMZfP",
+     "data": "AQAAAP//////////kGoUGAAAAAAZAUZBmkocMZxdYhY41mcK5e0b28hjahZq48O7Y6k2uTd3AAB5Jok3js1R2AQG6wyqO2J5W+sQtsXclrwuDfA8v+4av74+bShdLuljNRtt7rCh6WyIFDXM1FCyZF8kzCeWC+5HZpY7N+WB3BSg9XPu7ejlSiV9g9CCxUqyCMv/0dwqcMpOWFbGEZBy5VYpprmOZtPk1QWvAOuFuSwroW/KLztPZLf6K3eHRbE0zOLZykatQ5V+5eiGSPTViHw/bADWsPg3xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWHOAQ5gr+2yJxe9YxkvVBRaP5ZaM7uC0scCnrLOHiCCZDhWdSNEKBusX4l9AgnRQYhcIZp8XvrOY9r78MIkIa0LPXWMdf10wOpIdvNVl/dw/ceHMuurmfGxayQ9epLC0DjRwkvLLPL3h5Go5j0uUovk6SOUSQCvbYgm8AY+kdFRXwXoSsB3SBkF6AlB9oyrASH5Fx8F2qs54vrrlOsVPQSRhjO7WunpTrCT4W6k/JqAD/G8Neg9C4olOJDqId9EgTruCm72tiMVPCyd7BfTdD1svgNfx89kPpQRGMfDqP9yLViizbdF+xdU2TiHkW764JYvd8ny0ia3XPsMtJazsb4oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqYyXJY9OJInxuz0QKRSODYMLWhOZ2v8QhASOe9jb6fhZBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI2140oU4rxzSGkO4fWvXe7WVThAo22quGCwUGBzvcA8EAbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8MqfUu3foflPQUlgmg468Xhbx2y3eKChCBDV5S8+z9XIF6ErAd0gZBegJQfaMqwEh+RcfBdqrOeL665TrFT0EkbXjShTivHNIaQ7h9a9d7tZVOECjbaq4YLBQYHO9wDwQBHnVW/IxwG7udMVuzmgVB/2xst6j9I5RArHNola8E48Gm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAfFAxFLkW5/hugDrMDE0VpDCMtnR5HaqMlKGEiAjPJg6N1orFpMM1rOJAQV4ZXrDy5L1YK9cUSY2/6VMChEwblRszUHpEuro6mTgJSoUNf4Bu3YqoS7N5Qs8xnYTcQGy+KDJXQPX5L1tbg732s/naz111k/VfGrKDmA8DlPrWEd6"
+    }
+   ],
+   "recentBlockhash": "CsQUkbKEoXFDqVB1CGkSZuD2gv9AsytUduq2TQD5zu3z",
+   "web3": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQABA36MCIdgv94d3c8ywX8gm4JC7lKq8TH6zYjQ6ixtCwby0+qM9aysqM0FIHUSF1xDzvVKXdme3iCha1UlNzjzl9x5Jok3js1R2AQG6wyqO2J5W+sQtsXclrwuDfA8v+4av7BaJNK7kMfoBf1QmX8DTkzjlvAAOXsbARnWtfy/zlhlAQIKBAAABQYBAwcICTALnGDaJ6O0EwAtMQEAAAAAr27qmFoSGOULC6DbHxk4J9UlpTveO741hCi2HR6Rr0EB+QpXl9KdVthNAcDQuuP5xYxGl07rlcoOT9Un+uH/7wIBBwYBAgUPEA4="
+  },
+  "r_solsol.json": {
+   "payer": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+   "instructions": [
+    {
+     "keys": [
+      {
+       "pubkey": "Dodg2HifwU8rmaVVyMyUZDGTRbqAJTyVYxXPwcbNpBKc",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+       "isSigner": true,
+       "isWritable": true
+      },
+      {
+       "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+       "isSigner": false,
+       "isWritable": false
+      },
+      {
+       "pubkey": "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+       "isSigner": false,
+       "isWritable": true
+      },
+      {
+       "pubkey": "11111111111111111111111111111111",
+       "isSigner": false,
+       "isWritable": false
+      }
+     ],
+     "programId": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+     "data": "0d9e0ddf5fd51c0600c2eb0b00000000a0330fa682a5846f85fcdacb4d799869df9b1b439f42b5162e31cfc2934c73ff"
+    }
+   ],
+   "lookupTables": [
+    {
+     "key": "Hm9fUgcn7qwDaiNTFiGh6pNtVATgnaRcmK6Bbx6EMZfP",
+     "data": "AQAAAP//////////kGoUGAAAAAAZAUZBmkocMZxdYhY41mcK5e0b28hjahZq48O7Y6k2uTd3AAB5Jok3js1R2AQG6wyqO2J5W+sQtsXclrwuDfA8v+4av74+bShdLuljNRtt7rCh6WyIFDXM1FCyZF8kzCeWC+5HZpY7N+WB3BSg9XPu7ejlSiV9g9CCxUqyCMv/0dwqcMpOWFbGEZBy5VYpprmOZtPk1QWvAOuFuSwroW/KLztPZLf6K3eHRbE0zOLZykatQ5V+5eiGSPTViHw/bADWsPg3xvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWHOAQ5gr+2yJxe9YxkvVBRaP5ZaM7uC0scCnrLOHiCCZDhWdSNEKBusX4l9AgnRQYhcIZp8XvrOY9r78MIkIa0LPXWMdf10wOpIdvNVl/dw/ceHMuurmfGxayQ9epLC0DjRwkvLLPL3h5Go5j0uUovk6SOUSQCvbYgm8AY+kdFRXwXoSsB3SBkF6AlB9oyrASH5Fx8F2qs54vrrlOsVPQSRhjO7WunpTrCT4W6k/JqAD/G8Neg9C4olOJDqId9EgTruCm72tiMVPCyd7BfTdD1svgNfx89kPpQRGMfDqP9yLViizbdF+xdU2TiHkW764JYvd8ny0ia3XPsMtJazsb4oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqYyXJY9OJInxuz0QKRSODYMLWhOZ2v8QhASOe9jb6fhZBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI2140oU4rxzSGkO4fWvXe7WVThAo22quGCwUGBzvcA8EAbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8MqfUu3foflPQUlgmg468Xhbx2y3eKChCBDV5S8+z9XIF6ErAd0gZBegJQfaMqwEh+RcfBdqrOeL665TrFT0EkbXjShTivHNIaQ7h9a9d7tZVOECjbaq4YLBQYHO9wDwQBHnVW/IxwG7udMVuzmgVB/2xst6j9I5RArHNola8E48Gm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAfFAxFLkW5/hugDrMDE0VpDCMtnR5HaqMlKGEiAjPJg6N1orFpMM1rOJAQV4ZXrDy5L1YK9cUSY2/6VMChEwblRszUHpEuro6mTgJSoUNf4Bu3YqoS7N5Qs8xnYTcQGy+KDJXQPX5L1tbg732s/naz111k/VfGrKDmA8DlPrWEd6"
+    }
+   ],
+   "recentBlockhash": "CsQUkbKEoXFDqVB1CGkSZuD2gv9AsytUduq2TQD5zu3z",
+   "web3": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQABAn6MCIdgv94d3c8ywX8gm4JC7lKq8TH6zYjQ6ixtCwbyeSaJN47NUdgEBusMqjtieVvrELbF3Ja8Lg3wPL/uGr+wWiTSu5DH6AX9UJl/A05M45bwADl7GwEZ1rX8v85YZQEBBQMAAAIEMA2eDd9f1RwGAMLrCwAAAACgMw+mgqWEb4X82stNeZhp35sbQ59CtRYuMc/Ck0xz/wH5CleX0p1W2E0BwNC64/nFjEaXTuuVyg5P1Sf64f/vAgECAgEO"
+  }
+ }
+}

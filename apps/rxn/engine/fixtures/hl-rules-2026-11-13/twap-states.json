@@ -1,0 +1,43 @@
+{
+ "channel": "twapStates",
+ "data": {
+  "dex": "",
+  "user": "0x1111111111111111111111111111111111111111",
+  "states": [
+   [
+    2646617,
+    {
+     "coin": "HYPE",
+     "user": "0x1111111111111111111111111111111111111111",
+     "side": "B",
+     "sz": "3500.0",
+     "executedSz": "1055.3",
+     "executedNtl": "76255.64098",
+     "minutes": 5777,
+     "reduceOnly": false,
+     "randomize": false,
+     "timestamp": 1794501791238,
+     "trigger": null,
+     "stopPx": null
+    }
+   ],
+   [
+    2653855,
+    {
+     "coin": "HYPE",
+     "user": "0x1111111111111111111111111111111111111111",
+     "side": "B",
+     "sz": "3500.0",
+     "executedSz": "761.07",
+     "executedNtl": "55240.04062",
+     "minutes": 4773,
+     "reduceOnly": false,
+     "randomize": false,
+     "timestamp": 1794544033221,
+     "trigger": null,
+     "stopPx": null
+    }
+   ]
+  ]
+ }
+}

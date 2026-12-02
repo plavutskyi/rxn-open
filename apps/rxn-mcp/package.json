@@ -1,0 +1,49 @@
+{
+  "name": "@rxn/mcp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RXN for agents: an MCP server over Hyperliquid perps — markets, screener, funding, any public account, size for a risk; orders only under limits the person signs, with a key that cannot withdraw.",
+  "license": "UNLICENSED",
+  "homepage": "https://rxn.gg/docs/agents#mcp",
+  "keywords": [
+    "mcp",
+    "hyperliquid",
+    "perps",
+    "ai-agents",
+    "agent-skills"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "rxn-mcp": "dist/rxn-mcp.js"
+  },
+  "files": [
+    "dist/rxn-mcp.js",
+    "skills/",
+    "schemas/",
+    "configs/",
+    ".claude-plugin/",
+    "gemini-extension.json",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node --no-warnings src/cli.ts",
+    "http": "node --no-warnings src/cli.ts --http",
+    "mandate": "node --no-warnings src/cli.ts mandate",
+    "build": "node scripts/build.mjs",
+    "sync": "node --no-warnings scripts/sync.mjs",
+    "prepack": "node scripts/build.mjs && node --no-warnings scripts/sync.mjs --check",
+    "prepublishOnly": "node scripts/publish-guard.mjs",
+    "test": "node --test --no-warnings \"tests/*.test.mjs\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify-passport": "node --no-warnings src/cli.ts verify-passport"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "viem": "2.55.11"
+  }
+}

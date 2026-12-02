@@ -1,0 +1,187 @@
+[
+ {
+  "universe": [
+   {
+    "szDecimals": 5,
+    "name": "BTC",
+    "maxLeverage": 40,
+    "marginTableId": 56
+   },
+   {
+    "szDecimals": 4,
+    "name": "ETH",
+    "maxLeverage": 25,
+    "marginTableId": 55
+   },
+   {
+    "szDecimals": 2,
+    "name": "SOL",
+    "maxLeverage": 20,
+    "marginTableId": 54
+   },
+   {
+    "szDecimals": 2,
+    "name": "ATOM",
+    "maxLeverage": 5,
+    "marginTableId": 5
+   },
+   {
+    "szDecimals": 0,
+    "name": "HPOS",
+    "maxLeverage": 3,
+    "marginTableId": 3,
+    "onlyIsolated": true,
+    "isDelisted": true,
+    "marginMode": "strictIsolated"
+   },
+   {
+    "szDecimals": 0,
+    "name": "XTEN",
+    "maxLeverage": 3,
+    "marginTableId": 3,
+    "onlyIsolated": true,
+    "marginMode": "strictIsolated"
+   }
+  ],
+  "marginTables": [
+   [
+    54,
+    {
+     "description": "tiered 20x (2)",
+     "marginTiers": [
+      {
+       "lowerBound": "0.0",
+       "maxLeverage": 20
+      },
+      {
+       "lowerBound": "70000000.0",
+       "maxLeverage": 10
+      }
+     ]
+    }
+   ],
+   [
+    55,
+    {
+     "description": "tiered 25x",
+     "marginTiers": [
+      {
+       "lowerBound": "0.0",
+       "maxLeverage": 25
+      },
+      {
+       "lowerBound": "100000000.0",
+       "maxLeverage": 15
+      }
+     ]
+    }
+   ],
+   [
+    56,
+    {
+     "description": "tiered 40x",
+     "marginTiers": [
+      {
+       "lowerBound": "0.0",
+       "maxLeverage": 40
+      },
+      {
+       "lowerBound": "150000000.0",
+       "maxLeverage": 20
+      }
+     ]
+    }
+   ]
+  ],
+  "collateralToken": 0
+ },
+ [
+  {
+   "funding": "0.0000068579",
+   "openInterest": "39662.15178",
+   "prevDayPx": "71601.0",
+   "dayNtlVlm": "5224816946.5455436707",
+   "premium": "-0.0004286615",
+   "oraclePx": "68352.3",
+   "markPx": "68323.0",
+   "midPx": "68322.5",
+   "impactPxs": [
+    "68322.0",
+    "68323.0"
+   ],
+   "dayBaseVlm": "75271.4962500003"
+  },
+  {
+   "funding": "-0.0000061416",
+   "openInterest": "721605.6602000005",
+   "prevDayPx": "2020.0",
+   "dayNtlVlm": "1357975657.7311298847",
+   "premium": "-0.0005698596",
+   "oraclePx": "1930.3",
+   "markPx": "1929.1",
+   "midPx": "1929.15",
+   "impactPxs": [
+    "1929.1",
+    "1929.2"
+   ],
+   "dayBaseVlm": "694595.311"
+  },
+  {
+   "funding": "-0.0000115788",
+   "openInterest": "4140663.1199999992",
+   "prevDayPx": "81.592",
+   "dayNtlVlm": "326500692.9176801443",
+   "premium": "-0.0007310771",
+   "oraclePx": "79.335",
+   "markPx": "79.283",
+   "midPx": "79.2765",
+   "impactPxs": [
+    "79.276",
+    "79.277"
+   ],
+   "dayBaseVlm": "4083378.1300000004"
+  },
+  {
+   "funding": "0.0000125",
+   "openInterest": "3126544.8199999998",
+   "prevDayPx": "1.4266",
+   "dayNtlVlm": "784767.5184029997",
+   "premium": "0.0",
+   "oraclePx": "1.375",
+   "markPx": "1.3738",
+   "midPx": "1.374",
+   "impactPxs": [
+    "1.3727",
+    "1.3754"
+   ],
+   "dayBaseVlm": "560334.4500000002"
+  },
+  {
+   "funding": "0.0",
+   "openInterest": "0.0",
+   "prevDayPx": "0.041845",
+   "dayNtlVlm": "0.0",
+   "premium": null,
+   "oraclePx": "0.042203",
+   "markPx": "0.041873",
+   "midPx": null,
+   "impactPxs": null,
+   "dayBaseVlm": "0.0"
+  },
+  {
+   "funding": "0.0000125",
+   "openInterest": "7832990.0",
+   "prevDayPx": "0.20506",
+   "dayNtlVlm": "416488.2228800001",
+   "premium": "-0.0001324405",
+   "oraclePx": "0.208622",
+   "markPx": "0.204165",
+   "midPx": "0.204085",
+   "impactPxs": [
+    "0.202644",
+    "0.205859"
+   ],
+   "dayBaseVlm": "1988827.0"
+  }
+ ]
+]

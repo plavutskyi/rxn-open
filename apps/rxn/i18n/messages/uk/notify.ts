@@ -1,0 +1,57 @@
+import type { Messages } from '../index.ts';
+
+/** The notifications screen: what reaches you and where — the terminal, push, Telegram. Guard, Telegram and RXN stay as they are. */
+const notify = {
+  title: 'Сповіщення',
+  lead: 'Оберіть, що вам приходить і куди.',
+  close: 'Закрити',
+  channels: { terminal: 'Термінал', push: 'Push', telegram: 'Telegram' },
+  when: { terminal: 'Поки RXN відкрито', push: 'Коли RXN закрито, на цьому пристрої', telegram: 'У боті RXN, будь-де' },
+  kinds: {
+    price: 'Сповіщення про ціну',
+    liquidation: 'Ризик ліквідації',
+    fills: 'Виконані ордери',
+    funding: 'Фінансування проти вас',
+    news: 'Новини ваших ринків',
+    bots: 'Боти й агенти',
+  },
+  hints: {
+    price: 'Рівні, які ви поставили дзвіночком',
+    liquidation: 'Близько до ліквідації, спрацював Guard',
+    fills: 'Ваші ордери виконано',
+    funding: 'Ваша позиція платить високу ставку',
+    news: 'Звіти, CPI, ФРС — у тому, що ви тримаєте',
+    bots: 'Їхні виконані ордери, грід, що зупинився',
+  },
+  cell: '{kind} · {channel}',
+  none: '{channel} цього не надсилає',
+  more: 'Усі сповіщення',
+  less: 'Менше',
+  moreOn: 'Усі сповіщення · ще ввімкнено: {count}',
+  telegram: {
+    connect: 'Підключити Telegram',
+    busy: 'Підтвердьте в гаманці…',
+    open: 'Відкрити Telegram',
+    waiting: 'Натисніть «Почати» в чаті, щоб завершити.',
+    linked: 'Telegram підключено · {address}',
+    gets: 'У чат: {list}',
+    getsNone: 'У чат нічого не приходить.',
+    noAccount: 'Спершу підключіть гаманець: чат стежить за його рахунком.',
+    expired: 'Посилання застаріло. Підключіть ще раз.',
+    signs: 'З гаманцем: один підпис, без транзакції й комісії. Без нього: лише сповіщення.',
+    unlink: 'Відв’язати Telegram',
+    unlinkAsk: 'У чат більше нічого не прийде. Відв’язати?',
+    unlinkYes: 'Відв’язати',
+    unlinkNo: 'Лишити',
+    unlinked: 'Telegram відв’язано.',
+    unlinkStop: 'Прив’язано без гаманця, тож відв’язати чат може лише сам чат: надішліть у ньому /stop. Забути його на цій сторінці?',
+    forget: 'Забути тут',
+    forgot: 'Забуто на цій сторінці. Чат отримує сповіщення, доки ви не надішлете в ньому /stop.',
+    readOnly: 'Під’єднано без гаманця: змінюйте це в чаті або під’єднайте знову з гаманцем.',
+    withWallet: 'Під’єднати з гаманцем',
+    apply: 'У чаті: «Почати», потім «Застосувати».',
+  },
+  bell: 'Сповіщення й Telegram',
+} satisfies Messages['notify'];
+
+export default notify;

@@ -1,0 +1,890 @@
+/* rxn.gg/docs/api — the API reference in the docs' own language: ink, thin lines, one orange accent, and it is
+   «Run». The routes stand on the left in their groups, one route at a time on the right; on a phone the menu folds into
+   one bar above the route. The page's frame, heading and tokens are the docs' (`../docs.module.css`, app/globals.css). */
+
+.page {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shell {
+  width: var(--page-field);
+  margin: 0 auto;
+  padding: 24px 0 72px;
+}
+@media (min-width: 960px) {
+  .shell {
+    padding-top: 40px;
+  }
+}
+
+/* ---------- The head: what this is, and the one line of limits ---------- */
+
+.head {
+  max-width: 920px;
+}
+.head .lead {
+  max-width: none;
+  margin-top: 12px;
+}
+@media (max-width: 559px) {
+  .head .lead {
+    font-size: 16px;
+  }
+}
+/* One line on a wide screen, a dot between its three facts; on a phone each fact a line of its own. */
+.facts {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 960px) {
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+  .facts li:not(:last-child)::after {
+    content: '·';
+    margin: 0 10px;
+    color: var(--text-faint);
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 960px) {
+  .body {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+}
+
+/* ---------- The menu of routes ---------- */
+
+.side {
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .side {
+    position: sticky;
+    top: calc(var(--top) + 24px);
+    align-self: start;
+    max-height: calc(100vh - var(--top) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 4px;
+  }
+}
+.wide {
+  display: none;
+}
+@media (min-width: 960px) {
+  .wide {
+    display: block;
+  }
+  .fold {
+    display: none;
+  }
+}
+.fold {
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary span {
+  color: var(--text-dim);
+}
+.fold > summary b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.fold > summary svg,
+.more > summary svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+  transition: transform 180ms ease-out;
+}
+.fold[open] > summary svg,
+.more[open] > summary svg {
+  transform: rotate(180deg);
+}
+.fold .nav {
+  padding: 16px 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.nav {
+  display: grid;
+  gap: 20px;
+}
+.group > p {
+  margin: 0 0 6px;
+  padding-left: 12px;
+  color: var(--text-faint);
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.group ul,
+.navLinks {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group a,
+.navLinks a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.35;
+  transition: color 150ms, background-color 150ms;
+}
+/* A finger's target: 44 px wherever the menu is touched — the phone's fold, a touch screen of any width. */
+.fold .group a,
+.fold .navLinks a {
+  min-height: 44px;
+}
+@media (pointer: coarse) {
+  .group a,
+  .navLinks a {
+    min-height: 44px;
+  }
+}
+.group a:hover,
+.navLinks a:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.04);
+}
+/* The route that is open is lit by the address itself, as it is shown by it — a rule a route, written with the page
+   (`ApiDocs.tsx`, `openRouteCss`): it holds before the script wakes, and without it. */
+.navSoon,
+.soon {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.2);
+  color: var(--text-dim);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 650;
+  font-variation-settings: normal;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.navLinks {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.navLinks a {
+  justify-content: flex-start;
+  gap: 0;
+  font-size: 13px;
+}
+
+/* ---------- One route at a time ---------- */
+
+.routes {
+  min-width: 0;
+  padding-top: 24px;
+}
+@media (min-width: 960px) {
+  .routes {
+    padding-top: 0;
+  }
+}
+.route {
+  scroll-margin-top: calc(var(--top) + 20px);
+}
+.route + .route {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+/* The route the address names (`#getFunding`) is the one shown; with no route named, the first. A browser that cannot
+   ask this shows them all, one under another — the page still reads whole. */
+@supports selector(:has(*)) {
+  .routes > .route {
+    display: none;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .routes > .route:target,
+  .routes:not(:has(> .route:target)) > .route:first-child {
+    display: block;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.soon {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+.method {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(20, 241, 149, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.28);
+  color: var(--long);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.line {
+  max-width: 720px;
+  margin: 10px 0 0;
+  color: rgba(238, 241, 255, 0.86);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---------- The form, «Run», the answer, the code ---------- */
+
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+/* On a phone one column, in the order a thumb meets it: the call, the form, the answer, the code, the answer's fields. */
+.asked,
+.got {
+  display: contents;
+}
+.call {
+  order: 0;
+}
+.form {
+  order: 1;
+}
+.answer {
+  order: 2;
+}
+.code {
+  order: 3;
+}
+.schema {
+  order: 4;
+}
+/* On a wide screen two columns of their own height: what goes in and what comes back on the left, the code and the live
+   answer on the right. */
+@media (min-width: 1180px) {
+  .try {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 16px 24px;
+  }
+  .call {
+    grid-column: 1 / -1;
+  }
+  .asked,
+  .got {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    min-width: 0;
+  }
+  .code {
+    order: 1;
+  }
+}
+
+/* The call as it stands, and «Run» beside it: the page's one main action, in sight as the route opens. */
+.call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+@media (min-width: 560px) {
+  .call {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 12px;
+  }
+  .call .problem,
+  .call .soonLine {
+    grid-column: 1 / -1;
+  }
+}
+.address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: rgba(6, 5, 12, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.address code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.address code::-webkit-scrollbar {
+  display: none;
+}
+.address i {
+  color: var(--amber);
+  font-style: normal;
+}
+.answer {
+  /* Brought into sight under the site's bar, clear of the phone's own bar below. */
+  scroll-margin: calc(var(--top) + 16px) 0 96px;
+}
+.form,
+.answer,
+.code {
+  min-width: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.025);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.label {
+  margin: 0;
+  color: var(--text-dim);
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.none {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'name' 'field' 'line';
+  gap: 6px;
+}
+.param label {
+  grid-area: name;
+}
+.param input,
+.param select {
+  grid-area: field;
+}
+.paramLine {
+  grid-area: line;
+}
+@media (min-width: 560px) {
+  .param {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 42%);
+    grid-template-areas: 'name field' 'line field';
+    grid-template-rows: auto 1fr;
+    gap: 2px 16px;
+  }
+  .param input,
+  .param select {
+    align-self: start;
+  }
+}
+.param label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+.param label code {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.required {
+  color: var(--amber);
+  font-size: 12px;
+}
+.param input,
+.param select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(6, 5, 12, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+  color: var(--text);
+  font-family: var(--mono);
+  /* 16 px: a phone that zooms into a smaller field never moves the page. */
+  font-size: 16px;
+  transition: box-shadow 150ms;
+}
+.param select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23eef1ff' stroke-opacity='.62' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+.param select option {
+  background: var(--ink);
+  color: var(--text);
+}
+.param input::placeholder {
+  color: var(--text-faint);
+}
+.param input:hover,
+.param select:hover {
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.24);
+}
+.page .param input:focus-visible,
+.page .param select:focus-visible {
+  outline: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--action), 0 0 0 3px rgba(255, 104, 28, 0.16);
+}
+.param [aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--short);
+}
+.paramLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.paramFacts {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: -6px 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+.more > summary:hover {
+  color: var(--text);
+}
+.moreIn {
+  display: grid;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+/* The one main action of the page. */
+.run {
+  flex: none;
+  min-width: 132px;
+  height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.35), 0 10px 30px -12px rgba(255, 104, 28, 0.8);
+  color: #160a03;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 220ms ease-out, opacity 160ms;
+}
+.run:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px rgba(255, 231, 194, 0.55), 0 14px 40px -10px rgba(255, 104, 28, 0.95);
+}
+.run:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 559px) {
+  .run {
+    width: 100%;
+  }
+}
+.problem {
+  margin: 0;
+  color: var(--short);
+  font-size: 14px;
+}
+.soonLine {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 4px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.said {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.status_ok {
+  background: rgba(20, 241, 149, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.28);
+  color: var(--long);
+}
+.status_warn {
+  background: rgba(255, 178, 63, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.3);
+  color: var(--amber);
+}
+.status_bad {
+  background: rgba(255, 75, 58, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 58, 0.3);
+  color: var(--short);
+}
+.empty {
+  margin: 0;
+  padding: 20px 16px;
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin-left: -12px;
+}
+.tabs button {
+  position: relative;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 150ms;
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.tabs button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--action);
+}
+/* Quiet beside «Run»: a word, and a finger's whole 44 px to press it by. */
+.copy {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms;
+}
+.copy:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+}
+
+/* Code scrolls inside itself: the page never does. */
+.pre {
+  max-height: 440px;
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  color: rgba(238, 241, 255, 0.86);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+.pre code {
+  font: inherit;
+}
+.tok_string {
+  color: var(--warm);
+}
+.tok_number {
+  color: var(--amber);
+}
+.tok_keyword {
+  color: var(--violet-soft);
+}
+.tok_key {
+  color: var(--text);
+}
+.tok_comment {
+  color: var(--text-faint);
+}
+.tok_mark {
+  color: var(--text-dim);
+}
+.all {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.all:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.03);
+}
+
+/* ---------- An answer's fields, behind their disclosure ---------- */
+
+.schema {
+  min-width: 0;
+}
+.schema .fields {
+  margin: 0;
+  border-radius: 8px;
+}
+.fieldsIn {
+  padding: 0 14px 14px;
+}
+.tree {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tree .tree {
+  margin: 6px 0 2px 5px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.tree > li {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.tree > li:first-child {
+  border-top: 0;
+}
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+}
+.fieldName {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fieldType {
+  color: var(--violet-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.fieldOptional {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.fieldValues,
+.fieldNote {
+  margin: 3px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.fieldValues {
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.fieldNote code {
+  color: var(--warm);
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+.variants {
+  display: grid;
+  gap: 12px;
+}
+.tree .variants {
+  margin: 8px 0 2px 5px;
+}
+.variant {
+  padding: 10px 12px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.variantName {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.variantName .fieldType {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.foot {
+  margin-top: 56px;
+}

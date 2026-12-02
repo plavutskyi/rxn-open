@@ -1,0 +1,684 @@
+/* The newcomer's path in Demo: Demo's own colour, the terminal's glass, nothing louder than the ticket. */
+
+.path,
+.offer,
+.folded {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text);
+}
+
+/* On a desk: a compact card above the ticket, inside the ticket's own column. */
+.path[data-place='desk'],
+.offer,
+.folded[data-place='desk'] {
+  margin: 0 0 12px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 4px;
+  background: rgba(79, 209, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.28);
+}
+
+.offer {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.offer .text {
+  flex: 1 1 180px;
+}
+
+.offer .acts {
+  flex: 0 0 auto;
+}
+
+/* On a phone: a sheet in the book's room, under the chart and over Long and Short, covering neither (as the first steps'). */
+.path[data-place='phone'] {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  gap: 8px;
+  padding: 16px 14px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px 10px 0 0;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px rgba(79, 209, 255, 0.32),
+    0 -14px 32px -18px rgba(0, 0, 0, 0.8);
+}
+
+.path[data-place='phone']::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.22);
+}
+
+/* Folded on a phone: one line at the room's foot; the book above it is the person's again. */
+.folded[data-place='phone'] {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 0 4px 0 8px;
+  border-radius: 10px 10px 0 0;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 255, 0.32);
+}
+
+.folded[data-place='desk'] {
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 2px 2px 8px;
+}
+
+.unfold {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.unfold b {
+  color: var(--practice-top);
+  font-weight: 700;
+}
+
+.unfold i {
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.unfold > span:last-child {
+  margin-left: auto;
+  padding: 0 8px;
+  color: var(--text-faint);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.tools {
+  flex: none;
+  display: flex;
+  margin: -6px -4px 0 auto;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-dim);
+}
+
+.path[data-place='phone'] .icon,
+.folded[data-place='phone'] .icon {
+  width: 44px;
+  height: 44px;
+}
+
+.icon:hover {
+  color: var(--text);
+}
+
+/* The row of five stays one line, on a desk as on a phone: numbers (a tick once done), and the word of the step shown;
+   the others' words are read aloud. One line keeps the desk's card short enough for the ticket under it. */
+.row {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 3px 0 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.path[data-place='phone'] .mark {
+  min-height: 36px;
+}
+
+.dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.mark[data-mark='now'] {
+  color: var(--text);
+}
+
+.mark[data-mark='now'] .dot {
+  background: var(--practice);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.mark[data-mark='done'] .dot {
+  color: var(--long);
+}
+
+.mark[data-mark='done'] .word {
+  color: var(--text-dim);
+}
+
+.mark[data-mark='skipped'] .word {
+  text-decoration: line-through;
+  text-decoration-color: rgba(238, 241, 255, 0.3);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.path[data-place='phone'] .title {
+  font-size: 17px;
+}
+
+.of {
+  color: var(--practice-top);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.do {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.why {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.figure {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure:empty {
+  display: none;
+}
+
+.note {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+/* Whose price a field opened with: one quiet line under the fields. */
+.hint {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.good {
+  margin: 0;
+  color: var(--long);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.acts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The step's one button: Demo's own colour. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(79, 209, 255, 0.14);
+  box-shadow: inset 0 0 0 1px var(--practice);
+  color: var(--practice-top);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.go:disabled {
+  opacity: 0.45;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.quiet:hover {
+  color: var(--text);
+}
+
+.path[data-place='phone'] .go,
+.path[data-place='phone'] .quiet {
+  min-height: 44px;
+}
+
+.path[data-place='phone'] .go {
+  flex: 1;
+}
+
+.go:focus-visible,
+.quiet:focus-visible,
+.icon:focus-visible,
+.mark:focus-visible,
+.unfold:focus-visible,
+.summary:focus-visible,
+.chip:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--practice);
+  outline-offset: 2px;
+}
+
+/* A step's title takes the focus when the person turns to it: a ring only for the keyboard. */
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--practice);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The plan: the trend's lights, then three lines — each its name over what the person picks or types. */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lights {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--type-caption);
+}
+
+.lightsWord {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.light {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.light[data-way='up'] {
+  color: var(--long);
+}
+
+.light[data-way='down'] {
+  color: var(--short);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-small);
+}
+
+.lineName {
+  color: var(--text-dim);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.path[data-place='phone'] .chip {
+  min-height: 36px;
+}
+
+.chip[aria-checked='true'] {
+  background: rgba(79, 209, 255, 0.14);
+  box-shadow: inset 0 0 0 1px var(--practice);
+  color: var(--text);
+}
+
+.chip[data-side='long'][aria-checked='true'] {
+  box-shadow: inset 0 0 0 1px var(--long);
+}
+
+.chip[data-side='short'][aria-checked='true'] {
+  box-shadow: inset 0 0 0 1px var(--short);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.path[data-place='phone'] .input {
+  height: 40px;
+  font-size: 16px;
+}
+
+/* The plan's second part: what was chosen first, one tap back to it; then the two prices side by side. */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-align: left;
+}
+
+.summary i {
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.summary [data-side='long'] {
+  color: var(--long);
+}
+
+.summary [data-side='short'] {
+  color: var(--short);
+}
+
+.change {
+  margin-left: 4px;
+  color: var(--practice-top);
+  font-size: var(--type-caption);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.path[data-place='phone'] .summary {
+  min-height: 36px;
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--type-caption);
+}
+
+/* The light on the terminal's own part: a ring that catches no tap, over every sheet, with a short tag. */
+.glowLayer {
+  position: fixed;
+  z-index: 950;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: fixed;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px var(--practice),
+    0 0 18px 2px var(--practice-glow);
+  animation: glow 1.6s ease-out 2;
+}
+
+/* The tag is read whole: it may reach past a narrow ring, toward the window's middle (`lib/path/ring.ts` `tagSide`). */
+.glowTag {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--practice);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.glowTag[data-side='start'] {
+  right: auto;
+  left: 10px;
+}
+
+.glowTag[data-edge='bottom'] {
+  top: auto;
+  bottom: -9px;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow:
+      0 0 0 6px rgba(79, 209, 255, 0.2),
+      0 0 0 2px var(--practice);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px var(--practice),
+      0 0 18px 2px var(--practice-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}
+
+.mark:not([data-mark='now']) .word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.mark {
+  min-width: 30px;
+  justify-content: center;
+}
+
+.path[data-place='phone'] .mark {
+  min-width: 36px;
+}
+
+/* The plan on a phone: the sheet reaches a little over the chart's foot (the volume), so each of the plan's two short
+   parts stands whole without scrolling; the line of why is the desk's, the phone keeps the action and the choices. */
+.path[data-place='phone'][data-step='plan'] {
+  top: -72px;
+}
+
+.path[data-place='phone'][data-step='plan'] .why {
+  display: none;
+}
+
+.path[data-place='phone'] .plan {
+  gap: 6px;
+}
+
+/* Two choices, two rows, each with its short name in front: the side, then why I enter — never one row of six. */
+.path[data-place='phone'] .plan .line {
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.path[data-place='phone'] .plan .line .lineName {
+  font-size: var(--type-caption);
+  line-height: 1.2;
+}
+
+/* The prices' part: the summary above them says what the plan is; the step's action line is said already. */
+.path[data-place='phone'][data-step='plan']:has([data-part='prices']) .do {
+  display: none;
+}
+
+/* The prices' part on a phone, with a position open: the row of five names the step and the summary says the plan, so the
+   step's title is there for a screen reader only, and the part's lines stand closer — the two fields, the Guard's line
+   under them, the stop's cost and «Keep the plan» whole in the sheet without a scroll, at 360 × 740 too, in every
+   language. The title is never the focus here: turning to the prices takes it to the first field. */
+.path[data-place='phone'][data-step='plan']:has([data-part='prices']) .text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A line more than these — a price moved to the market's step after «Keep», a price on the wrong side — and the sheet
+   grows up over the chart by as much, rather than push the button under its edge; past that, it scrolls. */
+.path[data-place='phone'][data-step='plan']:has([data-part='prices']) {
+  top: auto;
+  min-height: calc(100% + 72px);
+  max-height: calc(100% + 168px);
+}
+
+.path[data-place='phone'] .plan[data-part='prices'] {
+  gap: 4px;
+}
+
+.path[data-place='phone'] .plan[data-part='prices'] .input {
+  height: 36px;
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-vault-put"
+description = "Enables the rxn_vault_put command without any pre-configured scope."
+commands.allow = ["rxn_vault_put"]
+
+[[permission]]
+identifier = "deny-rxn-vault-put"
+description = "Denies the rxn_vault_put command without any pre-configured scope."
+commands.deny = ["rxn_vault_put"]

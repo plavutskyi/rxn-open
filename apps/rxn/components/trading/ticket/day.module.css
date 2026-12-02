@@ -1,0 +1,238 @@
+/* The account's day limit: one quiet line before the button, a box when the limit is reached, and the limit
+   itself a tap away. Never a second button that outshines the send button: «Save» is the form's own, inside it. */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.lineReached {
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.35);
+}
+
+/* What is left wraps rather than cut: a figure half shown is a figure misread. */
+.say {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--text-dim);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.say b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.say i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.toggle,
+.quietButton {
+  flex: none;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle:hover,
+.quietButton:hover {
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.toggle:focus-visible,
+.quietButton:focus-visible,
+.save:focus-visible,
+.field input:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* Reached: the one box that says why, in numbers, and what happens at midnight. Amber, as the ticket's own «why». */
+.reached {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: rgba(255, 178, 63, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.28);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.reached b {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.reached p,
+.quiet {
+  margin: 0;
+}
+
+.quiet {
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--type-small);
+}
+
+.form h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.agent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.agent span {
+  flex-basis: 100%;
+}
+
+.agent code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: var(--well);
+  color: var(--text);
+  font-size: var(--type-caption);
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.save {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save:hover {
+  background: rgba(238, 241, 255, 0.18);
+}
+
+/* A finger's press: every button of the limit at least 44 px tall. */
+@media (pointer: coarse), (max-width: 900px) {
+  .line {
+    min-height: 44px;
+  }
+
+  .toggle,
+  .quietButton,
+  .save {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

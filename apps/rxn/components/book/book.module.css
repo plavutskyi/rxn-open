@@ -1,0 +1,466 @@
+/* The book and the tape on the block's glass: the asks in flare, the bids in mint, the depth as bars behind the rows. */
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+/* While a replay runs, the book and the tape are the market of now beside yesterday's chart: quiet, not gone. */
+:global(html[data-replay]) .ladder,
+:global(html[data-replay]) .tape,
+:global(html[data-replay]) .phoneBook {
+  opacity: 0.38;
+  filter: saturate(0.25);
+}
+
+/* ---------- The ladder on a desk ---------- */
+
+.ladder,
+.tape {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--type-small);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  height: 22px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.pick {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .pick:hover {
+    background: rgba(238, 241, 255, 0.05);
+  }
+}
+
+.row > span {
+  position: relative;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row > .px,
+.heads > span:first-child {
+  text-align: left;
+}
+
+.row > .px {
+  font-weight: 600;
+}
+
+.total {
+  color: var(--text-dim);
+}
+
+.heads {
+  flex: none;
+  height: 28px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.heads > span {
+  font-weight: 500;
+}
+
+/* The sizes' unit beside a head: «Size BTC», «Total USD» — what the column is written in, quieter than its word. */
+.unit {
+  margin-left: 4px;
+  font-size: inherit;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* A narrow book (a laptop's desk, a stock's longer ticker): the unit is said once, by Size — «Total NV…» is never cut. */
+.ladder {
+  container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+  .heads > .total .unit {
+    display: none;
+  }
+}
+
+.ask .px {
+  color: var(--short);
+}
+
+.bid .px {
+  color: var(--long);
+}
+
+/* The depth so far, from the best price out: a bar behind the row, against the deepest side shown. */
+.bar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  right: 0;
+  transition: width 160ms ease-out;
+}
+
+.barLeft {
+  right: auto;
+  left: 0;
+}
+
+.ask .bar {
+  background: rgba(255, 75, 58, 0.13);
+}
+
+.bid .bar {
+  background: rgba(20, 241, 149, 0.12);
+}
+
+.asks,
+.bids {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The best ask sits right on the spread. */
+.asks {
+  justify-content: flex-end;
+}
+
+.spread {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  height: 40px;
+  padding: 10px 14px 0;
+  border-block: 1px solid var(--line);
+  background: rgba(238, 241, 255, 0.02);
+}
+
+.mark {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  font-size: var(--type-base);
+  font-weight: 800;
+  transition: color 200ms ease-out;
+}
+
+.spreadText {
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  white-space: nowrap;
+}
+
+/* A row the book does not know yet: a quiet bar where each figure will be, breathing — never an old level. */
+.wait > i {
+  justify-self: end;
+  width: 62%;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.06);
+  animation: waitBreath 1.2s ease-in-out infinite alternate;
+}
+
+.wait > i:first-child {
+  justify-self: start;
+}
+
+.phoneRow.wait > i {
+  width: 38%;
+}
+
+/* A level kept a few seconds past a moved top, with no newer whole book: drawn quieter, its price and size still read. */
+.old {
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.old .bar {
+  filter: grayscale(1);
+}
+
+@keyframes waitBreath {
+  to {
+    background: rgba(238, 241, 255, 0.11);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait > i {
+    animation: none;
+  }
+
+  .old {
+    transition: none;
+  }
+}
+
+/* ---------- The grouping ---------- */
+
+.grouping {
+  position: relative;
+  align-self: center;
+}
+
+/* The book's tools at the tabs' end: the sizes' unit, then the price step. */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.unitButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.unitButton:hover,
+.groupButton:hover {
+  color: var(--text);
+}
+
+.unitButton:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+/* ---------- The bids' and asks' shares under the book ---------- */
+
+.pressure {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin-top: auto;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pressure b {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  font-weight: 800;
+}
+
+.pressBuy {
+  color: var(--long);
+}
+
+.pressBuy b {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.pressSell {
+  color: var(--short);
+}
+
+.pressSell b {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* One bar, mint for the bids up to their share and flare for the rest, a hairline of ink between them. */
+.pressBar {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--long) 0 calc(var(--buy) - 1px), transparent calc(var(--buy) - 1px) calc(var(--buy) + 1px), var(--short) calc(var(--buy) + 1px) 100%);
+  opacity: 0.8;
+}
+
+.groupButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.groupButton[aria-expanded='true'] {
+  color: var(--text);
+}
+
+.groupMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+  padding: 4px;
+  border-radius: 3px;
+  background: #120f20;
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 18px 40px -16px rgba(0, 0, 0, 0.8);
+}
+
+.groupItem {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  text-align: right;
+}
+
+.groupItem[aria-selected='true'] {
+  color: var(--action);
+  font-weight: 700;
+}
+
+.groupButton:focus-visible,
+.groupItem:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+/* ---------- The tape ---------- */
+
+.tapeRows {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.time {
+  font-size: var(--type-caption);
+}
+
+/* A big trade: its side's colour behind it and an edge in front, its figures in bold. */
+.big {
+  font-weight: 700;
+}
+
+.big.bid {
+  background: rgba(20, 241, 149, 0.1);
+  box-shadow: inset 2px 0 0 var(--long);
+}
+
+.big.ask {
+  background: rgba(255, 75, 58, 0.11);
+  box-shadow: inset 2px 0 0 var(--short);
+}
+
+.big > span:not(.px) {
+  color: var(--text);
+}
+
+.tapePhone .row {
+  height: 26px;
+  padding: 0 16px;
+  font-size: var(--type-body);
+}
+
+/* ---------- The ladder on a phone ---------- */
+
+.phoneBook {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 16px 0;
+  overflow: hidden;
+  font-size: var(--type-body);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.phoneRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.phoneRow > span {
+  position: relative;
+}
+
+.phoneRow .px {
+  font-weight: 600;
+}
+
+.size {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .groupButton:hover,
+  .groupItem:hover {
+    color: var(--text);
+  }
+}
+
+/* The gear's «Animate the book» off: the depth and the mark change at once, no motion. */
+:global(html[data-book-still]) .bar,
+:global(html[data-book-still]) .mark {
+  transition: none;
+}

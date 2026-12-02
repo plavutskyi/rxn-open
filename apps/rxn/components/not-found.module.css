@@ -1,0 +1,78 @@
+/* «Page not found»: the words and the ways on, in the middle of the site's field, under its one header. */
+
+.page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px max(16px, env(safe-area-inset-left, 0px));
+  text-align: center;
+  font-variant-numeric: normal;
+  background: radial-gradient(80% 60% at 50% 0%, rgba(153, 69, 255, 0.14), transparent 70%), var(--ink-deep);
+}
+.code {
+  margin: 0;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 112.5%;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+}
+.title {
+  margin: 14px 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.line {
+  margin: 18px 0 0;
+  color: var(--text-dim);
+  font-size: 17px;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.go,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.go {
+  color: #160a03;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.35), 0 10px 30px -12px rgba(255, 104, 28, 0.8);
+}
+.quiet {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.quiet:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+.go:focus-visible,
+.quiet:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}

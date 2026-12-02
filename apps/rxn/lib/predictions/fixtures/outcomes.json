@@ -1,0 +1,877 @@
+{
+ "about": "Hyperliquid's outcome markets (HIP-4) in the venue's own shapes \u2014 outcomeMeta, outcomeTemplates and spot's contexts of the `#` sides \u2014 as recorded on mainnet and testnet in October 2026; the markets, dates and figures are an illustration (dates after 1.11.2026), nothing here is a live price.",
+ "outcomeMeta": {
+  "outcomes": [
+   {
+    "outcome": 6297,
+    "name": "Recurring",
+    "description": "class:priceBinary|underlying:BTC|expiry:20261102-0600|targetPrice:110000|period:1d",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 6298,
+    "name": "Recurring",
+    "description": "class:priceBinary|underlying:ETH|expiry:20261102-0600|targetPrice:3900|period:1d",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 6299,
+    "name": "Recurring",
+    "description": "class:priceBinary|underlying:HYPE|expiry:20261102-0600|targetPrice:48|period:1d",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 13882,
+    "name": "Recurring Fallback",
+    "description": "other",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 13883,
+    "name": "Recurring Named Outcome",
+    "description": "index:0",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 13884,
+    "name": "Recurring Named Outcome",
+    "description": "index:1",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 13885,
+    "name": "Recurring Named Outcome",
+    "description": "index:2",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC"
+   },
+   {
+    "outcome": 1210,
+    "name": "template:binaryPrice",
+    "description": "perp:SOL|priceDescription:SOL-USDC perp mark|seconds:60|threshold:200|time:20261107-0000",
+    "sideSpecs": [
+     {
+      "name": "template:Yes"
+     },
+     {
+      "name": "template:No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1209,
+    "name": "template:priceTouch",
+    "description": "perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:1|target:60|time:20261201-0000",
+    "sideSpecs": [
+     {
+      "name": "template:Yes"
+     },
+     {
+      "name": "template:No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1215,
+    "name": "template:binaryPrice",
+    "description": "perp:xyz:SP500|priceDescription:SP500-USDC perp mark|seconds:60|threshold:6900|time:20261106-2100",
+    "sideSpecs": [
+     {
+      "name": "template:Yes"
+     },
+     {
+      "name": "template:No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1472,
+    "name": "template fallback",
+    "description": "other",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1473,
+    "name": "template:sportsTournamentParticipant",
+    "description": "participant:Arsenal",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1474,
+    "name": "template:sportsTournamentParticipant",
+    "description": "participant:Manchester City",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1475,
+    "name": "template:sportsTournamentParticipant",
+    "description": "participant:Liverpool",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 1476,
+    "name": "template:sportsTournamentParticipant",
+    "description": "participant:Chelsea",
+    "sideSpecs": [
+     {
+      "name": "Yes"
+     },
+     {
+      "name": "No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "out",
+    "deployerFeeScale": "1.0"
+   },
+   {
+    "outcome": 4667,
+    "name": "template:sportsContestWinner",
+    "description": "competition:NFL|contestType:game|countedPlay:regulation time and any overtime|officialSource:ESPN|participantA:Philadelphia Eagles|participantB:Chicago Bears|resolutionDeadline:20261103-0715|scheduledStart:20261103-0115|season:2026|shortNameA:Eagles|shortNameB:Bears|sport:football|stage:Regular Season",
+    "sideSpecs": [
+     {
+      "name": "template:{shortNameA}"
+     },
+     {
+      "name": "template:{shortNameB}"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "txyz"
+   },
+   {
+    "outcome": 7030,
+    "name": "template:companyIpoConfirmed",
+    "description": "company:SpaceX|dateTime:20261231-2359",
+    "sideSpecs": [
+     {
+      "name": "template:Yes"
+     },
+     {
+      "name": "template:No"
+     }
+    ],
+    "quoteToken": "USDC",
+    "venue": "skew",
+    "deployerFeeScale": "1.0"
+   }
+  ],
+  "questions": [
+   {
+    "question": 198,
+    "name": "template:sportsTournamentWinner",
+    "description": "competition:English Premier League|officialSource:English Premier League|resolutionDeadline:20270605-1200|season:2026/2027|sport:football/soccer",
+    "fallbackOutcome": 1472,
+    "namedOutcomes": [
+     1473,
+     1474,
+     1475,
+     1476
+    ],
+    "settledNamedOutcomes": []
+   },
+   {
+    "question": 462,
+    "name": "Recurring",
+    "description": "class:priceBucket|underlying:BTC|expiry:20261102-0600|priceThresholds:107500,111000|period:1d",
+    "fallbackOutcome": 13882,
+    "namedOutcomes": [
+     13883,
+     13884,
+     13885
+    ],
+    "settledNamedOutcomes": []
+   }
+  ],
+  "deployers": [
+   {
+    "deployer": "0x0c46eb73fae2816f219fcf11f50d6d3c59b5819e",
+    "venue": "out",
+    "subDeployers": []
+   }
+  ],
+  "feeScale": "1.0"
+ },
+ "outcomeTemplates": [
+  {
+   "id": "binaryPrice",
+   "role": {
+    "standaloneOutcome": {
+     "sideNames": [
+      "Yes",
+      "No"
+     ]
+    }
+   },
+   "name": "{perp} above {threshold} at {time}?",
+   "description": "The market resolves to Yes if the {perp} price is above {threshold} at {time}, and otherwise resolves to No. Settlement is according to the {seconds}-second TWAP of {priceDescription} price ending at {time}. metadata=category:price|subCategory:N/A",
+   "keywords": [
+    [
+     "perp",
+     "hlPerp"
+    ],
+    [
+     "priceDescription",
+     "string"
+    ],
+    [
+     "seconds",
+     "uInt"
+    ],
+    [
+     "threshold",
+     "uDecimal"
+    ],
+    [
+     "time",
+     "dateTime"
+    ]
+   ]
+  },
+  {
+   "id": "priceTouch",
+   "role": {
+    "standaloneOutcome": {
+     "sideNames": [
+      "Yes",
+      "No"
+     ]
+    }
+   },
+   "name": "{perp} touches {target} by {time}",
+   "description": "The market resolves to Yes if the {perp} price touches {target} at or before {time}, and otherwise resolves to No. metadata=category:price|subCategory:N/A",
+   "keywords": [
+    [
+     "perp",
+     "hlPerp"
+    ],
+    [
+     "priceDescription",
+     "string"
+    ],
+    [
+     "seconds",
+     "uInt"
+    ],
+    [
+     "target",
+     "uDecimal"
+    ],
+    [
+     "time",
+     "dateTime"
+    ]
+   ]
+  },
+  {
+   "id": "sportsContestWinner",
+   "role": {
+    "standaloneOutcome": {
+     "sideNames": [
+      "{shortNameA}",
+      "{shortNameB}"
+     ]
+    }
+   },
+   "name": "{competition} {stage}: {participantA} v {participantB}",
+   "description": "This {sport} market has two sides, {shortNameA} for {participantA} and {shortNameB} for {participantB}. The market resolves to 0.5 if the Contest Result is a draw, records a no contest or no winner, names an unlisted winner, or is not established by {resolutionDeadline} UTC. metadata=category:sports|subCategory:{sport}",
+   "keywords": [
+    [
+     "competition",
+     "string"
+    ],
+    [
+     "contestType",
+     "string"
+    ],
+    [
+     "countedPlay",
+     "string"
+    ],
+    [
+     "officialSource",
+     "string"
+    ],
+    [
+     "participantA",
+     "string"
+    ],
+    [
+     "participantB",
+     "string"
+    ],
+    [
+     "resolutionDeadline",
+     "dateTime"
+    ],
+    [
+     "scheduledStart",
+     "dateTime"
+    ],
+    [
+     "season",
+     "string"
+    ],
+    [
+     "shortNameA",
+     "shortString"
+    ],
+    [
+     "shortNameB",
+     "shortString"
+    ],
+    [
+     "sport",
+     "string"
+    ],
+    [
+     "stage",
+     "string"
+    ]
+   ]
+  },
+  {
+   "id": "sportsTournamentNoWinner2",
+   "role": {
+    "questionOutcome": {
+     "parent": "sportsTournamentWinner"
+    }
+   },
+   "name": "No winner",
+   "description": "This outcome resolves to Yes if the parent question's fallback conditions apply, and otherwise resolves to No.",
+   "keywords": []
+  },
+  {
+   "id": "sportsTournamentParticipant",
+   "role": {
+    "questionOutcome": {
+     "parent": "sportsTournamentWinner"
+    }
+   },
+   "name": "{participant}",
+   "description": "This outcome resolves to Yes if {participant} is named the sole winner of the Tournament under the parent question's rules.",
+   "keywords": [
+    [
+     "participant",
+     "string"
+    ]
+   ]
+  },
+  {
+   "id": "sportsTournamentWinner",
+   "role": "question",
+   "name": "{season} {competition} winner",
+   "description": "This {sport} market has one named outcome per listed participant in the {season} {competition} (the \"Tournament\") plus the fallback. Exactly one outcome resolves to Yes; every other outcome resolves to No. metadata=category:sports|subCategory:{sport}",
+   "keywords": [
+    [
+     "competition",
+     "string"
+    ],
+    [
+     "officialSource",
+     "string"
+    ],
+    [
+     "resolutionDeadline",
+     "dateTime"
+    ],
+    [
+     "season",
+     "string"
+    ],
+    [
+     "sport",
+     "string"
+    ]
+   ]
+  },
+  {
+   "id": "companyIpoConfirmed",
+   "role": {
+    "standaloneOutcome": {
+     "sideNames": [
+      "Yes",
+      "No"
+     ]
+    }
+   },
+   "name": "{company} IPO confirmed by {dateTime}",
+   "description": "The market resolves to Yes if {company}'s first public common-equity offering for a regulated exchange listing is publicly confirmed at or before {dateTime}. Otherwise, it resolves to No. metadata=category:economics|subCategory:N/A",
+   "keywords": [
+    [
+     "company",
+     "string"
+    ],
+    [
+     "dateTime",
+     "dateTime"
+    ]
+   ]
+  }
+ ],
+ "ctxs": [
+  {
+   "prevDayPx": "0.40000",
+   "dayNtlVlm": "184230.00000",
+   "markPx": "0.430000",
+   "midPx": "0.430000",
+   "circulatingSupply": "142814.0",
+   "coin": "#62970",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "428442.0"
+  },
+  {
+   "prevDayPx": "0.60000",
+   "dayNtlVlm": "110538.00000",
+   "markPx": "0.570000",
+   "midPx": "0.570000",
+   "circulatingSupply": "142814.0",
+   "coin": "#62971",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "323211.0"
+  },
+  {
+   "prevDayPx": "0.33000",
+   "dayNtlVlm": "96410.00000",
+   "markPx": "0.360000",
+   "midPx": "0.360000",
+   "circulatingSupply": "89269.0",
+   "coin": "#62980",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "267806.0"
+  },
+  {
+   "prevDayPx": "0.67000",
+   "dayNtlVlm": "57846.00000",
+   "markPx": "0.640000",
+   "midPx": "0.640000",
+   "circulatingSupply": "89269.0",
+   "coin": "#62981",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "150641.0"
+  },
+  {
+   "prevDayPx": "0.54000",
+   "dayNtlVlm": "57220.00000",
+   "markPx": "0.570000",
+   "midPx": "0.570000",
+   "circulatingSupply": "33462.0",
+   "coin": "#62990",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "100386.0"
+  },
+  {
+   "prevDayPx": "0.46000",
+   "dayNtlVlm": "34332.00000",
+   "markPx": "0.430000",
+   "midPx": "0.430000",
+   "circulatingSupply": "33462.0",
+   "coin": "#62991",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "133070.0"
+  },
+  {
+   "prevDayPx": "0.19000",
+   "dayNtlVlm": "23140.00000",
+   "markPx": "0.220000",
+   "midPx": "0.220000",
+   "circulatingSupply": "35061.0",
+   "coin": "#138830",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "105182.0"
+  },
+  {
+   "prevDayPx": "0.81000",
+   "dayNtlVlm": "13884.00000",
+   "markPx": "0.780000",
+   "midPx": "0.780000",
+   "circulatingSupply": "35061.0",
+   "coin": "#138831",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "29667.0"
+  },
+  {
+   "prevDayPx": "0.48000",
+   "dayNtlVlm": "41980.00000",
+   "markPx": "0.510000",
+   "midPx": "0.510000",
+   "circulatingSupply": "27438.0",
+   "coin": "#138840",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "82314.0"
+  },
+  {
+   "prevDayPx": "0.52000",
+   "dayNtlVlm": "25188.00000",
+   "markPx": "0.490000",
+   "midPx": "0.490000",
+   "circulatingSupply": "27438.0",
+   "coin": "#138841",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "85673.0"
+  },
+  {
+   "prevDayPx": "0.23000",
+   "dayNtlVlm": "19870.00000",
+   "markPx": "0.260000",
+   "midPx": "0.260000",
+   "circulatingSupply": "25474.0",
+   "coin": "#138850",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "76423.0"
+  },
+  {
+   "prevDayPx": "0.77000",
+   "dayNtlVlm": "11922.00000",
+   "markPx": "0.740000",
+   "midPx": "0.740000",
+   "circulatingSupply": "25474.0",
+   "coin": "#138851",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "26851.0"
+  },
+  {
+   "prevDayPx": "0.00100",
+   "dayNtlVlm": "120.00000",
+   "markPx": "0.010000",
+   "midPx": "0.010000",
+   "circulatingSupply": "800.0",
+   "coin": "#138820",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "2400.0"
+  },
+  {
+   "prevDayPx": "0.99900",
+   "dayNtlVlm": "72.00000",
+   "markPx": "0.990000",
+   "midPx": "0.990000",
+   "circulatingSupply": "800.0",
+   "coin": "#138821",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "121.0"
+  },
+  {
+   "prevDayPx": "0.28000",
+   "dayNtlVlm": "33870.00000",
+   "markPx": "0.310000",
+   "midPx": "0.310000",
+   "circulatingSupply": "36419.0",
+   "coin": "#12100",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "109258.0"
+  },
+  {
+   "prevDayPx": "0.72000",
+   "dayNtlVlm": "20322.00000",
+   "markPx": "0.690000",
+   "midPx": "0.690000",
+   "circulatingSupply": "36419.0",
+   "coin": "#12101",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "49087.0"
+  },
+  {
+   "prevDayPx": "0.15000",
+   "dayNtlVlm": "12480.00000",
+   "markPx": "0.180000",
+   "midPx": "0.180000",
+   "circulatingSupply": "23111.0",
+   "coin": "#12090",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "69333.0"
+  },
+  {
+   "prevDayPx": "0.85000",
+   "dayNtlVlm": "7488.00000",
+   "markPx": "0.820000",
+   "midPx": "0.820000",
+   "circulatingSupply": "23111.0",
+   "coin": "#12091",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "15220.0"
+  },
+  {
+   "prevDayPx": "0.61000",
+   "dayNtlVlm": "28650.00000",
+   "markPx": "0.640000",
+   "midPx": "0.640000",
+   "circulatingSupply": "14922.0",
+   "coin": "#12150",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "44766.0"
+  },
+  {
+   "prevDayPx": "0.39000",
+   "dayNtlVlm": "17190.00000",
+   "markPx": "0.360000",
+   "midPx": "0.360000",
+   "circulatingSupply": "14922.0",
+   "coin": "#12151",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "79583.0"
+  },
+  {
+   "prevDayPx": "0.35000",
+   "dayNtlVlm": "61320.00000",
+   "markPx": "0.380000",
+   "midPx": "0.380000",
+   "circulatingSupply": "53789.0",
+   "coin": "#14730",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "161368.0"
+  },
+  {
+   "prevDayPx": "0.65000",
+   "dayNtlVlm": "36792.00000",
+   "markPx": "0.620000",
+   "midPx": "0.620000",
+   "circulatingSupply": "53789.0",
+   "coin": "#14731",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "98903.0"
+  },
+  {
+   "prevDayPx": "0.24000",
+   "dayNtlVlm": "48770.00000",
+   "markPx": "0.270000",
+   "midPx": "0.270000",
+   "circulatingSupply": "60210.0",
+   "coin": "#14740",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "180630.0"
+  },
+  {
+   "prevDayPx": "0.76000",
+   "dayNtlVlm": "29262.00000",
+   "markPx": "0.730000",
+   "midPx": "0.730000",
+   "circulatingSupply": "60210.0",
+   "coin": "#14741",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "66808.0"
+  },
+  {
+   "prevDayPx": "0.16000",
+   "dayNtlVlm": "22410.00000",
+   "markPx": "0.190000",
+   "midPx": "0.190000",
+   "circulatingSupply": "39316.0",
+   "coin": "#14750",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "117947.0"
+  },
+  {
+   "prevDayPx": "0.84000",
+   "dayNtlVlm": "13446.00000",
+   "markPx": "0.810000",
+   "midPx": "0.810000",
+   "circulatingSupply": "39316.0",
+   "coin": "#14751",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "27667.0"
+  },
+  {
+   "prevDayPx": "0.06000",
+   "dayNtlVlm": "9870.00000",
+   "markPx": "0.090000",
+   "midPx": "0.090000",
+   "circulatingSupply": "36556.0",
+   "coin": "#14760",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "109667.0"
+  },
+  {
+   "prevDayPx": "0.94000",
+   "dayNtlVlm": "5922.00000",
+   "markPx": "0.910000",
+   "midPx": "0.910000",
+   "circulatingSupply": "36556.0",
+   "coin": "#14761",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "10846.0"
+  },
+  {
+   "prevDayPx": "0.00100",
+   "dayNtlVlm": "310.00000",
+   "markPx": "0.020000",
+   "midPx": "0.020000",
+   "circulatingSupply": "2067.0",
+   "coin": "#14720",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "6200.0"
+  },
+  {
+   "prevDayPx": "0.99900",
+   "dayNtlVlm": "186.00000",
+   "markPx": "0.980000",
+   "midPx": "0.980000",
+   "circulatingSupply": "2067.0",
+   "coin": "#14721",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "316.0"
+  },
+  {
+   "prevDayPx": "0.55000",
+   "dayNtlVlm": "142760.00000",
+   "markPx": "0.580000",
+   "midPx": "0.580000",
+   "circulatingSupply": "82046.0",
+   "coin": "#46670",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "246138.0"
+  },
+  {
+   "prevDayPx": "0.45000",
+   "dayNtlVlm": "85656.00000",
+   "markPx": "0.420000",
+   "midPx": "0.420000",
+   "circulatingSupply": "82046.0",
+   "coin": "#46671",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "339905.0"
+  },
+  {
+   "prevDayPx": "0.09000",
+   "dayNtlVlm": "8830.00000",
+   "markPx": "0.120000",
+   "midPx": "0.120000",
+   "circulatingSupply": "24528.0",
+   "coin": "#70300",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "73583.0"
+  },
+  {
+   "prevDayPx": "0.91000",
+   "dayNtlVlm": "5298.00000",
+   "markPx": "0.880000",
+   "midPx": "0.880000",
+   "circulatingSupply": "24528.0",
+   "coin": "#70301",
+   "totalSupply": "184467440737095.53125",
+   "dayBaseVlm": "10034.0"
+  }
+ ],
+ "chance": {
+  "6297": 0.43,
+  "6298": 0.36,
+  "6299": 0.57,
+  "13883": 0.22,
+  "13884": 0.51,
+  "13885": 0.26,
+  "13882": 0.01,
+  "1210": 0.31,
+  "1209": 0.18,
+  "1215": 0.64,
+  "1473": 0.38,
+  "1474": 0.27,
+  "1475": 0.19,
+  "1476": 0.09,
+  "1472": 0.02,
+  "4667": 0.58,
+  "7030": 0.12
+ }
+}

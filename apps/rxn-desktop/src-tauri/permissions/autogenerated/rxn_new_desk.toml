@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-new-desk"
+description = "Enables the rxn_new_desk command without any pre-configured scope."
+commands.allow = ["rxn_new_desk"]
+
+[[permission]]
+identifier = "deny-rxn-new-desk"
+description = "Denies the rxn_new_desk command without any pre-configured scope."
+commands.deny = ["rxn_new_desk"]

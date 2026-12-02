@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-wallet-cancel"
+description = "Enables the rxn_wallet_cancel command without any pre-configured scope."
+commands.allow = ["rxn_wallet_cancel"]
+
+[[permission]]
+identifier = "deny-rxn-wallet-cancel"
+description = "Denies the rxn_wallet_cancel command without any pre-configured scope."
+commands.deny = ["rxn_wallet_cancel"]

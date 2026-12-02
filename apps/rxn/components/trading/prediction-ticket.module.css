@@ -1,0 +1,405 @@
+/* The live ticket of a Hyperliquid prediction: one sum in large figures, the sums the market takes, what a win
+   pays and what it all costs in large, even figures — RXN's fee on its own line — and one button. The rest behind
+   «Details». Every control a finger can reach is at least 44 px tall. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- What is held on this side, and «Sell all» ---------- */
+
+.held {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.held > span {
+  min-width: 0;
+}
+
+.held button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(238, 241, 255, 0.16);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+/* ---------- Buy or sell, at the market or a limit ---------- */
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.seg button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seg button[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+/* ---------- The sum: one large field ---------- */
+
+.amount {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 10px;
+  min-height: 72px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  cursor: text;
+}
+
+.amount:focus-within {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.amount label {
+  grid-column: 1 / -1;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.amount input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  letter-spacing: -0.01em;
+}
+
+.amount input::placeholder {
+  color: var(--text-faint);
+}
+
+.amount .unit {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+/* ---------- The sums the market takes ---------- */
+
+.sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+}
+
+.sums button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sums button:hover {
+  background: rgba(238, 241, 255, 0.09);
+  color: var(--text);
+}
+
+.sums button[aria-pressed='true'] {
+  border-color: rgba(238, 241, 255, 0.28);
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--action);
+}
+
+/* ---------- The figures: what a win pays, what it costs, RXN's fee ---------- */
+
+.figures {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.06);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 14px 16px 12px;
+}
+
+.hero > span {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.hero > b {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.hero > small {
+  flex-basis: 100%;
+  text-align: right;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.up {
+  color: var(--long) !important;
+}
+
+.down {
+  color: var(--short) !important;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 2px 16px 10px;
+  border-top: 1px solid rgba(238, 241, 255, 0.06);
+}
+
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding-top: 8px;
+}
+
+.rows dt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.rows dt i {
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-style: normal;
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blank {
+  color: var(--text-faint) !important;
+}
+
+/* ---------- Details: the technical half ---------- */
+
+.more {
+  border-top: 1px solid rgba(238, 241, 255, 0.06);
+}
+
+.more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  list-style: none;
+  cursor: pointer;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.more[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.more > summary:hover,
+.more > summary:focus-visible {
+  color: var(--text);
+}
+
+.more dl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 6px;
+}
+
+.more dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--type-small);
+}
+
+.more dt {
+  color: var(--text-dim);
+}
+
+.more dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.more p {
+  margin: 4px 16px 14px;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* ---------- What to do, said once ---------- */
+
+.offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(238, 241, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.offer b {
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  white-space: nowrap;
+}
+
+.foot {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+@media (max-width: 420px) {
+  .amount input {
+    font-size: 28px;
+  }
+
+  .hero > b {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,840 @@
+/*
+ * rxn.gg/today: a page of data under the site's one width rule — the window less its margins (`--page-field`: 5% a side,
+ * 16–120 px, a ceiling of 2400 px), and the content uses that width: five markets stand in one row from 1200 px, the
+ * day's list and the rules beside them from 1600 px, one column on a phone. One button stands out: «Start in the
+ * terminal», once the list holds a market; «Add to today» is quiet beside it.
+ */
+
+.page {
+  --display: var(--font-display), system-ui, sans-serif;
+  --radius: 10px;
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 50% -120px, rgba(153, 69, 255, 0.16), transparent 70%),
+    var(--ink-deep);
+  color: var(--text);
+}
+/* Links take their colour from their own class: the page's reset weighs nothing (`:where`), so no rule needs `!important`. */
+:where(.page) a {
+  color: inherit;
+  text-decoration: none;
+}
+.page :focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.main {
+  width: var(--page-field);
+  margin: 0 auto;
+  padding: 32px 0 72px;
+  box-sizing: border-box;
+  /* At least a screen tall under the bar: the footer starts below the fold, so the page never jumps as its data comes. */
+  min-height: calc(100dvh - 56px);
+}
+
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.up {
+  color: var(--long);
+  font-style: normal;
+}
+.down {
+  color: var(--short);
+  font-style: normal;
+}
+.dim {
+  color: var(--text-dim);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Title ---------- */
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.heading {
+  min-width: 0;
+}
+.h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-stretch: 125%;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.lead {
+  margin: 8px 0 0;
+  max-width: 64ch;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+.when {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.day::first-letter {
+  text-transform: uppercase;
+}
+.readAt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.again {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 160ms;
+}
+.again:hover {
+  background: rgba(238, 241, 255, 0.13);
+}
+.full {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--violet-soft);
+  font-size: 12px;
+  font-weight: 600;
+  transition: box-shadow 160ms;
+}
+.full:hover {
+  box-shadow: inset 0 0 0 1px var(--violet-soft);
+}
+
+.offline {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: rgba(255, 178, 63, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.3);
+  color: var(--warm);
+  font-size: 13px;
+}
+
+/* ---------- The market in one line ---------- */
+
+.mood {
+  --tone: var(--amber);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 3px 0 0 var(--tone);
+  box-sizing: border-box;
+}
+.moodUp {
+  --tone: var(--long);
+}
+.moodDown {
+  --tone: var(--short);
+}
+.moodMixed {
+  --tone: var(--amber);
+}
+.moodWait {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.moodSay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+}
+.moodSay b {
+  font-weight: 700;
+}
+.moodDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+  flex: none;
+}
+.selective {
+  color: var(--amber);
+  font-weight: 600;
+}
+.moodFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.moodFacts > span + span::before {
+  content: '·';
+  margin: 0 10px;
+  color: var(--text-faint);
+}
+.moodFacts b {
+  color: var(--text);
+  font-weight: 600;
+}
+.moodFacts em {
+  margin-left: 4px;
+}
+
+/* ---------- The day's events ---------- */
+
+.events {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0 2px;
+  font-size: 13px;
+}
+.eventsLabel {
+  margin-right: 12px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.event {
+  color: var(--text);
+  transition: color 160ms;
+}
+.event:hover {
+  color: var(--violet-soft);
+}
+.eventsFailed {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  color: var(--warm);
+}
+.event + .event::before,
+.event + .dim::before {
+  content: '·';
+  margin: 0 10px;
+  color: var(--text-faint);
+}
+.eventTime {
+  color: var(--amber);
+  font-weight: 600;
+}
+/* One that has already been this morning: still said, quieter. */
+.eventPast {
+  opacity: 0.55;
+}
+
+/* ---------- The read and the list ---------- */
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 8px;
+}
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+  /* Each block as tall as what it says: the rules beside the list never stand as an empty card. */
+  align-items: start;
+}
+/* A phone and a small window: the day's list comes first once it holds a market — the day's plan, and its one button,
+   are what the person comes back to; the rules stay under the read. */
+@media (max-width: 839px) {
+  .side {
+    display: contents;
+  }
+  .listFirst .dayList {
+    order: -1;
+  }
+}
+@media (min-width: 840px) {
+  .side {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+@media (min-width: 1600px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+  /* A wide card draws its day taller too: the picture grows with the width it is given. */
+  .chart,
+  .chartWait,
+  .waitChart {
+    height: 112px;
+  }
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+    position: sticky;
+    top: 72px;
+  }
+}
+
+.picksHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+.h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-stretch: 112%;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+.note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.empty {
+  margin: 0;
+  padding: 28px 20px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge), 0 30px 80px -55px rgba(153, 69, 255, 0.55);
+  box-sizing: border-box;
+  transition: box-shadow 200ms;
+}
+.cardIn {
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.45), 0 30px 80px -55px rgba(20, 241, 149, 0.35);
+}
+.cardWait {
+  min-height: 260px;
+}
+.waitLine,
+.waitChart {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.04), rgba(238, 241, 255, 0.09), rgba(238, 241, 255, 0.04));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.waitLine {
+  height: 16px;
+  width: 70%;
+}
+.waitChart {
+  height: 88px;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waitLine,
+  .waitChart {
+    animation: none;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.sym {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cls {
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.price b {
+  font-weight: 600;
+}
+.price em {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chart {
+  position: relative;
+  height: 88px;
+  border-radius: 6px;
+  background: rgba(6, 5, 12, 0.35);
+}
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chartWait {
+  height: 88px;
+  border-radius: 6px;
+  background: rgba(6, 5, 12, 0.35);
+}
+.area {
+  stroke: none;
+  opacity: 0.12;
+}
+.line {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.area.lineUp {
+  fill: var(--long);
+}
+.area.lineDown {
+  fill: var(--short);
+}
+.line.lineUp {
+  stroke: var(--long);
+}
+.line.lineDown {
+  stroke: var(--short);
+}
+.levelLine {
+  stroke: var(--violet-soft);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.rangeLine {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.wrongLine {
+  stroke: var(--amber);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.dot {
+  position: absolute;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px -2px 0 0;
+  border-radius: 50%;
+}
+.dot.lineUp {
+  background: var(--long);
+  box-shadow: 0 0 8px var(--long);
+}
+.dot.lineDown {
+  background: var(--short);
+  box-shadow: 0 0 8px var(--short);
+}
+
+.why {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+/* One flowing line of text: the mark stays at its start however the words wrap. */
+.wrong {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+/* The four hours' range: no side taken, so a quiet mark. */
+.rangeMark {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin-right: 6px;
+  border-top: 2px dotted var(--text-faint);
+  vertical-align: middle;
+}
+.wrongMark {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin-right: 6px;
+  border-top: 2px dashed var(--amber);
+  vertical-align: middle;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.add,
+.addIn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms, box-shadow 160ms, color 160ms;
+}
+.add {
+  background: rgba(255, 104, 28, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.55);
+  color: var(--action-top);
+}
+.add:hover:not(:disabled) {
+  background: rgba(255, 104, 28, 0.16);
+}
+.add:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-faint);
+  cursor: default;
+}
+.addIn {
+  background: rgba(20, 241, 149, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(20, 241, 149, 0.45);
+  color: var(--long);
+}
+.addIn:hover {
+  background: rgba(20, 241, 149, 0.16);
+}
+.open {
+  color: var(--text-dim);
+  font-size: 12px;
+  transition: color 160ms;
+}
+.open:hover {
+  color: var(--text);
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: 12px;
+}
+.details summary {
+  color: var(--text-dim);
+  cursor: pointer;
+  list-style: none;
+}
+.details summary::-webkit-details-marker {
+  display: none;
+}
+.details summary::after {
+  content: ' ▾';
+  color: var(--text-faint);
+}
+.details[open] summary::after {
+  content: ' ▴';
+}
+.details dl {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+.details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.details dt {
+  color: var(--text-dim);
+}
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Today's list ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge), 0 30px 80px -55px rgba(153, 69, 255, 0.55);
+}
+.listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.count {
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.listEmpty {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.listRows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.04);
+}
+.listPick {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.listPick b {
+  color: var(--amber);
+  font-weight: 700;
+}
+.listPick span {
+  margin-left: auto;
+}
+.listPick em {
+  font-size: 12px;
+  font-weight: 600;
+}
+.remove {
+  width: 36px;
+  height: 36px;
+  margin-right: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 18px;
+  cursor: pointer;
+}
+.remove:hover {
+  background: rgba(238, 241, 255, 0.08);
+  color: var(--text);
+}
+.listNote {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.listGo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 6px;
+  color: #160a03;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  box-shadow: inset 0 0 0 1px rgba(255, 178, 63, 0.35), 0 10px 30px -12px rgba(255, 104, 28, 0.8);
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-stretch: 112%;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: box-shadow 220ms ease-out;
+}
+.go:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 231, 194, 0.55), 0 14px 40px -10px rgba(255, 104, 28, 0.95);
+}
+.quiet {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.quiet:hover {
+  color: var(--text);
+}
+
+.disclaimer {
+  margin: 12px 0 0;
+  max-width: var(--text-most);
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- A phone ---------- */
+
+@media (max-width: 599px) {
+  .main {
+    padding-top: 20px;
+  }
+  .moodFacts,
+  .events {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .moodFacts > span + span::before,
+  .event + .event::before,
+  .event + .dim::before {
+    content: none;
+  }
+  .eventsLabel {
+    margin: 0 0 2px;
+  }
+  .h1 {
+    font-size: 28px;
+  }
+  .lead {
+    font-size: 14px;
+  }
+  .mood {
+    padding: 12px 14px;
+  }
+  .moodSay {
+    font-size: 15px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chart,
+  .chartWait,
+  .waitChart {
+    height: 72px;
+  }
+  .add,
+  .addIn {
+    flex: 1;
+    height: 44px;
+  }
+  .go {
+    flex: 1;
+    height: 44px;
+  }
+  .remove {
+    width: 44px;
+    height: 44px;
+  }
+  .listPick {
+    min-height: 44px;
+  }
+  .again,
+  .full {
+    height: 32px;
+  }
+}
+
+/* A thumb's 44 px on a touch screen of any width. */
+@media (pointer: coarse) {
+  .add,
+  .addIn,
+  .go,
+  .remove {
+    min-height: 44px;
+  }
+}

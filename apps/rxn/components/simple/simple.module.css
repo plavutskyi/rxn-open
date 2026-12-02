@@ -1,0 +1,345 @@
+/* The simple ticket: one amount, two buttons, three lines — the desk's own tokens, the professional ticket's tones. */
+
+.simple {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--type-base);
+}
+
+.name b {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.switch {
+  display: flex;
+  flex: none;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.switchItem {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.switchItem[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -4px 0 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+/* One line, whatever the language: it never breaks, and a word too long for a narrow ticket ends in «…» rather than
+   hang on a line of its own. */
+.terms > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terms i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.held {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  cursor: text;
+}
+
+.field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.fieldLabel {
+  flex: none;
+}
+
+.dollar {
+  flex: none;
+  margin-left: auto;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+}
+
+.unit {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip {
+  flex: none;
+  min-width: 52px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.14);
+  color: var(--text);
+}
+
+.free {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.why {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* Two buttons side by side, each its side's own colour; the words wrap rather than shrink. */
+.acts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.acts > :only-child {
+  grid-column: 1 / -1;
+}
+
+.act {
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 3px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  transition: filter 120ms ease-out;
+}
+
+.act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+/* The amount under the act, in the figures' own weight. */
+.actUsd {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.act:active {
+  filter: brightness(0.96);
+}
+
+.buy {
+  background: linear-gradient(180deg, #5cffbe, var(--long));
+  color: #04140c;
+  box-shadow: 0 12px 30px -14px rgba(20, 241, 149, 0.55);
+}
+
+.sell {
+  background: linear-gradient(180deg, #ff7b6d, var(--short));
+  color: #1a0503;
+  box-shadow: 0 12px 30px -14px rgba(255, 75, 58, 0.6);
+}
+
+.act:disabled {
+  background: rgba(238, 241, 255, 0.07);
+  color: var(--text-dim);
+  box-shadow: none;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A thumb's room on a phone: each line 40 px and the 4 px between them — the two «i»'s 44 px reaches no longer
+   cross, so a tap on one never opens the other's note. */
+@media (pointer: coarse) {
+  :global(:where(html:not([data-desk]))) .line {
+    min-height: 40px;
+  }
+}
+
+.dotOpen,
+.dotShut {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--long);
+  vertical-align: middle;
+}
+
+.dotShut {
+  background: var(--amber);
+}
+
+.about {
+  display: block;
+}
+
+.about + .about {
+  margin-top: 6px;
+}
+
+.warn {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.preipo {
+  display: block;
+  margin: 0 0 10px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+}
+
+.rows > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rows > span > span {
+  color: var(--text-dim);
+}
+
+.rows b {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* A finger, not a pointer: every control at least 44 px high. */
+@media (pointer: coarse) {
+  .switchItem,
+  .chip {
+    height: 44px;
+  }
+}

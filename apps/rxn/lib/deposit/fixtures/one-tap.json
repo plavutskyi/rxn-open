@@ -1,0 +1,1005 @@
+{
+ "_": "Recorded 18.11.2026 from rxn.gg: /api/bridge?op=chains (the card's networks), op=balances for 0x1111…1111 (money on several networks), 0xfedc…ba98 (only gas) and 0x9c41…c7e6 (nothing), op=quote into the Hyperliquid account (perps USDC) for 0x1111…1111; Hyperliquid allMids for the coins' prices. Optimism's USDT0 is left out of the list: its address is in no registry of the public copy.",
+ "chains": [
+  {
+   "id": 42161,
+   "name": "Arbitrum",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/42161/dark.png",
+   "explorer": "https://arbiscan.io",
+   "native": {
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/42161/light.png",
+    "asset": "eth",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 42161,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "ETH",
+     "name": "Ether",
+     "decimals": 18,
+     "logo": "https://assets.relay.link/icons/1/light.png",
+     "asset": "eth",
+     "verified": true
+    },
+    {
+     "chainId": 42161,
+     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 42161,
+     "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "symbol": "USDT",
+     "name": "Tether USD",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/39963/large/usdt.png?1724952731",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 42161,
+     "address": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "name": "Wrapped Ether",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/39810/large/weth.png",
+     "asset": "weth",
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 8453,
+   "name": "Base",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/8453/dark.png",
+   "explorer": "https://basescan.org",
+   "native": {
+    "chainId": 8453,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/8453/light.png",
+    "asset": "eth",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 8453,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "ETH",
+     "name": "Ether",
+     "decimals": 18,
+     "logo": "https://assets.relay.link/icons/1/light.png",
+     "asset": "eth",
+     "verified": true
+    },
+    {
+     "chainId": 8453,
+     "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 8453,
+     "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+     "symbol": "USDT",
+     "name": "Tether USD",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/39963/large/usdt.png?1724952731",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 8453,
+     "address": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "name": "Wrapped Ether",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/39810/large/weth.png",
+     "asset": "weth",
+     "verified": true
+    },
+    {
+     "chainId": 8453,
+     "address": "0x4ed4e862860bed51a9570b96d89af5e1b0efefed",
+     "symbol": "DEGEN",
+     "name": "Degen",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/34515/large/android-chrome-512x512.png?1706198225",
+     "asset": "degen",
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 10,
+   "name": "Optimism",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/10/dark.png",
+   "explorer": "https://optimistic.etherscan.io",
+   "native": {
+    "chainId": 10,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/10/light.png",
+    "asset": "eth",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 10,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "ETH",
+     "name": "Ether",
+     "decimals": 18,
+     "logo": "https://assets.relay.link/icons/1/light.png",
+     "asset": "eth",
+     "verified": true
+    },
+    {
+     "chainId": 10,
+     "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 10,
+     "address": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "name": "Wrapped Ether",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/39810/large/weth.png",
+     "asset": "weth",
+     "verified": true
+    },
+    {
+     "chainId": 10,
+     "address": "0x4200000000000000000000000000000000000042",
+     "symbol": "OP",
+     "name": "Optimism",
+     "decimals": 18,
+     "logo": "https://ethereum-optimism.github.io/data/OP/logo.png",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 999,
+   "name": "HyperEVM",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/999/dark.png",
+   "explorer": "https://hyperevmscan.io",
+   "native": {
+    "chainId": 999,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "HYPE",
+    "name": "HYPE",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/999/light.png",
+    "asset": "hype",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 999,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "HYPE",
+     "name": "HYPE",
+     "decimals": 18,
+     "logo": "https://assets.coingecko.com/coins/images/50882/standard/hyperliquid.jpg?1729431300",
+     "asset": "hype",
+     "verified": true
+    },
+    {
+     "chainId": 999,
+     "address": "0xb88339cb7199b77e23db6e890353e22632ba630f",
+     "symbol": "USDC",
+     "name": "USDC",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 999,
+     "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+     "symbol": "USD₮0",
+     "name": "USD₮0",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/53705/large/usdt0.jpg?1737086183",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 999,
+     "address": "0x5555555555555555555555555555555555555555",
+     "symbol": "WHYPE",
+     "name": "Wrapped HYPE",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/54469/large/_UP3jBsi_400x400.jpg?1739905920",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 137,
+   "name": "Polygon",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/137/dark.png",
+   "explorer": "https://polygonscan.com",
+   "native": {
+    "chainId": 137,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "POL",
+    "name": "POL",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/137/light.png",
+    "asset": "matic",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 137,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "POL",
+     "name": "POL",
+     "decimals": 18,
+     "logo": "https://assets.coingecko.com/coins/images/4713/thumb/matic-token-icon.png?1624446912",
+     "asset": "matic",
+     "verified": true
+    },
+    {
+     "chainId": 137,
+     "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 137,
+     "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+     "symbol": "USDT",
+     "name": "Tether USD",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/39963/large/usdt.png?1724952731",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 137,
+     "address": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WPOL",
+     "name": "Wrapped POL",
+     "decimals": 18,
+     "logo": "https://assets.coingecko.com/coins/images/4713/thumb/matic-token-icon.png?1624446912",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 56,
+   "name": "BNB",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/56/dark.png",
+   "explorer": "https://bscscan.com",
+   "native": {
+    "chainId": 56,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "BNB",
+    "name": "Binance Coin",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/56/light.png",
+    "asset": "bnb",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 56,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "BNB",
+     "name": "Binance Coin",
+     "decimals": 18,
+     "logo": "https://assets.relay.link/icons/currencies/bnb.png",
+     "asset": "bnb",
+     "verified": true
+    },
+    {
+     "chainId": 56,
+     "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+     "symbol": "USDC",
+     "name": "USDCoin",
+     "decimals": 18,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 56,
+     "address": "0x55d398326f99059ff775485246999027b3197955",
+     "symbol": "USDT",
+     "name": "Tether USD",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/39963/large/usdt.png?1724952731",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 56,
+     "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+     "symbol": "WBNB",
+     "name": "Wrapped BNB",
+     "decimals": 18,
+     "logo": "https://raw.githubusercontent.com/Uniswap/assets/master/blockchains/smartchain/assets/0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c/logo.png",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 43114,
+   "name": "Avalanche",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/43114/dark.png",
+   "explorer": "https://snowtrace.io",
+   "native": {
+    "chainId": 43114,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "AVAX",
+    "name": "Avax",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/43114/light.png",
+    "asset": "avax",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 43114,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "AVAX",
+     "name": "Avax",
+     "decimals": 18,
+     "logo": "https://raw.githubusercontent.com/Uniswap/assets/master/blockchains/avalanchec/assets/0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7/logo.png",
+     "asset": "avax",
+     "verified": true
+    },
+    {
+     "chainId": 43114,
+     "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 43114,
+     "address": "0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7",
+     "symbol": "WAVAX",
+     "name": "Wrapped AVAX",
+     "decimals": 18,
+     "logo": "https://raw.githubusercontent.com/Uniswap/assets/master/blockchains/avalanchec/assets/0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7/logo.png",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 1,
+   "name": "Ethereum",
+   "vm": "evm",
+   "icon": "https://assets.relay.link/icons/1/dark.png",
+   "explorer": "https://etherscan.io",
+   "native": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "logo": "https://assets.relay.link/icons/1/light.png",
+    "asset": "eth",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 1,
+     "address": "0x0000000000000000000000000000000000000000",
+     "symbol": "ETH",
+     "name": "Ether",
+     "decimals": 18,
+     "logo": "https://assets.relay.link/icons/1/light.png",
+     "asset": "eth",
+     "verified": true
+    },
+    {
+     "chainId": 1,
+     "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 1,
+     "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "symbol": "USDT",
+     "name": "Tether USD",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/39963/large/usdt.png?1724952731",
+     "asset": "usdt",
+     "verified": true
+    },
+    {
+     "chainId": 1,
+     "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "name": "Wrapped Ether",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/39810/large/weth.png",
+     "asset": "weth",
+     "verified": true
+    },
+    {
+     "chainId": 1,
+     "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+     "symbol": "DAI",
+     "name": "Dai Stablecoin",
+     "decimals": 18,
+     "logo": "https://coin-images.coingecko.com/coins/images/9956/large/Badge_Dai.png?1696509996",
+     "asset": "dai",
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 792703809,
+   "name": "Solana",
+   "vm": "svm",
+   "icon": "https://assets.relay.link/icons/792703809/dark.png",
+   "explorer": "https://solscan.io",
+   "native": {
+    "chainId": 792703809,
+    "address": "11111111111111111111111111111111",
+    "symbol": "SOL",
+    "name": "Solana",
+    "decimals": 9,
+    "logo": "https://assets.relay.link/icons/792703809/light.png",
+    "asset": "sol",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 792703809,
+     "address": "11111111111111111111111111111111",
+     "symbol": "SOL",
+     "name": "Solana",
+     "decimals": 9,
+     "logo": "https://upload.wikimedia.org/wikipedia/en/b/b9/Solana_logo.png",
+     "asset": "sol",
+     "verified": true
+    },
+    {
+     "chainId": 792703809,
+     "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 792703809,
+     "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "symbol": "USDT",
+     "name": "USDT",
+     "decimals": 6,
+     "logo": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
+     "asset": "usdt",
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  },
+  {
+   "id": 1337,
+   "name": "Hyperliquid",
+   "vm": "hypercore",
+   "icon": "https://assets.relay.link/icons/1337/dark.png",
+   "explorer": "https://app.hyperliquid.xyz/explorer",
+   "native": {
+    "chainId": 1337,
+    "address": "0x00000000000000000000000000000000",
+    "symbol": "USDC",
+    "name": "USDC (Perps)",
+    "decimals": 8,
+    "logo": "https://assets.relay.link/icons/1337/light.png",
+    "asset": "usdc",
+    "verified": true
+   },
+   "featured": [
+    {
+     "chainId": 1337,
+     "address": "0x00000000000000000000000000000000",
+     "symbol": "USDC",
+     "name": "USDC (Perps)",
+     "decimals": 8,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": "usdc",
+     "verified": true
+    },
+    {
+     "chainId": 1337,
+     "address": "0x2e6d84f2d7ca82e6581e03523e4389f7",
+     "symbol": "USDe",
+     "name": "USDe (Spot)",
+     "decimals": 2,
+     "logo": "https://assets.coingecko.com/coins/images/33613/standard/usde.png?1733810059",
+     "asset": "usde",
+     "verified": true
+    },
+    {
+     "chainId": 1337,
+     "address": "0x6d1e7cde53ba9467b783cb7c530ce054",
+     "symbol": "USDC",
+     "name": "USDC (Spot)",
+     "decimals": 8,
+     "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "asset": null,
+     "verified": true
+    }
+   ],
+   "from": true,
+   "to": true
+  }
+ ],
+ "mids": {
+  "ETH": 1768.75,
+  "SOL": 73.6835,
+  "BNB": 583.215,
+  "AVAX": 6.9841,
+  "POL": 0.080743,
+  "HYPE": 67.102
+ },
+ "balances": {
+  "0x1111111111111111111111111111111111111111": {
+   "1": {
+    "0x0000000000000000000000000000000000000000": "5761871288750612405",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "1528855507",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": "5327549085"
+   },
+   "10": {
+    "0x0000000000000000000000000000000000000000": "1816076292030929",
+    "0x0b2c639c533813f4aa9d7837caf62653d097ff85": "6"
+   },
+   "56": {
+    "0x0000000000000000000000000000000000000000": "339847049729326757",
+    "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "25736208052597309831",
+    "0x55d398326f99059ff775485246999027b3197955": "458087319736442798423"
+   },
+   "137": {
+    "0x0000000000000000000000000000000000000000": "33345730912915999959",
+    "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359": "131365309",
+    "0xc2132d05d31c914a87c6611c10748aeb04b58e8f": "27951162"
+   },
+   "999": {
+    "0x0000000000000000000000000000000000000000": "58038892472474816751",
+    "0xb88339cb7199b77e23db6e890353e22632ba630f": "0",
+    "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb": "0"
+   },
+   "8453": {
+    "0x0000000000000000000000000000000000000000": "354910038853477846",
+    "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": "280539606",
+    "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2": "2969901"
+   },
+   "42161": {
+    "0x0000000000000000000000000000000000000000": "4310074101290840",
+    "0xaf88d065e77c8cc2239327c5edb3a432268e5831": "113176718",
+    "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9": "7238865"
+   },
+   "43114": {
+    "0x0000000000000000000000000000000000000000": "84348738319661663",
+    "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": "0"
+   }
+  },
+  "0x9c41000000000000a7e3d2b8f6c4e1a0b9d8c7e6": {
+   "1": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "0",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": "0"
+   },
+   "10": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x0b2c639c533813f4aa9d7837caf62653d097ff85": "0"
+   },
+   "56": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "0",
+    "0x55d398326f99059ff775485246999027b3197955": "0"
+   },
+   "137": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359": "0",
+    "0xc2132d05d31c914a87c6611c10748aeb04b58e8f": "0"
+   },
+   "999": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xb88339cb7199b77e23db6e890353e22632ba630f": "0",
+    "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb": "0"
+   },
+   "8453": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": "0",
+    "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2": "0"
+   },
+   "42161": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xaf88d065e77c8cc2239327c5edb3a432268e5831": "0",
+    "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9": "0"
+   },
+   "43114": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": "0"
+   }
+  },
+  "0xfedcba9876543210fedcba9876543210fedcba98": {
+   "1": {
+    "0x0000000000000000000000000000000000000000": "552000000000000",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "0",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": "0"
+   },
+   "10": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x0b2c639c533813f4aa9d7837caf62653d097ff85": "0"
+   },
+   "56": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "0",
+    "0x55d398326f99059ff775485246999027b3197955": "0"
+   },
+   "137": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359": "0",
+    "0xc2132d05d31c914a87c6611c10748aeb04b58e8f": "0"
+   },
+   "999": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xb88339cb7199b77e23db6e890353e22632ba630f": "0",
+    "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb": "0"
+   },
+   "8453": {
+    "0x0000000000000000000000000000000000000000": "389958994994899",
+    "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": "0",
+    "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2": "0"
+   },
+   "42161": {
+    "0x0000000000000000000000000000000000000000": "0",
+    "0xaf88d065e77c8cc2239327c5edb3a432268e5831": "0",
+    "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9": "0"
+   },
+   "43114": {
+    "0x0000000000000000000000000000000000000000": "60000000000000000",
+    "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": "0"
+   }
+  }
+ },
+ "quotes": {
+  "baseUsdc100": {
+   "requestId": "0x1795025645202a779f628067eabd0a2979118c6fef857da18ea3ce5b92b63575",
+   "kind": "deposit",
+   "bps": 0,
+   "from": {
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "decimals": 6,
+    "units": "100000000",
+    "usd": 99.9817,
+    "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694"
+   },
+   "to": {
+    "chainId": 1337,
+    "address": "0x00000000000000000000000000000000",
+    "symbol": "USDC",
+    "decimals": 8,
+    "units": "9996999700",
+    "usd": 99.961999,
+    "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+    "min": "9797059700"
+   },
+   "recipient": "0x1111111111111111111111111111111111111111",
+   "fees": {
+    "relayUsd": 0.029998,
+    "gasUsd": 0.000907,
+    "fillUsd": 0,
+    "rxnUsd": 0
+   },
+   "cost": {
+    "payUsd": 99.9817,
+    "getUsd": 99.961999,
+    "lossUsd": 0.019700999999997748,
+    "lossPct": 0.019704605942885294
+   },
+   "gas": null,
+   "exit": null,
+   "seconds": 1,
+   "impact": -0.02,
+   "swapImpact": 0.01,
+   "rate": 0.9996999700000001,
+   "via": "relay",
+   "steps": [
+    {
+     "kind": "evm-tx",
+     "id": "approve",
+     "role": "approve",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000005f5e100",
+      "value": "0x0",
+      "chainId": 8453
+     }
+    },
+    {
+     "kind": "evm-tx",
+     "id": "deposit",
+     "role": "deposit",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0xe80179520000000000000000000000001111111111111111111111111111111111111111000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000005f5e100f5b48f9c4908386af86e9dda5cd46e5842690c718a9b36fd5212264d77a04116",
+      "value": "0x0",
+      "chainId": 8453
+     }
+    }
+   ]
+  },
+  "arbUsdc100": {
+   "requestId": "0x179502564750efdb9827428431e0dcd54920222299146ea580620b1ce26c9f3c",
+   "kind": "deposit",
+   "bps": 0,
+   "from": {
+    "chainId": 42161,
+    "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "symbol": "USDC",
+    "decimals": 6,
+    "units": "100000000",
+    "usd": 99.9817,
+    "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png"
+   },
+   "to": {
+    "chainId": 1337,
+    "address": "0x00000000000000000000000000000000",
+    "symbol": "USDC",
+    "decimals": 8,
+    "units": "10000000000",
+    "usd": 99.992,
+    "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+    "min": "9800000000"
+   },
+   "recipient": "0x1111111111111111111111111111111111111111",
+   "fees": {
+    "relayUsd": 0,
+    "gasUsd": 0.003052,
+    "fillUsd": 0,
+    "rxnUsd": 0
+   },
+   "cost": {
+    "payUsd": 99.9817,
+    "getUsd": 99.992,
+    "lossUsd": 0,
+    "lossPct": 0
+   },
+   "gas": null,
+   "exit": null,
+   "seconds": 1,
+   "impact": 0.01,
+   "swapImpact": 0.01,
+   "rate": 1,
+   "via": "relay",
+   "steps": [
+    {
+     "kind": "evm-tx",
+     "id": "approve",
+     "role": "approve",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+      "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000005f5e100",
+      "value": "0x0",
+      "chainId": 42161
+     }
+    },
+    {
+     "kind": "evm-tx",
+     "id": "deposit",
+     "role": "deposit",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0xe80179520000000000000000000000001111111111111111111111111111111111111111000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e58310000000000000000000000000000000000000000000000000000000005f5e100695579031afa178cc6f701ce316201acc5f0cc947c1bd3b6ffb6f50bfeb60f7c",
+      "value": "0x0",
+      "chainId": 42161
+     }
+    }
+   ]
+  },
+  "ethUsdc100": {
+   "requestId": "0x17950256484a3cbf980d5e0800ef5a559473d7c5a28c3282ab091e19f261747c",
+   "kind": "deposit",
+   "bps": 0,
+   "from": {
+    "chainId": 1,
+    "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "symbol": "USDC",
+    "decimals": 6,
+    "units": "100000000",
+    "usd": 99.981,
+    "logo": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png?1696506694"
+   },
+   "to": {
+    "chainId": 1337,
+    "address": "0x00000000000000000000000000000000",
+    "symbol": "USDC",
+    "decimals": 8,
+    "units": "9996999700",
+    "usd": 99.961999,
+    "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+    "min": "9797059700"
+   },
+   "recipient": "0x1111111111111111111111111111111111111111",
+   "fees": {
+    "relayUsd": 0.029997,
+    "gasUsd": 0.09028,
+    "fillUsd": 0,
+    "rxnUsd": 0
+   },
+   "cost": {
+    "payUsd": 99.981,
+    "getUsd": 99.961999,
+    "lossUsd": 0.01900099999998872,
+    "lossPct": 0.019004610876055174
+   },
+   "gas": null,
+   "exit": null,
+   "seconds": 1,
+   "impact": -0.02,
+   "swapImpact": 0.01,
+   "rate": 0.9996999700000001,
+   "via": "relay",
+   "steps": [
+    {
+     "kind": "evm-tx",
+     "id": "approve",
+     "role": "approve",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000005f5e100",
+      "value": "0x0",
+      "chainId": 1
+     }
+    },
+    {
+     "kind": "evm-tx",
+     "id": "deposit",
+     "role": "deposit",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0xe80179520000000000000000000000001111111111111111111111111111111111111111000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000005f5e100b9a4005907e2f3cf06682d761e6b5189c32ab79af0af7d5e20bec697f2c503cf",
+      "value": "0x0",
+      "chainId": 1
+     }
+    }
+   ]
+  },
+  "baseEth003": {
+   "requestId": "0x1795025649b7efafacb34828dce41ae29fcdcc5672089c55470b17ada8fc72b0",
+   "kind": "deposit",
+   "bps": 0,
+   "from": {
+    "chainId": 8453,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18,
+    "units": "30000000000000000",
+    "usd": 52.905143,
+    "logo": "https://assets.relay.link/icons/1/light.png"
+   },
+   "to": {
+    "chainId": 1337,
+    "address": "0x00000000000000000000000000000000",
+    "symbol": "USDC",
+    "decimals": 8,
+    "units": "5281346600",
+    "usd": 52.809241,
+    "logo": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+    "min": "5175719700"
+   },
+   "recipient": "0x1111111111111111111111111111111111111111",
+   "fees": {
+    "relayUsd": 0.056764,
+    "gasUsd": 0.00038,
+    "fillUsd": 0,
+    "rxnUsd": 0
+   },
+   "cost": {
+    "payUsd": 52.905143,
+    "getUsd": 52.809241,
+    "lossUsd": 0.09590200000000237,
+    "lossPct": 0.18127160151519175
+   },
+   "gas": null,
+   "exit": null,
+   "seconds": 1,
+   "impact": -0.18,
+   "swapImpact": -0.07,
+   "rate": 1760.4488666666666,
+   "via": "relay",
+   "steps": [
+    {
+     "kind": "evm-tx",
+     "id": "deposit",
+     "role": "deposit",
+     "tx": {
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0x49290c1c0000000000000000000000001111111111111111111111111111111111111111c45e37657637fc1c01bb158cb086450afba9e953678b9299ead3f0c79ee7d9d1",
+      "value": "0x6a94d74f430000",
+      "chainId": 8453
+     }
+    }
+   ]
+  }
+ }
+}

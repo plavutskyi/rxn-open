@@ -1,0 +1,11 @@
+/* The ink under everything, with the violet dawn the desk's blocks stand in. */
+.terminal {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(1200px 500px at 70% -10%, #1a1033, var(--ink-deep) 70%);
+}
+
+/* The blocks while the Markets page stands in their place: kept as they are, unseen and out of reach. */
+.away {
+  visibility: hidden;
+}

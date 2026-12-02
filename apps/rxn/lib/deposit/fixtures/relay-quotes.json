@@ -1,0 +1,1408 @@
+{
+ "captured": "2026-11-01, live POST https://api.relay.link/quote (keyless) by the research, never signed; user and recipient are placeholder addresses",
+ "quotes": {
+  "base-usdc-permit": {
+   "requestId": "0x179352448039f0d94f0312b894a7876e47c99b58ad3f39013d5172e2d7703295",
+   "steps": [
+    {
+     "id": "authorize1",
+     "action": "Sign authorization",
+     "description": "Sign to approve swap of USDC for USDC",
+     "kind": "signature",
+     "items": [
+      {
+       "status": "incomplete",
+       "data": {
+        "sign": {
+         "signatureKind": "eip712",
+         "types": {
+          "ReceiveWithAuthorization": [
+           {
+            "name": "from",
+            "type": "address"
+           },
+           {
+            "name": "to",
+            "type": "address"
+           },
+           {
+            "name": "value",
+            "type": "uint256"
+           },
+           {
+            "name": "validAfter",
+            "type": "uint256"
+           },
+           {
+            "name": "validBefore",
+            "type": "uint256"
+           },
+           {
+            "name": "nonce",
+            "type": "bytes32"
+           }
+          ]
+         },
+         "domain": {
+          "name": "USD Coin",
+          "version": "2",
+          "chainId": 8453,
+          "verifyingContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+         },
+         "primaryType": "ReceiveWithAuthorization",
+         "value": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be",
+          "value": "100000000",
+          "validAfter": 0,
+          "validBefore": 1793525080,
+          "nonce": "0x1781e9cbea326017724b52bc82ac613fd3cb685153360bb4faecda082a7c6411"
+         }
+        },
+        "post": {
+         "endpoint": "/execute/permits",
+         "method": "POST",
+         "body": {
+          "kind": "eip3009",
+          "requestId": "0x179352448039f0d94f0312b894a7876e47c99b58ad3f39013d5172e2d7703295",
+          "api": "swap"
+         }
+        }
+       },
+       "check": {
+        "endpoint": "/intents/status?requestId=0x179352448039f0d94f0312b894a7876e47c99b58ad3f39013d5172e2d7703295",
+        "method": "GET"
+       }
+      }
+     ],
+     "requestId": "0x179352448039f0d94f0312b894a7876e47c99b58ad3f39013d5172e2d7703295"
+    }
+   ],
+   "fees": {
+    "gas": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "relayer": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "34831",
+     "amountFormatted": "0.034831",
+     "amountUsd": "0.034824",
+     "minimumAmount": "34831"
+    },
+    "relayerGas": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "4828",
+     "amountFormatted": "0.004828",
+     "amountUsd": "0.004827",
+     "minimumAmount": "4828"
+    },
+    "relayerService": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "30003",
+     "amountFormatted": "0.030003",
+     "amountUsd": "0.029997",
+     "minimumAmount": "30003"
+    },
+    "app": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "subsidized": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    }
+   },
+   "details": {
+    "operation": "swap",
+    "sender": "0x1111111111111111111111111111111111111111",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "currencyIn": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "100000000",
+     "amountFormatted": "100.0",
+     "amountUsd": "99.980200",
+     "minimumAmount": "100000000"
+    },
+    "currencyOut": {
+     "currency": {
+      "chainId": 1337,
+      "address": "0x00000000000000000000000000000000",
+      "symbol": "USDC",
+      "name": "USDC (Perps)",
+      "decimals": 8
+     },
+     "amount": "9996516900",
+     "amountFormatted": "99.965169",
+     "amountUsd": "99.945376",
+     "minimumAmount": "9796586500"
+    },
+    "refundCurrency": {
+     "currency": {
+      "chainId": 8453,
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "100000000",
+     "amountFormatted": "100.0",
+     "amountUsd": "99.980200",
+     "minimumAmount": "100000000"
+    },
+    "totalImpact": {
+     "usd": "-0.034824",
+     "percent": "-0.03"
+    },
+    "swapImpact": {
+     "usd": "0.000000",
+     "percent": "0.00"
+    },
+    "expandedPriceImpact": {
+     "swap": {
+      "usd": "-0.009998"
+     },
+     "execution": {
+      "usd": "-0.024826"
+     },
+     "relay": {
+      "usd": "0"
+     },
+     "app": {
+      "usd": "0"
+     },
+     "sponsored": {
+      "usd": "0"
+     }
+    },
+    "rate": "0.99965169",
+    "slippageTolerance": {
+     "total": "200",
+     "origin": {
+      "usd": "0.000000",
+      "value": "0",
+      "percent": "0.00"
+     },
+     "destination": {
+      "usd": "1.998908",
+      "value": "199930400",
+      "percent": "2.00"
+     }
+    },
+    "timeEstimate": 1,
+    "userBalance": "0",
+    "isFixedRate": false,
+    "route": {
+     "origin": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 8453,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6
+       },
+       "amount": "100000000",
+       "amountFormatted": "100.0",
+       "amountUsd": "99.980200",
+       "minimumAmount": "100000000"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 8453,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6
+       },
+       "amount": "100000000",
+       "amountFormatted": "100.0",
+       "amountUsd": "99.980200",
+       "minimumAmount": "100000000"
+      },
+      "router": "relay"
+     },
+     "destination": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "9996516900",
+       "amountFormatted": "99.965169",
+       "amountUsd": "99.945376",
+       "minimumAmount": "9796586500"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "9996516900",
+       "amountFormatted": "99.965169",
+       "amountUsd": "99.945376",
+       "minimumAmount": "9796586500"
+      },
+      "router": "relay"
+     }
+    }
+   },
+   "protocol": {
+    "v2": {
+     "orderId": "0x4fe006eee7d10796a426dbb56469a41cf6078b776689f6fec86fab95b00b4cec",
+     "hubType": "onchain",
+     "orderData": {
+      "version": "v1",
+      "solverChainId": "base",
+      "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "salt": "0x878f9fad8d0ff068b08d76f2f372c0771c59830a4e8796f229f0795424753b9f",
+      "inputs": [
+       {
+        "payment": {
+         "chainId": "base",
+         "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+         "amount": "100000000",
+         "weight": "1"
+        },
+        "refunds": [
+         {
+          "chainId": "base",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "minimumAmount": "0",
+          "deadline": 1794129280,
+          "extraData": "0x000000000000000000000000b92fe925dc43a0ecde6c8b1a2709c170ec4fff4f"
+         },
+         {
+          "chainId": "hyperliquid",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x00000000000000000000000000000000",
+          "minimumAmount": "0",
+          "deadline": 1794129280,
+          "extraData": "0x"
+         }
+        ]
+       }
+      ],
+      "output": {
+       "chainId": "hyperliquid",
+       "payments": [
+        {
+         "recipient": "0x1111111111111111111111111111111111111111",
+         "currency": "0x00000000000000000000000000000000",
+         "minimumAmount": "9796586500",
+         "expectedAmount": "9996516900"
+        }
+       ],
+       "calls": [],
+       "deadline": 1794129280,
+       "extraData": "0x"
+      },
+      "fees": []
+     },
+     "paymentDetails": {
+      "chainId": "base",
+      "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "100000000"
+     }
+    }
+   }
+  },
+  "arbitrum-eth": {
+   "requestId": "0x1793524482ecdbf972249fbb11492caa08f876e8c795385a6f6703bb0b8dfd1e",
+   "steps": [
+    {
+     "id": "deposit",
+     "action": "Confirm transaction in your wallet",
+     "description": "Depositing funds to the relayer to execute the swap for USDC",
+     "kind": "transaction",
+     "items": [
+      {
+       "status": "incomplete",
+       "data": {
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+        "data": "0x49290c1c00000000000000000000000011111111111111111111111111111111111111114514803c935810830343c796808e7920f6c581ba7cf4b4b838ad5ec40633166f",
+        "value": "10000000000000000",
+        "chainId": 42161,
+        "gas": "32713",
+        "maxFeePerGas": "22000000",
+        "maxPriorityFeePerGas": "0"
+       },
+       "check": {
+        "endpoint": "/intents/status?requestId=0x1793524482ecdbf972249fbb11492caa08f876e8c795385a6f6703bb0b8dfd1e",
+        "method": "GET"
+       }
+      }
+     ],
+     "requestId": "0x1793524482ecdbf972249fbb11492caa08f876e8c795385a6f6703bb0b8dfd1e",
+     "depositAddress": ""
+    }
+   ],
+   "fees": {
+    "gas": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "719686000000",
+     "amountFormatted": "0.000000719686",
+     "amountUsd": "0.001634",
+     "minimumAmount": "719686000000"
+    },
+    "relayer": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "19805446357285",
+     "amountFormatted": "0.000019805446357285",
+     "amountUsd": "0.044959",
+     "minimumAmount": "19805446357285"
+    },
+    "relayerGas": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "relayerService": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "19805446357285",
+     "amountFormatted": "0.000019805446357285",
+     "amountUsd": "0.044959",
+     "minimumAmount": "19805446357285"
+    },
+    "app": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "subsidized": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    }
+   },
+   "details": {
+    "operation": "swap",
+    "sender": "0x1111111111111111111111111111111111111111",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "currencyIn": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "10000000000000000",
+     "amountFormatted": "0.01",
+     "amountUsd": "22.700093",
+     "minimumAmount": "10000000000000000"
+    },
+    "currencyOut": {
+     "currency": {
+      "chainId": 1337,
+      "address": "0x00000000000000000000000000000000",
+      "symbol": "USDC",
+      "name": "USDC (Perps)",
+      "decimals": 8
+     },
+     "amount": "2263592900",
+     "amountFormatted": "22.635929",
+     "amountUsd": "22.631447",
+     "minimumAmount": "2218321000"
+    },
+    "refundCurrency": {
+     "currency": {
+      "chainId": 42161,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+     },
+     "amount": "10000000000000000",
+     "amountFormatted": "0.01",
+     "amountUsd": "22.700093",
+     "minimumAmount": "10000000000000000"
+    },
+    "totalImpact": {
+     "usd": "-0.068646",
+     "percent": "-0.30"
+    },
+    "swapImpact": {
+     "usd": "-0.023687",
+     "percent": "-0.10"
+    },
+    "expandedPriceImpact": {
+     "swap": {
+      "usd": "-0.035026"
+     },
+     "execution": {
+      "usd": "-0.02"
+     },
+     "relay": {
+      "usd": "-0.01362"
+     },
+     "app": {
+      "usd": "0"
+     },
+     "sponsored": {
+      "usd": "0"
+     }
+    },
+    "rate": "2263.5929",
+    "slippageTolerance": {
+     "total": "200",
+     "origin": {
+      "usd": "0.000000",
+      "value": "0",
+      "percent": "0.00"
+     },
+     "destination": {
+      "usd": "0.452629",
+      "value": "45271900",
+      "percent": "2.00"
+     }
+    },
+    "timeEstimate": 1,
+    "userBalance": "0",
+    "isFixedRate": false,
+    "route": {
+     "origin": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 42161,
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "ETH",
+        "name": "Ether",
+        "decimals": 18
+       },
+       "amount": "10000000000000000",
+       "amountFormatted": "0.01",
+       "amountUsd": "22.700093",
+       "minimumAmount": "10000000000000000"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 42161,
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "ETH",
+        "name": "Ether",
+        "decimals": 18
+       },
+       "amount": "10000000000000000",
+       "amountFormatted": "0.01",
+       "amountUsd": "22.700093",
+       "minimumAmount": "10000000000000000"
+      },
+      "router": "relay"
+     },
+     "destination": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "2263592900",
+       "amountFormatted": "22.635929",
+       "amountUsd": "22.631447",
+       "minimumAmount": "2218321000"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "2263592900",
+       "amountFormatted": "22.635929",
+       "amountUsd": "22.631447",
+       "minimumAmount": "2218321000"
+      },
+      "router": "relay"
+     }
+    }
+   },
+   "protocol": {
+    "v2": {
+     "orderId": "0x4514803c935810830343c796808e7920f6c581ba7cf4b4b838ad5ec40633166f",
+     "hubType": "onchain",
+     "orderData": {
+      "version": "v1",
+      "solverChainId": "base",
+      "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "salt": "0xf4dd69aa748a49859c25f54110113eddd3e4631dbea784666f100f928bb7275b",
+      "inputs": [
+       {
+        "payment": {
+         "chainId": "arbitrum",
+         "currency": "0x0000000000000000000000000000000000000000",
+         "amount": "10000000000000000",
+         "weight": "1"
+        },
+        "refunds": [
+         {
+          "chainId": "arbitrum",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x0000000000000000000000000000000000000000",
+          "minimumAmount": "0",
+          "deadline": 1794129282,
+          "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+         },
+         {
+          "chainId": "hyperliquid",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x00000000000000000000000000000000",
+          "minimumAmount": "0",
+          "deadline": 1794129282,
+          "extraData": "0x"
+         }
+        ]
+       }
+      ],
+      "output": {
+       "chainId": "hyperliquid",
+       "payments": [
+        {
+         "recipient": "0x1111111111111111111111111111111111111111",
+         "currency": "0x00000000000000000000000000000000",
+         "minimumAmount": "2218321000",
+         "expectedAmount": "2263592900"
+        }
+       ],
+       "calls": [],
+       "deadline": 1794129282,
+       "extraData": "0x"
+      },
+      "fees": []
+     },
+     "paymentDetails": {
+      "chainId": "arbitrum",
+      "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "currency": "0x0000000000000000000000000000000000000000",
+      "amount": "10000000000000000"
+     }
+    }
+   }
+  },
+  "solana-usdc": {
+   "requestId": "0x1793524481b19dfce1db422f287b2ef3cac7108e8b2ec35f03c47e94b5f406f9",
+   "steps": [
+    {
+     "id": "deposit",
+     "action": "Confirm transaction in your wallet",
+     "description": "Depositing funds to the relayer to execute the swap for USDC",
+     "kind": "transaction",
+     "items": [
+      {
+       "status": "incomplete",
+       "data": {
+        "instructions": [
+         {
+          "keys": [
+           {
+            "pubkey": "Dodg2HifwU8rmaVVyMyUZDGTRbqAJTyVYxXPwcbNpBKc",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "isSigner": true,
+            "isWritable": true
+           },
+           {
+            "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "FGETo8T8wMcN2wCjav8VK6eh3dLk63evNDPxzLSJra8B",
+            "isSigner": false,
+            "isWritable": true
+           },
+           {
+            "pubkey": "4nvJ5zWdVspxJiNZzB127U6amPH98SFFkBx2JZrAduia",
+            "isSigner": false,
+            "isWritable": true
+           },
+           {
+            "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "11111111111111111111111111111111",
+            "isSigner": false,
+            "isWritable": false
+           }
+          ],
+          "programId": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+          "data": "0b9c60da27a3b413002d310100000000af6eea985a1218e50b0ba0db1f193827d525a53bde3bbe358428b61d1e91af41"
+         }
+        ],
+        "addressLookupTableAddresses": [
+         "Hm9fUgcn7qwDaiNTFiGh6pNtVATgnaRcmK6Bbx6EMZfP"
+        ]
+       },
+       "check": {
+        "endpoint": "/intents/status?requestId=0x1793524481b19dfce1db422f287b2ef3cac7108e8b2ec35f03c47e94b5f406f9",
+        "method": "GET"
+       }
+      }
+     ],
+     "requestId": "0x1793524481b19dfce1db422f287b2ef3cac7108e8b2ec35f03c47e94b5f406f9",
+     "depositAddress": ""
+    }
+   ],
+   "fees": {
+    "gas": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "1189",
+     "amountFormatted": "0.000001189",
+     "amountUsd": "0.000114",
+     "minimumAmount": "1189"
+    },
+    "relayer": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "24503",
+     "amountFormatted": "0.024503",
+     "amountUsd": "0.024498",
+     "minimumAmount": "24503"
+    },
+    "relayerGas": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "relayerService": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "24503",
+     "amountFormatted": "0.024503",
+     "amountUsd": "0.024498",
+     "minimumAmount": "24503"
+    },
+    "app": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "subsidized": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    }
+   },
+   "details": {
+    "operation": "swap",
+    "sender": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "currencyIn": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "20000000",
+     "amountFormatted": "20.0",
+     "amountUsd": "19.996040",
+     "minimumAmount": "20000000"
+    },
+    "currencyOut": {
+     "currency": {
+      "chainId": 1337,
+      "address": "0x00000000000000000000000000000000",
+      "symbol": "USDC",
+      "name": "USDC (Perps)",
+      "decimals": 8
+     },
+     "amount": "1997549700",
+     "amountFormatted": "19.975497",
+     "amountUsd": "19.971542",
+     "minimumAmount": "1957598700"
+    },
+    "refundCurrency": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6
+     },
+     "amount": "20000000",
+     "amountFormatted": "20.0",
+     "amountUsd": "19.996040",
+     "minimumAmount": "20000000"
+    },
+    "totalImpact": {
+     "usd": "-0.024498",
+     "percent": "-0.12"
+    },
+    "swapImpact": {
+     "usd": "0.000000",
+     "percent": "0.00"
+    },
+    "expandedPriceImpact": {
+     "swap": {
+      "usd": "-0.004499"
+     },
+     "execution": {
+      "usd": "-0.019999"
+     },
+     "relay": {
+      "usd": "0"
+     },
+     "app": {
+      "usd": "0"
+     },
+     "sponsored": {
+      "usd": "0"
+     }
+    },
+    "rate": "0.99877485",
+    "slippageTolerance": {
+     "total": "200",
+     "origin": {
+      "usd": "0.000000",
+      "value": "0",
+      "percent": "0.00"
+     },
+     "destination": {
+      "usd": "0.399431",
+      "value": "39951000",
+      "percent": "2.00"
+     }
+    },
+    "timeEstimate": 1,
+    "userBalance": "0",
+    "isFixedRate": false,
+    "route": {
+     "origin": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 792703809,
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6
+       },
+       "amount": "20000000",
+       "amountFormatted": "20.0",
+       "amountUsd": "19.996040",
+       "minimumAmount": "20000000"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 792703809,
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6
+       },
+       "amount": "20000000",
+       "amountFormatted": "20.0",
+       "amountUsd": "19.996040",
+       "minimumAmount": "20000000"
+      },
+      "router": "relay"
+     },
+     "destination": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "1997549700",
+       "amountFormatted": "19.975497",
+       "amountUsd": "19.971542",
+       "minimumAmount": "1957598700"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "1997549700",
+       "amountFormatted": "19.975497",
+       "amountUsd": "19.971542",
+       "minimumAmount": "1957598700"
+      },
+      "router": "relay"
+     }
+    }
+   },
+   "protocol": {
+    "v2": {
+     "orderId": "0xaf6eea985a1218e50b0ba0db1f193827d525a53bde3bbe358428b61d1e91af41",
+     "hubType": "onchain",
+     "orderData": {
+      "version": "v1",
+      "solverChainId": "base",
+      "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "salt": "0x4795ec6e8e6c02102df8c1bf580e082442ae27318cd8304510ff98530115dd59",
+      "inputs": [
+       {
+        "payment": {
+         "chainId": "solana",
+         "currency": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+         "amount": "20000000",
+         "weight": "1"
+        },
+        "refunds": [
+         {
+          "chainId": "solana",
+          "recipient": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+          "currency": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "minimumAmount": "0",
+          "deadline": 1794129281,
+          "extraData": "0x"
+         },
+         {
+          "chainId": "hyperliquid",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x00000000000000000000000000000000",
+          "minimumAmount": "0",
+          "deadline": 1794129281,
+          "extraData": "0x"
+         }
+        ]
+       }
+      ],
+      "output": {
+       "chainId": "hyperliquid",
+       "payments": [
+        {
+         "recipient": "0x1111111111111111111111111111111111111111",
+         "currency": "0x00000000000000000000000000000000",
+         "minimumAmount": "1957598700",
+         "expectedAmount": "1997549700"
+        }
+       ],
+       "calls": [],
+       "deadline": 1794129281,
+       "extraData": "0x"
+      },
+      "fees": []
+     },
+     "paymentDetails": {
+      "chainId": "solana",
+      "depository": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+      "currency": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": "20000000"
+     }
+    }
+   }
+  },
+  "solana-sol": {
+   "requestId": "0x17935244828dc79daee569ca84e7536710bdc71bff0ec6e4bda97aaaafab5f99",
+   "steps": [
+    {
+     "id": "deposit",
+     "action": "Confirm transaction in your wallet",
+     "description": "Depositing funds to the relayer to execute the swap for USDC",
+     "kind": "transaction",
+     "items": [
+      {
+       "status": "incomplete",
+       "data": {
+        "instructions": [
+         {
+          "keys": [
+           {
+            "pubkey": "Dodg2HifwU8rmaVVyMyUZDGTRbqAJTyVYxXPwcbNpBKc",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "isSigner": true,
+            "isWritable": true
+           },
+           {
+            "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "isSigner": false,
+            "isWritable": false
+           },
+           {
+            "pubkey": "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+            "isSigner": false,
+            "isWritable": true
+           },
+           {
+            "pubkey": "11111111111111111111111111111111",
+            "isSigner": false,
+            "isWritable": false
+           }
+          ],
+          "programId": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+          "data": "0d9e0ddf5fd51c0600c2eb0b00000000a0330fa682a5846f85fcdacb4d799869df9b1b439f42b5162e31cfc2934c73ff"
+         }
+        ],
+        "addressLookupTableAddresses": [
+         "Hm9fUgcn7qwDaiNTFiGh6pNtVATgnaRcmK6Bbx6EMZfP"
+        ]
+       },
+       "check": {
+        "endpoint": "/intents/status?requestId=0x17935244828dc79daee569ca84e7536710bdc71bff0ec6e4bda97aaaafab5f99",
+        "method": "GET"
+       }
+      }
+     ],
+     "requestId": "0x17935244828dc79daee569ca84e7536710bdc71bff0ec6e4bda97aaaafab5f99",
+     "depositAddress": ""
+    }
+   ],
+   "fees": {
+    "gas": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "661",
+     "amountFormatted": "0.000000661",
+     "amountUsd": "0.000063",
+     "minimumAmount": "661"
+    },
+    "relayer": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "628789",
+     "amountFormatted": "0.000628789",
+     "amountUsd": "0.060100",
+     "minimumAmount": "628789"
+    },
+    "relayerGas": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "relayerService": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "628789",
+     "amountFormatted": "0.000628789",
+     "amountUsd": "0.060100",
+     "minimumAmount": "628789"
+    },
+    "app": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    },
+    "subsidized": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "0",
+     "amountFormatted": "0.0",
+     "amountUsd": "0",
+     "minimumAmount": "0"
+    }
+   },
+   "details": {
+    "operation": "swap",
+    "sender": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "currencyIn": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "200000000",
+     "amountFormatted": "0.2",
+     "amountUsd": "19.116040",
+     "minimumAmount": "200000000"
+    },
+    "currencyOut": {
+     "currency": {
+      "chainId": 1337,
+      "address": "0x00000000000000000000000000000000",
+      "symbol": "USDC",
+      "name": "USDC (Perps)",
+      "decimals": 8
+     },
+     "amount": "1902694500",
+     "amountFormatted": "19.026945",
+     "amountUsd": "19.023178",
+     "minimumAmount": "1864640600"
+    },
+    "refundCurrency": {
+     "currency": {
+      "chainId": 792703809,
+      "address": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "name": "Solana",
+      "decimals": 9
+     },
+     "amount": "200000000",
+     "amountFormatted": "0.2",
+     "amountUsd": "19.116040",
+     "minimumAmount": "200000000"
+    },
+    "totalImpact": {
+     "usd": "-0.092862",
+     "percent": "-0.49"
+    },
+    "swapImpact": {
+     "usd": "-0.032762",
+     "percent": "-0.17"
+    },
+    "expandedPriceImpact": {
+     "swap": {
+      "usd": "-0.061393"
+     },
+     "execution": {
+      "usd": "-0.02"
+     },
+     "relay": {
+      "usd": "-0.011469"
+     },
+     "app": {
+      "usd": "0"
+     },
+     "sponsored": {
+      "usd": "0"
+     }
+    },
+    "rate": "95.134725",
+    "slippageTolerance": {
+     "total": "200",
+     "origin": {
+      "usd": "0.000000",
+      "value": "0",
+      "percent": "0.00"
+     },
+     "destination": {
+      "usd": "0.380464",
+      "value": "38053900",
+      "percent": "2.00"
+     }
+    },
+    "timeEstimate": 1,
+    "userBalance": "0",
+    "isFixedRate": false,
+    "route": {
+     "origin": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 792703809,
+        "address": "11111111111111111111111111111111",
+        "symbol": "SOL",
+        "name": "Solana",
+        "decimals": 9
+       },
+       "amount": "200000000",
+       "amountFormatted": "0.2",
+       "amountUsd": "19.116040",
+       "minimumAmount": "200000000"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 792703809,
+        "address": "11111111111111111111111111111111",
+        "symbol": "SOL",
+        "name": "Solana",
+        "decimals": 9
+       },
+       "amount": "200000000",
+       "amountFormatted": "0.2",
+       "amountUsd": "19.116040",
+       "minimumAmount": "200000000"
+      },
+      "router": "relay"
+     },
+     "destination": {
+      "inputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "1902694500",
+       "amountFormatted": "19.026945",
+       "amountUsd": "19.023178",
+       "minimumAmount": "1864640600"
+      },
+      "outputCurrency": {
+       "currency": {
+        "chainId": 1337,
+        "address": "0x00000000000000000000000000000000",
+        "symbol": "USDC",
+        "name": "USDC (Perps)",
+        "decimals": 8
+       },
+       "amount": "1902694500",
+       "amountFormatted": "19.026945",
+       "amountUsd": "19.023178",
+       "minimumAmount": "1864640600"
+      },
+      "router": "relay"
+     }
+    }
+   },
+   "protocol": {
+    "v2": {
+     "orderId": "0xa0330fa682a5846f85fcdacb4d799869df9b1b439f42b5162e31cfc2934c73ff",
+     "hubType": "onchain",
+     "orderData": {
+      "version": "v1",
+      "solverChainId": "base",
+      "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "salt": "0x0a6e786db9cc822acfdf3c719ae7930778401ae792eef3aad7fe4812619fe992",
+      "inputs": [
+       {
+        "payment": {
+         "chainId": "solana",
+         "currency": "11111111111111111111111111111111",
+         "amount": "200000000",
+         "weight": "1"
+        },
+        "refunds": [
+         {
+          "chainId": "solana",
+          "recipient": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+          "currency": "11111111111111111111111111111111",
+          "minimumAmount": "0",
+          "deadline": 1794129282,
+          "extraData": "0x"
+         },
+         {
+          "chainId": "hyperliquid",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "currency": "0x00000000000000000000000000000000",
+          "minimumAmount": "0",
+          "deadline": 1794129282,
+          "extraData": "0x"
+         }
+        ]
+       }
+      ],
+      "output": {
+       "chainId": "hyperliquid",
+       "payments": [
+        {
+         "recipient": "0x1111111111111111111111111111111111111111",
+         "currency": "0x00000000000000000000000000000000",
+         "minimumAmount": "1864640600",
+         "expectedAmount": "1902694500"
+        }
+       ],
+       "calls": [],
+       "deadline": 1794129282,
+       "extraData": "0x"
+      },
+      "fees": []
+     },
+     "paymentDetails": {
+      "chainId": "solana",
+      "depository": "99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2",
+      "currency": "11111111111111111111111111111111",
+      "amount": "200000000"
+     }
+    }
+   }
+  }
+ }
+}

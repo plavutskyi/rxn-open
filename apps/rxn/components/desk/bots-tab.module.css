@@ -1,0 +1,124 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.summary {
+  font-size: var(--type-caption);
+  color: var(--text-dim);
+}
+
+.launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--action) 12%, transparent);
+  color: var(--action-top);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.launch:hover {
+  border-color: var(--action);
+  background: color-mix(in srgb, var(--action) 20%, transparent);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  text-align: left;
+  padding: 4px 8px;
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--violet) 16%, transparent);
+  color: var(--violet-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.marketBtn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.marketBtn:hover {
+  color: var(--action-top);
+}
+
+.long {
+  color: var(--long);
+  font-weight: 700;
+}
+
+.short {
+  color: var(--short);
+  font-weight: 700;
+}
+
+.stop {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--short) 45%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--short) 10%, transparent);
+  color: var(--short);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stop:hover {
+  background: color-mix(in srgb, var(--short) 22%, transparent);
+}
+
+.empty {
+  padding: 6px 8px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

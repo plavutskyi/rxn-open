@@ -1,0 +1,439 @@
+/* The Demo league: a replay's curve, its figures, its board of agents. The agents' page language — ink, glass,
+   thin lines; green and red the same weight. Tokens from app/globals.css. */
+
+.curve {
+  margin: 0;
+  position: relative;
+}
+.curve svg {
+  display: block;
+  width: 100%;
+  height: 160px;
+  overflow: visible;
+}
+.curveSmall svg {
+  height: 56px;
+}
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.area {
+  stroke: none;
+  opacity: 0.12;
+}
+.zero {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+/* Just holding the same coins: thin, dashed, quiet — the agent's line stays the one that speaks. */
+.hold {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.8;
+}
+.curve[data-tone='up'] .line {
+  stroke: var(--long);
+}
+.curve[data-tone='up'] .area {
+  fill: var(--long);
+}
+.curve[data-tone='down'] .line {
+  stroke: var(--short);
+}
+.curve[data-tone='down'] .area {
+  fill: var(--short);
+}
+.scale {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0;
+  color: var(--text-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* ---------- The board on the arena ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* No replay has traded yet: the shelf's one example card in the board's place. */
+.example {
+  margin: 16px 0 0;
+}
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 200ms ease-out;
+}
+.row:hover {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+/* The name on its own line, its budget — the most it may lose — under it: neither squeezes the other. */
+.rowName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rowLink {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 118;
+  font-size: 18px;
+  line-height: 1.2;
+}
+/* The whole card opens the agent's page: a target far past 44 px. */
+.rowLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+.rowSub {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.result {
+  min-width: 0;
+}
+.facts {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.last {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+/* Just holding the same coins: the first fact under the result, a touch brighter than the rest. */
+.versus {
+  color: var(--text);
+}
+/* Before its start: the day its record starts, said once and quietly. */
+.starts {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.cardVs {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  margin: 8px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- An agent's test on history ---------- */
+
+.historyLine {
+  margin: 4px 0 16px;
+  max-width: 68ch;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.history {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.span {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.spanHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.spanHead span {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.spanFigures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.spanFigures dt {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.spanFigures dd {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.ordersHead {
+  margin: 28px 0 4px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 17px;
+}
+
+/* ---------- A card on rxn.gg/agents ---------- */
+
+.cardFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- An agent's page ---------- */
+
+.section {
+  margin-bottom: 24px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.split .curve {
+  padding-left: 0;
+}
+.holds {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.rules {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+.rules li {
+  position: relative;
+  padding: 10px 0 10px 34px;
+  border-bottom: 1px solid var(--line);
+  counter-increment: rule;
+  line-height: 1.45;
+}
+.rules li:last-child {
+  border-bottom: 0;
+}
+.rules li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.technical {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+/* ---------- Connect your agent ---------- */
+
+.connect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 20px 32px;
+  align-items: center;
+}
+.connect .lead {
+  margin: 0;
+}
+/* The sentence is read whole — never cut by an ellipsis, never broken inside a word: it wraps at its spaces only. */
+.connect div code {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: 13px;
+  color: var(--text);
+}
+/* On a phone the sentence takes the well's whole width and Copy goes under it: the address stays whole on its own line. */
+@media (max-width: 520px) {
+  .spanFigures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sentence > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: 12px 6px 6px 14px;
+  }
+  .sentence code {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Withdrawn, folded ---------- */
+
+.folded > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+.folded > summary {
+  list-style: none;
+  gap: 0.3em;
+}
+.folded > summary::-webkit-details-marker {
+  display: none;
+}
+.folded > summary::after {
+  content: '▾';
+}
+.folded[open] > summary {
+  margin-bottom: 12px;
+}
+.folded[open] > summary::after {
+  content: '▴';
+}
+
+/* ---------- «i» beside a short line ---------- */
+
+.info {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.infoButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.infoButton span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+@media (max-width: 1180px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .board,
+  .history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split,
+  .connect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- an agent waiting for its market, and one's own ---------- */
+
+/* No order yet: the card says what its rule waits for, in one quiet line — no figures to stand empty. */
+.rowWait {
+  background: rgba(238, 241, 255, 0.015);
+}
+.waitTag {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.waitWhy {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* One line and one button: make one's own agent. */
+.yours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.yours p {
+  margin: 0;
+  font-size: 15px;
+}

@@ -1,0 +1,82 @@
+{
+  "about": "RXN's /api/predictions/agg/account answer in its own shape (the copied engine's mapLiveBalance and mapPaperPosition), composed for tests and eyes: the wallet is made up, the events and figures are an illustration, not anyone's account.",
+  "wallet": "0x3db1ad94aae5b79f01278c6277b3bb40630efb97",
+  "trading": true,
+  "balance": { "cashBalance": 18.4, "available": 18.4, "total": 18.4 },
+  "deposits": [],
+  "deposit": null,
+  "positions": [
+    {
+      "eventId": "ev_fed_dec",
+      "venueEventId": "poly-fed-december",
+      "question": "Fed cuts rates in December?",
+      "image": null,
+      "marketStatus": "active",
+      "status": "active",
+      "redeemStatus": "none",
+      "resolutionDate": "2026-12-10T19:00:00.000Z",
+      "outcomes": [
+        {
+          "label": "Yes",
+          "totalSize": 40,
+          "avgEntryPrice": 0.42,
+          "currentPrice": 0.55,
+          "totalValue": 22,
+          "unrealizedPnl": 5.2,
+          "unrealizedPnlPercent": 30.952,
+          "winner": null,
+          "venues": [
+            { "venue": "polymarket", "size": 32, "venueMarketId": "vm_fed_poly", "outcomeId": "vmo_fed_yes_poly" },
+            { "venue": "limitless", "size": 8, "venueMarketId": "vm_fed_lim", "outcomeId": "vmo_fed_yes_lim" }
+          ]
+        }
+      ]
+    },
+    {
+      "eventId": "ev_btc_150",
+      "venueEventId": "poly-btc-150k",
+      "question": "Bitcoin above $150k by December 31?",
+      "image": null,
+      "marketStatus": "active",
+      "status": "active",
+      "redeemStatus": "none",
+      "resolutionDate": "2026-12-31T23:59:00.000Z",
+      "outcomes": [
+        {
+          "label": "Yes",
+          "totalSize": 25,
+          "avgEntryPrice": 0.31,
+          "currentPrice": 0.18,
+          "totalValue": 4.5,
+          "unrealizedPnl": -3.25,
+          "unrealizedPnlPercent": -41.935,
+          "winner": null,
+          "venues": [{ "venue": "polymarket", "size": 25, "venueMarketId": "vm_btc_poly", "outcomeId": "vmo_btc_yes_poly" }]
+        }
+      ]
+    },
+    {
+      "eventId": "ev_nyc_snow",
+      "venueEventId": "lim-nyc-snow-nov",
+      "question": "Snow in New York City before November 20?",
+      "image": null,
+      "marketStatus": "resolved",
+      "status": "active",
+      "redeemStatus": "redeemable",
+      "resolutionDate": "2026-11-18T05:00:00.000Z",
+      "outcomes": [
+        {
+          "label": "No",
+          "totalSize": 12,
+          "avgEntryPrice": 0.7,
+          "currentPrice": 1,
+          "totalValue": 12,
+          "unrealizedPnl": 3.6,
+          "unrealizedPnlPercent": 42.857,
+          "winner": true,
+          "venues": [{ "venue": "limitless", "size": 12, "venueMarketId": "vm_snow_lim", "outcomeId": "vmo_snow_no_lim" }]
+        }
+      ]
+    }
+  ]
+}

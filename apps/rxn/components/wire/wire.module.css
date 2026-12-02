@@ -1,0 +1,484 @@
+/* The market wire: one quiet line beside the chart, and its feed — a panel on a desk, a sheet on a phone. */
+
+/*
+ * The line fills its slot, whose room the page draws (`door.tsx`): the chart never moves when the line comes.
+ * `--wire-styled` tells the line this sheet has applied: the sheet comes with the line's own chunk, a moment after its
+ * script, and until then the line waits unseen rather than show a frame unstyled (`WireLine.tsx` `useStyled`).
+ */
+.line {
+  --wire-styled: 1;
+  position: relative;
+  height: 100%;
+}
+
+/* Each kind its own quiet colour: the dot, the tag. */
+.lineButton[data-kind='earnings'],
+.row[data-kind='earnings'] {
+  --kind: var(--amber);
+}
+.lineButton[data-kind='macro'],
+.row[data-kind='macro'] {
+  --kind: var(--violet-soft);
+}
+.lineButton[data-kind='holiday'],
+.row[data-kind='holiday'] {
+  --kind: var(--text-dim);
+}
+.lineButton[data-kind='listing'],
+.row[data-kind='listing'] {
+  --kind: var(--long);
+}
+.lineButton[data-kind='funding'],
+.row[data-kind='funding'] {
+  --kind: var(--practice);
+}
+.lineButton[data-kind='move'],
+.row[data-kind='move'] {
+  --kind: var(--action-top);
+}
+.lineButton[data-kind='filing'],
+.row[data-kind='filing'] {
+  --kind: var(--warm);
+}
+.lineButton[data-kind='news'],
+.row[data-kind='news'] {
+  --kind: var(--violet-soft);
+}
+
+.lineButton {
+  --kind: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.line[data-place='phone'] .lineButton {
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: var(--type-small);
+}
+
+/*
+ * Nothing fresh: the soonest fact still ahead, said quietly; none ahead (or nothing read yet) — the feed's door, «News and
+ * events» and its count. The same room either way: the slot never folds, so the chart never moves.
+ */
+.line[data-view='next'] .text,
+.line[data-view='door'] .lineButton {
+  color: var(--text-dim);
+}
+
+.lineButton[data-kind='door'] {
+  --kind: var(--text-faint);
+}
+
+/*
+ * A source did not answer this time (or none did): a small half-filled ring beside the fact (or beside the feed's door)
+ * — never text in the fact's place. Its words are its tooltip and are read out with the line; the feed counts them.
+ */
+.partly {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0 -3px;
+  color: var(--warm);
+  opacity: 0.85;
+}
+
+.lineButton:hover,
+.lineButton[aria-expanded='true'] {
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.lineButton:focus-visible,
+.rowHead:focus-visible,
+.segButton:focus-visible,
+.close:focus-visible {
+  outline: 1px solid var(--edge-focus);
+  outline-offset: -1px;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kind);
+}
+
+.tag {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--kind) 14%, transparent);
+  color: var(--kind);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 15px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.when {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * On a phone the fact is read whole: up to two lines in the slot's 44 px (the room does not grow — the chart and Long and
+ * Short stay where they are), the time at the right, the quiet mark of a partial read beside it.
+ */
+.line[data-place='phone'] .text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.line[data-place='phone'] .when {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.stamp {
+  color: var(--text-faint);
+}
+
+.more {
+  flex: none;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-faint);
+}
+
+/* On a phone the line is short: the exact time waits in the feed. */
+.line[data-place='phone'] .stamp {
+  display: none;
+}
+
+/*
+ * The count stays: a small chip beside the chevron, so a person on a phone sees the sheet holds more than this one fact.
+ * The fact's two lines give it the room; the slot's 44 px do not grow.
+ */
+.line[data-place='phone'] .more {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 9px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* ---------- The feed ---------- */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 18px 48px rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-size: var(--type-small);
+}
+
+.feed:focus {
+  outline: none;
+}
+
+/* Over the page (a portal), placed from the line: no block around the chart clips it. */
+.feed[data-place='desk'] {
+  position: fixed;
+  z-index: 60;
+  border-radius: 4px;
+}
+
+/* The phone's sheet rests on Long and Short: the layer lets every tap below its foot through to them. */
+.sheetLayer {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 5, 12, 0.6);
+  pointer-events: auto;
+}
+
+.feed[data-place='phone'] {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-radius: 12px 12px 0 0;
+  pointer-events: auto;
+}
+
+.grip {
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--text-faint);
+}
+
+.feedHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 4px 14px;
+}
+
+.feedTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dim {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.feed[data-place='phone'] .close {
+  width: 44px;
+  height: 44px;
+}
+
+.close:hover {
+  color: var(--text);
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 14px 10px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.segButton {
+  min-height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-caption);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.feed[data-place='phone'] .segButton {
+  min-height: 44px;
+}
+
+.segButton[aria-checked='true'] {
+  background: var(--violet-haze);
+  color: var(--text);
+}
+
+.feedBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 6px 6px;
+}
+
+.group {
+  margin: 8px 8px 4px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  --kind: var(--text-dim);
+  border-radius: 3px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.rowHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 9px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.feed[data-place='phone'] .rowHead {
+  min-height: 44px;
+}
+
+.rowHead .dot {
+  align-self: center;
+}
+
+.rowHead:hover {
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.row[data-view='detailed'] .rowHead {
+  min-height: 30px;
+  padding: 6px 8px;
+  font-size: var(--type-caption);
+}
+
+.rowStamp {
+  flex: none;
+  width: 92px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.coin {
+  margin-right: 6px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.rowAgo {
+  flex: none;
+  color: var(--text-faint);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rowMore {
+  padding: 0 8px 10px 22px;
+  color: var(--text);
+  font-size: var(--type-caption);
+}
+
+.row[data-view='detailed'] .rowMore {
+  padding-left: 108px;
+}
+
+.rowMore p {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.rowMore a {
+  color: var(--violet-soft);
+}
+
+.notice {
+  margin: 14px 8px;
+  color: var(--text-dim);
+}
+
+.note {
+  margin: 8px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.foot {
+  margin: 0;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+@media (max-width: 480px) {
+  .rowStamp {
+    width: 76px;
+  }
+  .row[data-view='detailed'] .rowMore {
+    padding-left: 22px;
+  }
+}

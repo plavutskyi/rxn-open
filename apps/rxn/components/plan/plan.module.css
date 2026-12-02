@@ -1,0 +1,446 @@
+/* «Plan first» in the ticket: the trend's three lights in one quiet row; the plan as one line a tap away and,
+   open, three rows — why · where I'm wrong · where I take — and one line of the engine's figures; the checks as yellow
+   lines, never a block. Nothing here is orange: the ticket's button stays the one action. */
+
+/* ---- the lights ---- */
+
+.lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightsWord {
+  flex: none;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.frame {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px 0 5px;
+  border-radius: 12px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.up .arrow {
+  background: rgba(20, 241, 149, 0.16);
+  color: var(--long);
+}
+
+.down .arrow {
+  background: rgba(255, 75, 58, 0.16);
+  color: var(--short);
+}
+
+.flat .arrow {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text-dim);
+}
+
+.unread .arrow {
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.up {
+  color: var(--text);
+}
+
+.down {
+  color: var(--text);
+}
+
+.lightsEnd {
+  margin-left: auto;
+  flex: none;
+}
+
+.aboutRows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.aboutRows span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---- the plan's line, closed ---- */
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 4px 0 12px;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.035);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.lineSay {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--text-dim);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lineSay b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.lineSay i {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+.lineButton {
+  flex: none;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lineButton:hover {
+  background: rgba(238, 241, 255, 0.06);
+}
+
+.lineButton:focus-visible,
+.chip:focus-visible,
+.use:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* ---- the card, open ---- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.035);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.cardTitle {
+  margin: 0 auto 0 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 800;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowLabel {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  flex: 1 0 auto;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.14);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.2);
+}
+
+.note {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  outline: 0;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+}
+
+.note:focus {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.note::placeholder {
+  color: var(--text-faint);
+}
+
+/* Where I'm wrong and where I take: side by side, each its price and what it means in dollars under it. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.priceField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.priceField input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  outline: 0;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.1);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceField input:focus {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.priceField input::placeholder {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.priceSay {
+  min-height: 16px;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+  line-height: 1.3;
+}
+
+.loss {
+  color: var(--short);
+}
+
+.gain {
+  color: var(--long);
+}
+
+/* The engine's figures: what the plan risks, of what, and its size — with «Use» at the end. */
+.sum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 4px 4px 10px;
+  border-radius: 3px;
+  background: var(--well);
+}
+
+.sumSay {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+
+.sumSay b {
+  color: var(--text);
+}
+
+.use {
+  flex: none;
+  min-width: 64px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.use:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.used {
+  background: rgba(20, 241, 149, 0.14);
+  color: var(--long);
+}
+
+.risk {
+  width: 76px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  outline: 0;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.risk:focus {
+  box-shadow: inset 0 0 0 1px var(--edge-focus);
+}
+
+.problem {
+  margin: 0;
+  color: var(--amber);
+  line-height: 1.4;
+}
+
+/* ---- the checks: yellow lines, never a block ---- */
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 3px 2px 3px 10px;
+  border-radius: 3px;
+  background: rgba(255, 178, 63, 0.08);
+  box-shadow: inset 2px 0 0 var(--amber);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+.checkSay {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+/* What holds the button by the person's own rules: said once, above it. */
+.held {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+/* A phone: the plates as the ticket's own (36 px), their press reaching 44 px past the plate's edges. */
+@media (max-width: 480px) {
+  :global(:where(html:not([data-desk]))) .card {
+    padding: 8px 10px 10px;
+    gap: 6px;
+  }
+
+  :global(:where(html:not([data-desk]))) .chip {
+    position: relative;
+    height: 36px;
+  }
+
+  :global(:where(html:not([data-desk]))) .chip::after,
+  :global(:where(html:not([data-desk]))) .lineButton::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  :global(:where(html:not([data-desk]))) .lineButton {
+    position: relative;
+    min-height: 36px;
+  }
+
+  :global(:where(html:not([data-desk]))) .use {
+    height: 44px;
+  }
+}

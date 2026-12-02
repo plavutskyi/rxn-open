@@ -1,0 +1,490 @@
+/*
+ * The stream overlay over a stream: everything is sized on the frame, one unit a 1080th of its short side, so
+ * the same overlay reads at 1920 × 1080 and 1080 × 1920 — and at 1280 × 720 — alike. Cards of RXN's glass, opaque
+ * enough to read over a busy chart or a face; the middle of the frame stays the stream's.
+ */
+
+.stage {
+  --u: calc(100vh / 1080);
+  --long: #14f195;
+  --short: #ff5a48;
+  --text: #eef1ff;
+  --dim: rgba(238, 241, 255, 0.66);
+  --faint: rgba(238, 241, 255, 0.42);
+  --hair: rgba(238, 241, 255, 0.08);
+  --violet: #9945ff;
+  --violet-soft: #c9a2ff;
+  --amber: #ffb23f;
+  position: fixed;
+  inset: 0;
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.stage[data-shape='tall'] {
+  --u: calc(100vw / 1080);
+}
+
+.card {
+  box-sizing: border-box;
+  background: linear-gradient(165deg, rgba(22, 18, 40, 0.88), rgba(9, 8, 15, 0.88));
+  border: calc(var(--u) * 1.5) solid rgba(153, 69, 255, 0.3);
+  border-radius: calc(var(--u) * 22);
+  padding: calc(var(--u) * 20) calc(var(--u) * 24);
+  box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 40) rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(calc(var(--u) * 14));
+  overflow: hidden;
+}
+
+.head {
+  margin: 0 0 calc(var(--u) * 12);
+  font-size: calc(var(--u) * 17);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.empty {
+  margin: 0;
+  font-size: calc(var(--u) * 21);
+  color: var(--faint);
+}
+
+/* -------------------------------------------------------------- layout -- */
+
+.rail {
+  position: absolute;
+  left: calc(var(--u) * 48);
+  top: calc(var(--u) * 44);
+  bottom: calc(var(--u) * 44);
+  width: calc(var(--u) * 560);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+}
+
+.push {
+  flex: 1;
+}
+
+.column {
+  position: absolute;
+  right: calc(var(--u) * 48);
+  top: calc(var(--u) * 44);
+  bottom: calc(var(--u) * 44);
+  width: calc(var(--u) * 380);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+}
+
+.column .partner {
+  margin-top: auto;
+}
+
+.top {
+  position: absolute;
+  left: calc(var(--u) * 48);
+  right: calc(var(--u) * 48);
+  top: calc(var(--u) * 64);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+}
+
+.bottom {
+  position: absolute;
+  left: calc(var(--u) * 48);
+  right: calc(var(--u) * 48);
+  bottom: calc(var(--u) * 96);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 400);
+  gap: calc(var(--u) * 18);
+  align-items: end;
+}
+
+.bottomMain {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- brand -- */
+
+.brand {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 8) calc(var(--u) * 22) calc(var(--u) * 8) calc(var(--u) * 10);
+  border-radius: 999px;
+  background: linear-gradient(165deg, rgba(22, 18, 40, 0.9), rgba(9, 8, 15, 0.9));
+  border: calc(var(--u) * 1.5) solid rgba(153, 69, 255, 0.3);
+  box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 30) rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+}
+
+.brandWord {
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-size: calc(var(--u) * 28);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 19);
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.dot {
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.state[data-state='live'] {
+  color: var(--text);
+}
+
+.state[data-state='live'] .dot {
+  background: var(--long);
+  box-shadow: 0 0 calc(var(--u) * 10) rgba(20, 241, 149, 0.8);
+}
+
+/* Busy: still moving, slower — the live colour without its glow, steady. */
+.state[data-state='busy'] {
+  color: var(--text);
+}
+
+.state[data-state='busy'] .dot {
+  background: var(--long);
+  opacity: 0.55;
+}
+
+.state[data-state='reconnecting'] .dot {
+  background: var(--amber);
+}
+
+.wallet {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: calc(var(--u) * 18);
+  color: var(--dim);
+}
+
+/* ----------------------------------------------------------- positions -- */
+
+.position {
+  padding: calc(var(--u) * 10) 0;
+}
+
+.position + .position {
+  border-top: calc(var(--u) * 1) solid var(--hair);
+}
+
+.positionMain {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  min-width: 0;
+}
+
+.market {
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-size: calc(var(--u) * 32);
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.side[data-side] {
+  flex: none;
+  font-size: calc(var(--u) * 17);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: calc(var(--u) * 4) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 8);
+}
+
+.side[data-side='long'] {
+  color: var(--long);
+  background: rgba(20, 241, 149, 0.14);
+}
+
+.side[data-side='short'] {
+  color: var(--short);
+  background: rgba(255, 90, 72, 0.15);
+}
+
+.pct {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-size: calc(var(--u) * 46);
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage[data-shape='tall'] .pct {
+  font-size: calc(var(--u) * 54);
+}
+
+.pct[data-tone='up'],
+.tradePct[data-tone='up'] {
+  color: var(--long);
+}
+
+.pct[data-tone='down'],
+.tradePct[data-tone='down'] {
+  color: var(--short);
+}
+
+.details {
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 18);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------------------------------------------------------------- trades -- */
+
+.trade {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 8) 0;
+}
+
+.trade + .trade {
+  border-top: calc(var(--u) * 1) solid var(--hair);
+}
+
+.time {
+  font-size: calc(var(--u) * 17);
+  color: var(--faint);
+}
+
+.tradeMarket {
+  font-size: calc(var(--u) * 22);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kind {
+  font-size: calc(var(--u) * 20);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kind[data-side='long'] {
+  color: var(--long);
+}
+
+.kind[data-side='short'] {
+  color: var(--short);
+}
+
+.kind[data-kind='close'],
+.kind[data-kind='flip'] {
+  opacity: 0.82;
+}
+
+.tradePct {
+  font-size: calc(var(--u) * 24);
+  font-weight: 750;
+  text-align: right;
+}
+
+.tradeDetails {
+  grid-column: 2 / -1;
+  font-size: calc(var(--u) * 16);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------------------------------------------------------------- ladder -- */
+
+.ladder {
+  padding: calc(var(--u) * 18) calc(var(--u) * 16);
+}
+
+.rungs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+}
+
+.rung {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  height: calc(var(--u) * 32);
+  padding: 0 calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 7);
+  font-size: calc(var(--u) * 20);
+  font-weight: 600;
+}
+
+.depth {
+  position: absolute;
+  top: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  left: 0;
+  border-radius: calc(var(--u) * 6);
+}
+
+.rung[data-book='ask'] .depth {
+  background: rgba(255, 90, 72, 0.22);
+}
+
+.rung[data-book='bid'] .depth {
+  background: rgba(20, 241, 149, 0.2);
+}
+
+.rung[data-book='ask'] .price {
+  color: #ffb1a8;
+}
+
+.rung[data-book='bid'] .price {
+  color: #9ff7cf;
+}
+
+.price,
+.marks {
+  position: relative;
+}
+
+.marks {
+  display: inline-flex;
+  gap: calc(var(--u) * 6);
+}
+
+.rung[data-entry] {
+  box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--violet-soft);
+}
+
+.entryTag,
+.mineTag {
+  font-size: calc(var(--u) * 15);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: calc(var(--u) * 3) calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 6);
+  white-space: nowrap;
+}
+
+.entryTag {
+  color: #0b0a14;
+  background: var(--violet-soft);
+}
+
+.mineTag[data-side='buy'] {
+  color: #04140c;
+  background: var(--long);
+}
+
+.mineTag[data-side='sell'] {
+  color: #1a0503;
+  background: var(--short);
+}
+
+.mid {
+  margin: calc(var(--u) * 8) 0;
+  padding: calc(var(--u) * 8) 0;
+  text-align: center;
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-size: calc(var(--u) * 30);
+  font-weight: 750;
+  border-top: calc(var(--u) * 1) solid var(--hair);
+  border-bottom: calc(var(--u) * 1) solid var(--hair);
+}
+
+.edge {
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * 8);
+  text-align: center;
+  font-size: calc(var(--u) * 16);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rungs + .edge {
+  margin: calc(var(--u) * 8) 0 0;
+}
+
+/* ------------------------------------------------------------- partner -- */
+
+.partner {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 18);
+  padding: calc(var(--u) * 16);
+}
+
+.qr {
+  flex: none;
+  width: calc(var(--u) * 124);
+  height: calc(var(--u) * 124);
+  border-radius: calc(var(--u) * 10);
+}
+
+.partnerWords {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
+  min-width: 0;
+}
+
+.partnerLine {
+  font-size: calc(var(--u) * 21);
+  font-weight: 700;
+}
+
+.partnerLink {
+  font-size: calc(var(--u) * 19);
+  font-weight: 650;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+}

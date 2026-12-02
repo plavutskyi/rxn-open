@@ -1,0 +1,660 @@
+/* An event's page beyond its chance, chart and ticket: the line of what is new, alerts on the chance, a perp
+   against the bet. The page's own tokens; touch targets 44 px. */
+
+/* ---------- What is new: one line over the chart ---------- */
+
+/* The whole line, wrapped at words: never cut halfway through one. */
+.news {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 28px;
+  margin: -6px 0 -8px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  text-decoration: none;
+}
+
+a.news:hover .newsText {
+  color: var(--text);
+}
+
+a.news:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.newsDot {
+  flex: none;
+  margin-top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action);
+}
+
+.newsText {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.newsWhen {
+  flex: none;
+  line-height: 1.4;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Alerts ---------- */
+
+/* The bell stands beside the star in the horizontal action bar. */
+.bellSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* The bell: the star's own size and quiet, lit once an alert is set on the event. */
+.bell {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.bell svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bell:hover,
+.bell[aria-expanded='true'] {
+  color: var(--text);
+}
+
+.bellOn {
+  color: var(--action);
+}
+
+.bell:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -6px;
+}
+
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: -6px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 0 0 10px;
+  border-radius: 16px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--action);
+}
+
+.chipOutcome {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* The remove: a 44 px target around a small cross, the chip's own height kept. */
+.remove {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  background: none;
+  color: var(--text-faint);
+  position: relative;
+}
+
+.remove::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.remove svg {
+  width: 10px;
+  height: 10px;
+  color: currentColor;
+}
+
+.remove:hover {
+  color: var(--text);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -4px;
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+}
+
+.panelHead {
+  flex-basis: 100%;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.kinds {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.05);
+}
+
+.kind {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-dim);
+  font-weight: 700;
+  font-size: var(--type-small);
+}
+
+.kind[aria-pressed='true'] {
+  background: rgba(238, 241, 255, 0.1);
+  color: var(--text);
+}
+
+.kind:focus-visible,
+.ghost:focus-visible,
+.go:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.field input {
+  width: 72px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(6, 5, 12, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--short);
+}
+
+.now {
+  align-self: center;
+  color: var(--text-faint);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* The panel's own step: lit in the action's colour, never the page's one main button. */
+.go {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 104, 28, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 104, 28, 0.45);
+  color: var(--text);
+  font-weight: 800;
+  font-size: var(--type-small);
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.go:disabled,
+.go[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ghost {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(238, 241, 255, 0.06);
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--type-small);
+}
+
+.help {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  line-height: 1.4;
+}
+
+.bad {
+  color: var(--short);
+}
+
+/* ---------- A perp against the bet ---------- */
+
+.hedge {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* On a phone, among the page's own parts: no card of its own, a line above it. */
+.hedgePhone {
+  padding: 12px 0 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+}
+
+.hedgeHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stake {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.money {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 0 0 10px;
+  border-radius: 3px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.12);
+  color: var(--text-faint);
+  font-weight: 700;
+}
+
+.money input {
+  width: 84px;
+  height: 44px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.money input:focus {
+  outline: none;
+}
+
+.money:focus-within {
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+
+.money input[aria-invalid='true'] {
+  color: var(--short);
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.figureWords {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.size {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.short {
+  color: var(--short);
+}
+
+.long {
+  color: var(--long);
+}
+
+.worth {
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+/* What the hedge stands against: the person's own shares. */
+.basis {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The most the perp can lose, what part of the bet it covers, up to what move — figures on sight, never behind an «i». */
+/* Two by two: the most it can lose, the cover, the liquidation move and this hour's funding. */
+.hedgeFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.hedgeFacts div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hedgeFacts dt {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  line-height: 1.3;
+}
+
+.hedgeFacts dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The most the perp can lose: in the colour of a loss, as plain as the size above it. */
+.hedgeFacts dd.short {
+  color: var(--short);
+}
+
+/* ---------- The radar's list of every alert ---------- */
+
+.radarList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radarHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.radarRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 0 0 12px;
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.04);
+}
+
+.radarRow .open {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radarRow .open:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+.radarRule {
+  flex: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.radarRow .remove {
+  width: 44px;
+  height: 44px;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ---------- Your position: what the person holds of this event, with its Cash out ---------- */
+
+.position {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.positionHead {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The side, its figures, the one action: one line on a desk, wrapped on a phone. */
+.positionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  min-width: 0;
+}
+
+.positionRow + .positionRow {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.positionWhat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+}
+
+.positionWhat b {
+  font-size: var(--type-body);
+}
+
+.positionWhat small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.positionFigures {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.positionFigures div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.positionFigures dt {
+  color: var(--text-dim);
+  font-size: var(--type-caption);
+}
+
+.positionFigures dd {
+  margin: 0;
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.positionFigures dd small {
+  font-weight: 500;
+}
+
+.up {
+  color: var(--long);
+}
+
+.down {
+  color: var(--short);
+}
+
+.positionCash {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.16);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.positionCash:hover {
+  background: rgba(238, 241, 255, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.26);
+}
+
+.positionCash:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.positionHold {
+  flex: none;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+@media (max-width: 640px) {
+  .positionCash {
+    width: 100%;
+  }
+}

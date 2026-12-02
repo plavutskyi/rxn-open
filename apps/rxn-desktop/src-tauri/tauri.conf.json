@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RXN",
+  "version": "0.2.0",
+  "identifier": "gg.rxn.desktop",
+  "build": {
+    "frontendDist": "../shell"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://rxn.gg; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://rxn.gg http://localhost:3600 http://localhost:3601 http://127.0.0.1:3601; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "capabilities": ["desk", "block"]
+    }
+  },
+  "plugins": {
+    "deep-link": { "desktop": { "schemes": ["rxn"] } }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "RXN",
+    "homepage": "https://rxn.gg",
+    "category": "Finance",
+    "shortDescription": "Every market. One terminal.",
+    "longDescription": "RXN — the perps terminal on Hyperliquid, in a window of its own: the scalper's keys, blocks on every monitor, the system's notifications.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "createUpdaterArtifacts": false,
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "tsp": true,
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": false },
+      "wix": { "language": "en-US" }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": null,
+      "hardenedRuntime": true
+    }
+  }
+}

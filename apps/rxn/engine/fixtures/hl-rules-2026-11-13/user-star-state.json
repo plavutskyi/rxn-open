@@ -1,0 +1,79 @@
+{
+ "recorded": [
+  {
+   "dexToState": []
+  },
+  {
+   "dexToState": [
+    [
+     "ignp",
+     {
+      "isReduceOnly": false,
+      "isBackstopLiquidatorDepositAllowed": false
+     }
+    ]
+   ]
+  },
+  {
+   "dexToState": [
+    [
+     "ignp",
+     {
+      "isReduceOnly": true,
+      "isBackstopLiquidatorDepositAllowed": false
+     }
+    ]
+   ]
+  },
+  {
+   "dexToState": [
+    [
+     "ignp",
+     {
+      "isReduceOnly": false,
+      "isBackstopLiquidatorDepositAllowed": true
+     }
+    ]
+   ]
+  },
+  {
+   "dexToState": [
+    [
+     "nimb",
+     null
+    ]
+   ]
+  },
+  {
+   "dexToState": [
+    [
+     "pa",
+     {
+      "isReduceOnly": false,
+      "isBackstopLiquidatorDepositAllowed": false
+     }
+    ]
+   ]
+  },
+  {
+   "dexToState": [
+    [
+     "mew",
+     {
+      "isReduceOnly": false,
+      "isBackstopLiquidatorDepositAllowed": false
+     }
+    ]
+   ]
+  }
+ ],
+ "documented": {
+  "dexToState": {
+   "test": {
+    "isReduceOnly": false,
+    "isBackstopLiquidatorDepositAllowed": true
+   },
+   "demo": null
+  }
+ }
+}

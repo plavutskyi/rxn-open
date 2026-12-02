@@ -1,0 +1,259 @@
+/* A desk window's inside, shared by the tape and the footprint: a thin bar on top, the canvas filling the rest. */
+
+.window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: var(--type-small);
+  user-select: none;
+}
+
+.bar {
+  display: flex;
+  flex: 0 0 28px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 6px 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(238, 241, 255, 0.02);
+}
+
+.link {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display), var(--font-ui), sans-serif;
+  font-weight: 700;
+  font-size: var(--type-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kind {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(238, 241, 255, 0.05);
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.pill[data-state='live']::before {
+  background: var(--long);
+  box-shadow: 0 0 6px rgba(20, 241, 149, 0.7);
+}
+
+.pill[data-state='paused'] {
+  color: var(--amber);
+}
+
+.pill[data-state='paused']::before {
+  background: var(--amber);
+}
+
+.pill[data-state='down']::before {
+  background: var(--short);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.tool {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(238, 241, 255, 0.03);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-micro);
+  font-family: var(--font-figures), var(--font-ui), sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tool:hover {
+  color: var(--text);
+}
+
+.tool[aria-pressed='true'],
+.tool[aria-checked='true'] {
+  border-color: var(--edge-focus);
+  background: rgba(255, 104, 28, 0.14);
+  color: var(--text);
+}
+
+.tool:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--edge-focus);
+  outline-offset: 1px;
+}
+
+.select {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-micro);
+  font-family: var(--font-figures), var(--font-ui), sans-serif;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--ink);
+}
+
+.group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.plot {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.plot[data-drag] {
+  cursor: grabbing;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.empty {
+  position: absolute;
+  inset: 0 64px 20px 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--text-faint);
+  text-align: center;
+  pointer-events: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The classic tape beside the circles: the newest trade on top. */
+.list {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-figures), var(--font-ui), sans-serif;
+  font-size: 12px;
+}
+
+.listHead,
+.listRow {
+  display: grid;
+  grid-template-columns: 58px 1fr 1fr 14px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.listHead {
+  flex: 0 0 22px;
+  color: var(--text-faint);
+  font-family: var(--font-ui), sans-serif;
+  font-size: var(--type-micro);
+  border-bottom: 1px solid var(--line);
+}
+
+.listBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listRow {
+  height: 18px;
+  color: var(--text-dim);
+}
+
+.listRow > :nth-child(2),
+.listRow > :nth-child(3),
+.listHead > :nth-child(2),
+.listHead > :nth-child(3) {
+  text-align: right;
+}
+
+.listRow[data-big] {
+  font-weight: 700;
+}
+
+.side {
+  font-size: 9px;
+  text-align: center;
+}
+
+.live {
+  position: absolute;
+  right: 72px;
+  bottom: 28px;
+  z-index: 2;
+}

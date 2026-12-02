@@ -1,0 +1,61 @@
+/* The way out of a page that answers an app: the terminal in orange, the rest quiet glass. */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.go,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow 220ms ease-out,
+    background-color 220ms;
+}
+
+.go {
+  color: #160a03;
+  background: linear-gradient(180deg, var(--action-top, #ff8a47), var(--action, #ff681c));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 178, 63, 0.35),
+    0 10px 30px -12px rgba(255, 104, 28, 0.8);
+}
+
+.go:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 231, 194, 0.55),
+    0 14px 40px -10px rgba(255, 104, 28, 0.95);
+}
+
+.quiet {
+  color: var(--text, #eef1ff);
+  background: rgba(238, 241, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.14);
+}
+
+.quiet:hover {
+  background: rgba(238, 241, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .go,
+  .quiet {
+    transition: none;
+  }
+}

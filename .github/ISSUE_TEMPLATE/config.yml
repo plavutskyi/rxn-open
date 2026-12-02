@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://rxn.gg/security
+    about: Please do not open a public issue for a security problem.
+  - name: Help with an account or a trade
+    url: https://rxn.gg/support
+    about: rxn.gg's support answers questions about your own account.

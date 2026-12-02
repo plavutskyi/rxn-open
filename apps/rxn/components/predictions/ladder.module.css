@@ -1,0 +1,1591 @@
+/* The ladder bot's board (`RXN_PREDICTIONS_BOTS`) in RXN's tokens (`app/globals.css`): one card — a market, one sum and
+   one button in the brand's orange; a run as a status, a few figures and the ladder itself, Yes beside No. Demo's own
+   blue marks everything as practice. How the paper counts stays behind «i»: the card is figures, not paragraphs. */
+
+.board {
+  display: flex;
+  justify-content: center;
+  min-height: 240px;
+  padding: 8px 0 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--type-title);
+  letter-spacing: 0.01em;
+}
+
+.demo {
+  padding: 2px 8px;
+  border: 1px solid var(--practice);
+  border-radius: 999px;
+  color: var(--practice);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lead,
+.question {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.question {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--type-small);
+}
+
+.field > span,
+.field > label {
+  color: var(--text-dim);
+}
+
+.field small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.field select,
+.money {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-body);
+}
+
+.field select {
+  padding: 0 12px;
+  text-overflow: ellipsis;
+}
+
+.money {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.money span {
+  color: var(--text-dim);
+}
+
+.money input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-figure);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  outline: none;
+}
+
+.field select:focus-visible,
+.money:focus-within {
+  border-color: var(--edge-focus);
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.quick button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.quick button[aria-pressed='true'] {
+  border-color: var(--edge-focus);
+  color: var(--text);
+}
+
+.plan,
+.problem,
+.empty {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.problem {
+  color: var(--amber);
+}
+
+/* What the first orders come to, whichever side wins: a small table — a row a case, a column a result. */
+.opening {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.opening th,
+.opening td {
+  padding: 3px 0;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opening th + th,
+.opening th + td,
+.opening td + td {
+  padding-left: 12px;
+}
+
+.opening th:first-child {
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-dim);
+  white-space: normal;
+}
+
+.opening thead th {
+  font-size: var(--type-micro);
+}
+
+/* Orders that filled while nobody looked: said where it cannot be missed. */
+.away {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  font-size: var(--type-small);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.empty {
+  padding: 18px 0;
+}
+
+.cta,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 800;
+  font-size: var(--type-base);
+}
+
+.cta {
+  border: 0;
+  background: linear-gradient(180deg, var(--action-top), var(--action));
+  color: var(--ink);
+}
+
+.cta:disabled {
+  opacity: 0.45;
+}
+
+.ghost {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--type-small);
+}
+
+.cta:focus-visible,
+.ghost:focus-visible,
+.quick button:focus-visible {
+  outline: 2px solid var(--edge-focus);
+  outline-offset: 2px;
+}
+
+.stop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.stop small {
+  flex: 1;
+  min-width: 180px;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  line-height: 1.4;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--practice);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---------- A run ---------- */
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-base);
+  font-weight: 700;
+}
+
+.phase::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.quoting::before {
+  background: var(--practice);
+  box-shadow: 0 0 10px var(--practice-glow);
+}
+
+.closing::before,
+.settling::before {
+  background: var(--amber);
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.clock small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.clock b {
+  font-size: var(--type-figure);
+}
+
+.num {
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--ink);
+}
+
+.facts dt {
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+/* A figure left alone on its row takes the row: never an empty cell beside it. */
+.facts .net,
+.facts > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.facts .net dd {
+  font-size: var(--type-figure);
+}
+
+.yes {
+  color: var(--long);
+}
+
+.no {
+  color: var(--short);
+}
+
+/* ---------- The ladder: Yes beside No, the dearest rung on top ---------- */
+
+.ladders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--type-small);
+}
+
+.side ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side li {
+  display: grid;
+  grid-template-columns: 1fr auto 16px;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: rgba(238, 241, 255, 0.04);
+  color: var(--text-dim);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+
+.side li svg {
+  width: 14px;
+  height: 14px;
+}
+
+.side li.bought {
+  background: rgba(79, 209, 255, 0.12);
+  color: var(--text);
+}
+
+.side li.bought svg {
+  color: var(--practice);
+}
+
+.side li.none {
+  display: block;
+  line-height: 26px;
+  color: var(--text-faint);
+}
+
+.side small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+/* ---------- The start: what the bot does beside the form, the last run under it ---------- */
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'intro setup'
+    'sketch setup'
+    'last setup';
+  gap: 20px 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+.intro {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.start .h {
+  font-size: 26px;
+}
+
+.start .lead {
+  max-width: 52ch;
+}
+
+.setup {
+  grid-area: setup;
+  align-self: start;
+  max-width: none;
+}
+
+.sketch {
+  grid-area: sketch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+}
+
+.sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+
+.sketchYes,
+.sketchNo {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.6;
+}
+
+.sketchYes {
+  stroke: var(--long);
+}
+
+.sketchNo {
+  stroke: var(--short);
+}
+
+.sketchStop {
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.sketchHold {
+  fill: rgba(238, 241, 255, 0.04);
+}
+
+.sketchPrice,
+.sketchAfter {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sketchAfter {
+  stroke: var(--text-faint);
+  stroke-dasharray: 2 4;
+}
+
+.sketchDotYes {
+  fill: var(--long);
+}
+
+.sketchDotNo {
+  fill: var(--short);
+}
+
+.sketchEnd {
+  fill: var(--ink);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+  line-height: 1.35;
+}
+
+.legend span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.legend i {
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.keyYes {
+  background: var(--long);
+}
+
+.keyNo {
+  background: var(--short);
+}
+
+.legend .keyStop {
+  width: 2px;
+  height: 12px;
+  border-radius: 0;
+  background: repeating-linear-gradient(180deg, var(--amber) 0 3px, transparent 3px 6px);
+  margin: 0 3px;
+  transform: translateY(1px);
+}
+
+.keyHold {
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+/* The market list: a button that says the market chosen, and the site's own list under it. */
+.picker {
+  position: relative;
+}
+
+.pickerButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pickerButton[aria-expanded='true'],
+.pickerButton:focus-visible {
+  border-color: var(--edge-focus);
+  outline: none;
+}
+
+.pickerButton > svg,
+.option > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+}
+
+.option > svg {
+  color: var(--action);
+}
+
+.options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 336px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.options:focus-visible {
+  outline: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.optionActive {
+  background: rgba(238, 241, 255, 0.07);
+}
+
+.optWords {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.optTitle {
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+}
+
+.optMeta b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A price on its way: the figures' shape, shimmering. */
+.planSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shimmer {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(238, 241, 255, 0.04), rgba(238, 241, 255, 0.1), rgba(238, 241, 255, 0.04));
+  background-size: 200% 100%;
+  animation: ladderShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ladderShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* The last run that ended: its question, its result, what it paid and the net. */
+.lastRun {
+  grid-area: last;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+}
+
+.lastHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: var(--type-micro);
+}
+
+.lastHead b {
+  color: var(--practice);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lastHead span {
+  color: var(--text-faint);
+}
+
+.lastQuestion,
+.lastResult {
+  margin: 0;
+  font-size: var(--type-small);
+}
+
+.lastQuestion {
+  color: var(--text-dim);
+}
+
+.lastResult {
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 700;
+}
+
+.lastFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0 0;
+}
+
+.lastFacts div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lastFacts dt {
+  color: var(--text-dim);
+  font-size: var(--type-micro);
+}
+
+.lastFacts dd {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.lastNet dd {
+  font-size: var(--type-figure);
+}
+
+@media (max-width: 1100px) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'intro'
+      'sketch'
+      'setup'
+      'last';
+    gap: 14px;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  /*
+   * A phone: the sentence, then the form with its figures and its one button in sight without a scroll — what stands,
+   * or that no one quotes the market, never hidden under the button; the sketch under the form, the last run under it.
+   */
+  .start {
+    grid-template-areas:
+      'intro'
+      'setup'
+      'sketch'
+      'last';
+    padding-top: 0;
+  }
+
+  .start .h {
+    font-size: var(--type-title);
+  }
+
+  .sketch,
+  .lastRun {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .sketch {
+    gap: 12px;
+  }
+
+  .sketch svg {
+    max-height: 110px;
+  }
+
+  .legend {
+    gap: 6px 12px;
+    font-size: var(--type-micro);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Before the start a phone shows what matters for the decision: how many orders, what they come to, the button. */
+  .preview {
+    display: none;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .facts dd {
+    font-size: var(--type-small);
+  }
+}
+
+/* The live run: Demo and Live above the board, Live in the brand's orange where Demo is practice blue; the
+   live form's two limits side by side on a desk; each rung a row with its state. */
+
+.modes {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+}
+
+.modes button {
+  min-width: 72px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modes button[aria-pressed='true'] {
+  background: var(--practice);
+  color: var(--ink);
+}
+
+.modes button.modeLive[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--ink);
+}
+
+.modes button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.live {
+  padding: 2px 8px;
+  border: 1px solid var(--action);
+  border-radius: 999px;
+  color: var(--action);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.phaseLive::before {
+  background: var(--action);
+  box-shadow: 0 0 10px var(--action-soft);
+}
+
+/* A live run's footnote and venue line: quiet, never Demo's practice blue. */
+.liveNote {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.liveStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.liveStack > .modes {
+  align-self: center;
+}
+
+.liveRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.open {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.liveRungs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liveRungs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.liveRungs li.rung_bought,
+.liveRungs li.rung_partly {
+  border-color: var(--long);
+  color: var(--text);
+}
+
+.liveRungs li.rung_sending {
+  border-color: var(--action);
+  color: var(--text);
+}
+
+.liveRungs li.rung_off,
+.liveRungs li.rung_failed {
+  opacity: 0.6;
+}
+
+/* Demo's sentence with Demo · Live above it: one column in the intro's place; the sentence keeps its own spacing. */
+.introStack {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.introStack > .modes {
+  align-self: flex-start;
+}
+
+/* What the run buys, in words: the side, and the market's name in an event of many — before the start and on the run. */
+.pick {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* The markets of an event, each a row a finger can take: its name and where its Yes stands; none picked until tapped. */
+.markets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 248px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.markets button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--type-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.markets button[aria-checked='true'] {
+  border-color: var(--edge-focus);
+  color: var(--text);
+}
+
+.markets button:focus-visible,
+.sides button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.sides {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rungPick {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .liveRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .modes button {
+    min-height: 44px;
+  }
+}
+
+/* Live on Hyperliquid: the start is the market, the budget, the step and one button, with what they come to as
+   four figures and one sentence of the risk; a run is one line — where it stands, what it bought, what is left — its
+   shares, every order with its sums, and Stop. What is technical waits behind Details. */
+
+.steps {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.risk {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 184, 77, 0.06);
+  color: var(--text);
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.details summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary::after {
+  content: '＋';
+  margin-left: 8px;
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.details[open] summary::after {
+  content: '－';
+}
+
+.details summary:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.details ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0 0 0 18px;
+  line-height: 1.45;
+}
+
+.hlCard {
+  max-width: 640px;
+}
+
+/* One line, read at a glance: the state with its light, what was bought, what is left, and the clock to the last minute. */
+.hlLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--well);
+  font-size: var(--type-body);
+}
+
+.hlLine > span + span::before {
+  content: '·';
+  margin-right: 18px;
+  color: var(--text-faint);
+}
+
+.hlLine > .phase::before {
+  margin-right: 0;
+}
+
+.hlClock {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.hlLine > .hlClock::before {
+  content: none;
+}
+
+.hlClock b {
+  color: var(--text);
+}
+
+.hlOrders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hlOrders > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--type-small);
+}
+
+.hlOrders > header span {
+  color: var(--text-dim);
+}
+
+.hlOrders ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.hlRow {
+  display: grid;
+  grid-template-columns: minmax(48px, 1.2fr) 0.8fr 1fr 1fr minmax(84px, 1.1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: var(--type-small);
+}
+
+.hlRow b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hlState {
+  justify-self: end;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+  text-align: right;
+}
+
+.hl_bought,
+.hl_part {
+  border-color: rgba(88, 214, 141, 0.45);
+  color: var(--text);
+}
+
+.hl_bought .hlState,
+.hl_part .hlState {
+  color: var(--long);
+}
+
+.hl_resting .hlState {
+  color: var(--text-dim);
+}
+
+.hl_sending,
+.hl_checking {
+  border-color: var(--action);
+}
+
+.hl_off {
+  opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+  .hlRow {
+    grid-template-columns: minmax(40px, 1fr) auto auto auto;
+    gap: 8px;
+  }
+
+  .hlRow > span:nth-child(3) {
+    display: none;
+  }
+
+  .hlLine {
+    gap: 6px 12px;
+  }
+
+  /* A phone: the state on its own row, what was bought beside what is left under it, the clock last. */
+  .hlLine > .phase {
+    width: 100%;
+  }
+
+  .hlLine > .phase + span::before {
+    content: none;
+  }
+
+  .hlLine > span + span::before {
+    margin-right: 12px;
+  }
+
+  .hlClock {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+
+/* ---------- Predictions 2.0 Ladder Pro Studio (1280px spacious 2-col layout + live chart + presets + scenarios) ---------- */
+
+.start {
+  grid-template-columns: minmax(0, 1.32fr) minmax(360px, 460px);
+  max-width: 1280px;
+  gap: 20px 28px;
+}
+
+.studioCol {
+  grid-area: sketch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.studioChart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(153, 69, 255, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(153, 69, 255, 0.06), rgba(14, 12, 26, 0.72) 44%), var(--glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.studioHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.studioTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.studioKicker {
+  color: var(--violet-soft);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.studioEvent {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.studioStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.studioStats > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.studioStats small {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.studioStats b {
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+
+.studioSvgBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(8, 7, 16, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.06);
+}
+
+.studioSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+
+.studioLegend {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.studioRungGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.studioRungCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.studioRungCol > span {
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.studioRungChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.rungChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rungChipYes {
+  background: rgba(85, 230, 165, 0.1);
+  color: var(--long);
+  box-shadow: inset 0 0 0 1px rgba(85, 230, 165, 0.24);
+}
+
+.rungChipNo {
+  background: rgba(255, 107, 138, 0.1);
+  color: var(--short);
+  box-shadow: inset 0 0 0 1px rgba(255, 107, 138, 0.24);
+}
+
+.scenarioCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(238, 241, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 255, 0.08);
+}
+
+.scenarioTitle {
+  font-size: var(--type-caption);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.scenarioRows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scenarioRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--type-small);
+  color: var(--text-dim);
+}
+
+.scenarioRow b {
+  font-weight: 700;
+}
+
+.scenarioRow em {
+  font-style: normal;
+}
+
+.scenarioNote {
+  color: var(--text-faint);
+  font-size: var(--type-micro);
+}
+
+.optHeadLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fitPill {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(85, 230, 165, 0.14);
+  color: var(--long);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pickBestBtn {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  color: var(--violet-soft);
+  font: inherit;
+  font-size: var(--type-micro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pickBestBtn:hover {
+  text-decoration: underline;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.presetBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 7px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(238, 241, 255, 0.02);
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.presetBtn b {
+  font-size: var(--type-small);
+  color: var(--text);
+}
+
+.presetBtn small {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.presetBtnOn {
+  border-color: rgba(153, 69, 255, 0.55);
+  background: rgba(153, 69, 255, 0.14);
+}
+
+@media (max-width: 960px) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+
+  .studioRungGrid {
+    grid-template-columns: 1fr;
+  }
+}

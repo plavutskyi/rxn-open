@@ -1,0 +1,14 @@
+{
+  "name": "rxn",
+  "owner": {
+    "name": "RXN",
+    "url": "https://rxn.gg"
+  },
+  "plugins": [
+    {
+      "name": "rxn",
+      "source": "./",
+      "description": "Hyperliquid perps for your AI through RXN: markets, screener, funding, any public account, size for a risk. Read only; trading only under limits you sign."
+    }
+  ]
+}

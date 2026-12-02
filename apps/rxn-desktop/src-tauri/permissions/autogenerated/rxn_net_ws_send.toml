@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rxn-net-ws-send"
+description = "Enables the rxn_net_ws_send command without any pre-configured scope."
+commands.allow = ["rxn_net_ws_send"]
+
+[[permission]]
+identifier = "deny-rxn-net-ws-send"
+description = "Denies the rxn_net_ws_send command without any pre-configured scope."
+commands.deny = ["rxn_net_ws_send"]
