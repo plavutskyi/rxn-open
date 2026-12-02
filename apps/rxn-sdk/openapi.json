@@ -48,7 +48,7 @@
             "name": "class",
             "in": "query",
             "required": false,
-            "description": "Only markets of this class.",
+            "description": "Only markets of this class. \"preipo\" gives every pre-IPO contract, also one whose company now lists (its class is \"stocks\", it says preipo: true).",
             "schema": {
               "type": "string",
               "enum": [
@@ -2504,7 +2504,7 @@
             "name": "class",
             "in": "query",
             "required": false,
-            "description": "Only markets of this class.",
+            "description": "Only markets of this class. \"preipo\" gives every pre-IPO contract, also one whose company now lists (its class is \"stocks\", it says preipo: true).",
             "schema": {
               "type": "string",
               "enum": [
@@ -3238,6 +3238,11 @@
               "null"
             ]
           },
+          "preipo": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present on a pre-IPO contract, whatever its class: a price the venue sets for a company with its own oracle, in a unit of its own — never a share’s price. Once the company lists, its contract stands among the stocks (`class: \"stocks\"`) and still says this."
+          },
           "price": {
             "type": [
               "number",
@@ -3500,6 +3505,11 @@
               "string",
               "null"
             ]
+          },
+          "preipo": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present on a pre-IPO contract, whatever its class: a price the venue sets for a company with its own oracle, in a unit of its own — never a share’s price. Once the company lists, its contract stands among the stocks (`class: \"stocks\"`) and still says this."
           },
           "price": {
             "type": [

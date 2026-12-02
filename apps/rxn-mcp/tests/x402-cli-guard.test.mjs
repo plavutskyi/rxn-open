@@ -177,7 +177,7 @@ test("the guard: the shared reads (apps/rxn/lib/reads) import only the engine an
   /* The market wire takes the calendar's own pure feed (`lib/calendar/wire.ts`). */
   /* Elysium's reads take chain 99901 and its bridge's days from where the bridge declares them once — a pure module. */
   /* The trail of an answer's reads (`trail.ts`) is the one module that holds Node's async context — nothing else of Node. */
-  const allowed = [/^engine\/[a-z0-9-]+\.ts$/, /^lib\/reads\/[a-z-]+\.ts$/, /^lib\/reads\/elysium\/[a-z]+\.ts$/, /^lib\/bridge\/elysium\.ts$/, /^lib\/trading\/tools\//, /^lib\/trading\/unified\.ts$/, /^lib\/trading\/(best-venue|cost-guard)\.ts$/, /^lib\/(market\/(classes|markets|names|lines)|screener\/screen|spot\/(pairs|basis)|calendar\/(events|schedule|sessions|wire)|book\/book)\.ts$/];
+  const allowed = [/^engine\/[a-z0-9-]+\.ts$/, /^lib\/reads\/[a-z-]+\.ts$/, /^lib\/reads\/elysium\/[a-z-]+\.ts$/, /^lib\/reads\/elysium\/sell-check\/runtime\.ts$/,/^lib\/bridge\/elysium\.ts$/, /^lib\/trading\/tools\//, /^lib\/trading\/unified\.ts$/, /^lib\/trading\/(best-venue|cost-guard)\.ts$/, /^lib\/(market\/(classes|markets|names|lines)|screener\/screen|spot\/(pairs|basis)|calendar\/(events|schedule|sessions|wire)|book\/book)\.ts$/];
   const files = readFiles();
   const names = files.map((f) => f.href.slice(READS.href.length));
   assert.ok(names.includes("read.ts") && names.includes("hl.ts") && names.includes("elysium/read.ts") && names.includes("elysium/sources.ts"));

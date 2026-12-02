@@ -122,6 +122,10 @@
           "crypto": {
             "name": "Crypto",
             "markets": 5
+          },
+          "indices": {
+            "name": "Indices",
+            "markets": 1
           }
         },
         "allMarkets": {

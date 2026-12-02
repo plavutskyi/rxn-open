@@ -5,18 +5,52 @@
 <h1 align="center">RXN</h1>
 
 <p align="center">
-  <b>A trading terminal on Hyperliquid: perpetuals on crypto, stocks, indices and commodities, where an engine checks every order before your key signs it.</b>
+  <b>A trader's whole day on Hyperliquid, in one terminal.</b><br>
+  Perpetuals on crypto, stocks, indices, gold and FX — a plan for the day, a screener, the terminal, a scalper desk,
+  bots, AI agents and a journal. An engine checks every order before your key signs it.
+</p>
+
+<p align="center">
+  <a href="https://rxn.gg"><b>Open rxn.gg</b></a> ·
+  <a href="https://youtu.be/YrDykEtUdSQ"><b>Product demo (2:50)</b></a> ·
+  <a href="https://youtu.be/kTkwBRzsSHs">Pitch (1:36)</a> ·
+  <a href="ARCHITECTURE.md">Architecture</a>
 </p>
 
 <p align="center">
   <a href="https://rxn.gg"><img alt="live: rxn.gg" src="guide/badges/live.svg"></a>
-  <img alt="Node.js 24" src="guide/badges/node.svg">
-  <img alt="TypeScript 5.9" src="guide/badges/typescript.svg">
-  <img alt="Next.js 15" src="guide/badges/next.svg">
   <img alt="built on Hyperliquid" src="guide/badges/hyperliquid.svg">
   <img alt="agents: MCP" src="guide/badges/mcp.svg">
-  <img alt="license: not chosen yet" src="guide/badges/license.svg">
+  <img alt="TypeScript 5.9" src="guide/badges/typescript.svg">
+  <img alt="Next.js 15" src="guide/badges/next.svg">
+  <img alt="Node.js 24" src="guide/badges/node.svg">
 </p>
+
+## The trader's day
+
+Live on Hyperliquid mainnet since November 1, 2026, in twelve languages, on the web, Windows and Android (Solana dApp
+Store). No account to make: Demo gives $10,000 of paper money on live prices; to trade for real, connect a wallet.
+
+<table>
+  <tr>
+    <td width="50%"><img src="guide/screens/today.webp" alt="Today: the market in one line, the day's events and the markets worth a look"><br><b>Today</b> — the market in one line, the day's events, the markets worth a look.</td>
+    <td width="50%"><img src="guide/screens/screener.webp" alt="Screener: every market ranked by what moves it, with the reason in words"><br><b>Screener</b> — every market ranked, with the reason in words and a plan to take.</td>
+  </tr>
+  <tr>
+    <td><img src="guide/screens/terminal.webp" alt="The terminal: chart, order book and ticket with Guard"><br><b>Terminal</b> — chart, book and ticket; Guard shows the most you can lose before you sign.</td>
+    <td><img src="guide/screens/desk.webp" alt="The scalper desk: chart and order-book ladder, click to place"><br><b>Scalper desk</b> — charts and book ladders side by side, one click to place.</td>
+  </tr>
+  <tr>
+    <td><img src="guide/screens/bots.webp" alt="Bots: grid, DCA and market-making, tried in Demo first"><br><b>Bots</b> — grid, DCA and market-making, tried in Demo before money.</td>
+    <td><img src="guide/screens/agents.webp" alt="Agents: an arena of AI agents trading under signed mandates"><br><b>Agents</b> — AI agents trade only within the mandate your wallet signed.</td>
+  </tr>
+  <tr>
+    <td><img src="guide/screens/journal.webp" alt="Journal: result after costs, discipline and a calendar of the month"><br><b>Journal</b> — every trade after costs, discipline and what to change tomorrow.</td>
+    <td><img src="guide/screens/apps.webp" alt="Get RXN: Windows, Solana Seeker and Android, home-screen shortcut"><br><b>Everywhere</b> — Windows app, Solana Seeker and Android, a home-screen shortcut.</td>
+  </tr>
+</table>
+
+## What RXN holds to
 
 | What RXN holds to | How the code keeps it |
 | --- | --- |
@@ -88,7 +122,7 @@ More — testnet trading, the build, the desktop app — in [guide/run.md](guide
 
 The code has not been audited by an independent firm yet.
 
-## What is not here
+## Not in this copy
 
 - **The chart core**, another product's closed package: no package of this copy lists it: `npm ci` installs the rest and
   never looks for it, and the site builds with its own stand-ins in the core's place (`apps/rxn/lib/chart/no-core`): they
@@ -101,8 +135,7 @@ Each CI run says in its summary what this copy does not check.
 
 ## License
 
-No open-source license has been chosen yet. Until a `LICENSE` file is added here, the code is published to be read, run
-and checked, and all rights are reserved. Third-party fonts, logos and packages keep their own terms: [NOTICE.md](NOTICE.md).
+The source is published to be read, run and checked; all rights are reserved until a `LICENSE` file is added here. Third-party fonts, logos and packages keep their own terms: [NOTICE.md](NOTICE.md).
 
 ## Risks
 

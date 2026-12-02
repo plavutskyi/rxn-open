@@ -18,6 +18,8 @@ export type MarketSummary = {
   dex: string;
   class: "crypto" | "stocks" | "indices" | "preipo" | "commodities" | "fx" | "rates" | null;
   className: string | null;
+  /** Present on a pre-IPO contract, whatever its class: a price the venue sets for a company with its own oracle, in a unit of its own — never a share’s price. Once the company lists, its contract stands among the stocks (`class: "stocks"`) and still says this. */
+  preipo?: true;
   price: number | null;
   mark: number | null;
   oracle: number | null;
@@ -70,6 +72,8 @@ export type Market = {
   dex: string;
   class: "crypto" | "stocks" | "indices" | "preipo" | "commodities" | "fx" | "rates" | null;
   className: string | null;
+  /** Present on a pre-IPO contract, whatever its class: a price the venue sets for a company with its own oracle, in a unit of its own — never a share’s price. Once the company lists, its contract stands among the stocks (`class: "stocks"`) and still says this. */
+  preipo?: true;
   price: number | null;
   mark: number | null;
   oracle: number | null;
@@ -360,7 +364,7 @@ export type WebhookDelivery = {
 
 /** List markets */
 export type ListMarketsParams = {
-  /** Only markets of this class. */
+  /** Only markets of this class. "preipo" gives every pre-IPO contract, also one whose company now lists (its class is "stocks", it says preipo: true). */
   class?: "crypto" | "stocks" | "indices" | "preipo" | "commodities" | "fx" | "rates";
   /** Only markets of this HIP-3 dex (e.g. "xyz"); "hyperliquid" for Hyperliquid’s own perps. */
   dex?: string;
@@ -448,7 +452,7 @@ export type GetEventsParams = {
 export type ScreenMarketsParams = {
   /** How to rank (default "volume"). */
   view?: "volume" | "movers" | "funding" | "equities";
-  /** Only markets of this class. */
+  /** Only markets of this class. "preipo" gives every pre-IPO contract, also one whose company now lists (its class is "stocks", it says preipo: true). */
   class?: "crypto" | "stocks" | "indices" | "preipo" | "commodities" | "fx" | "rates";
   /** Only markets trading at least this much in 24h. */
   minVolumeUsd?: number;
